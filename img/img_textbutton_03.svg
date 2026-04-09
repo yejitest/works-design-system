@@ -1,0 +1,48 @@
+<svg width="542" height="500" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <filter x="-7.9%" y="-21.1%" width="115.7%" height="142.1%" filterUnits="objectBoundingBox" id="b">
+            <feOffset dx="1" dy="5" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feGaussianBlur stdDeviation="5" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0" in="shadowBlurOuter1" result="shadowMatrixOuter1"/>
+            <feMerge>
+                <feMergeNode in="shadowMatrixOuter1"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+        <rect id="c" x="0" y="0" width="375" height="140" rx="8"/>
+        <path d="M0 0h542v492a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V0z" id="a"/>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <g>
+            <use fill="#EEE" xlink:href="#a"/>
+            <g filter="url(#b)" transform="translate(83.5 180)">
+                <mask id="d" fill="#fff">
+                    <use xlink:href="#c"/>
+                </mask>
+                <use fill="#FFF" xlink:href="#c"/>
+                <g mask="url(#d)">
+                    <g transform="translate(20.5 20)">
+                        <path d="M4 52h150a4 4 0 0 1 4 4v42a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V56a4 4 0 0 1 4-4z" fill="#157EFB"/>
+                        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="15">
+                                        <tspan x="26" y="36" fill="#767676">https://works.do/mtg/gbrk</tspan>
+                                    </text>
+                        <path d="M201.753 24a.75.75 0 0 0 0 1.5h6.995c.14 0 .253.113.253.253v8.994a.75.75 0 0 0 1.5 0v-8.994c0-.967-.786-1.753-1.753-1.753h-6.995zM206 36.747c0 .14-.113.253-.252.253h-5.995a.253.253 0 0 1-.253-.253v-7.994c0-.14.114-.253.253-.253h5.995c.139 0 .252.113.252.253v7.994zM199.753 27c-.966 0-1.753.786-1.753 1.753v7.994c0 .967.787 1.753 1.753 1.753h5.995c.966 0 1.752-.786 1.752-1.753v-7.994c0-.967-.786-1.753-1.752-1.753h-5.995z" fill="#989898" fill-rule="nonzero"/>
+                        <circle fill="#07B53B" cx="9" cy="31" r="9"/>
+                        <path d="m13.486 28.737-1.57.944V28.19a.732.732 0 0 0-.73-.73H4.73a.732.732 0 0 0-.731.73v5.622c0 .403.328.73.73.73h6.456c.403 0 .73-.327.73-.73v-1.492l1.57.944c.246.103.514-.086.514-.363v-3.8c0-.277-.268-.466-.514-.363" fill="#FFF" fill-rule="nonzero"/>
+                        <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="13">
+                                        <tspan x="0" y="12" fill="#767676">화상 회의</tspan>
+                                    </text>
+                        <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="14">
+                                        <tspan x="10" y="72" fill="#FFF">버튼 내 텍스트는 최대</tspan>
+                                        <tspan x="10" y="90" fill="#FFF">한 줄까지 작성해주세요…</tspan>
+                                    </text>
+                    </g>
+                </g>
+            </g>
+        </g>
+        <text font-family="SFProDisplay-Bold, SF Pro Display" font-size="24" font-weight="bold" fill="#FD472B">
+                        <tspan x="25" y="43">Don&apos;t</tspan>
+                    </text>
+        <path fill="#FD472B" d="M0 0h542v4H0z"/>
+    </g>
+</svg>

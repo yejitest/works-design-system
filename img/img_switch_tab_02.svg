@@ -1,0 +1,20 @@
+<svg width="349" height="100" viewBox="0 0 349 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <ellipse id="b" cx="93.091" cy="39" rx="36.091" ry="36"/>
+        <filter x="-6.2%" y="-6.2%" width="112.5%" height="112.5%" filterUnits="objectBoundingBox" id="a">
+            <feOffset in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feGaussianBlur stdDeviation="1.5" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.75 0" in="shadowBlurOuter1"/>
+        </filter>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <path fill="#F5F5F6" d="M-312-1455h1670v4428H-312z"/>
+        <path stroke="#DDD" fill="#FFF" d="M-68.5-34.5h486v169h-486z"/>
+        <g transform="translate(109 11)">
+            <rect fill="#157EFB" x="3" y="9" width="126" height="60" rx="30"/>
+            <use fill="#000" filter="url(#a)" xlink:href="#b"/>
+            <use fill="#FFF" xlink:href="#b"/>
+            <path d="M0 0h132v78H0z"/>
+        </g>
+    </g>
+</svg>

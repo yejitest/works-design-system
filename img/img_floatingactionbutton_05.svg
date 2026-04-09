@@ -1,0 +1,47 @@
+<svg width="542" height="500" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <filter x="-4.4%" y="-6%" width="109.3%" height="116.7%" filterUnits="objectBoundingBox" id="d">
+            <feOffset dx="1" dy="5" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feGaussianBlur stdDeviation="5" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0" in="shadowBlurOuter1"/>
+        </filter>
+        <filter x="-9.6%" y="-7.7%" width="119.2%" height="119.2%" filterUnits="objectBoundingBox" id="e">
+            <feOffset dy="1" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feGaussianBlur stdDeviation="1.5" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+            <feComposite in="shadowBlurOuter1" in2="SourceAlpha" operator="out" result="shadowBlurOuter1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0" in="shadowBlurOuter1"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="g">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 1.000000 0 0 0 0 1.000000 0 0 0 0 1.000000 0 0 0 1.000000 0"/>
+        </filter>
+        <circle id="f" cx="26" cy="26" r="26"/>
+        <rect id="c" x="0" y="0" width="375" height="210" rx="8"/>
+        <path d="M0 0h542v492a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V0z" id="a"/>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <mask id="b" fill="#fff">
+            <use xlink:href="#a"/>
+        </mask>
+        <use fill="#EEE" xlink:href="#a"/>
+        <text mask="url(#b)" font-family="SFProDisplay-Bold, SF Pro Display" font-size="24" font-weight="bold" fill="#FD472B">
+                        <tspan x="25" y="43">Don&apos;t</tspan>
+                    </text>
+        <path fill="#FD472B" mask="url(#b)" d="M0 0h542v4H0z"/>
+        <g mask="url(#b)">
+            <g transform="translate(83.5 145)">
+                <use fill="#000" filter="url(#d)" xlink:href="#c"/>
+                <use fill="#FFF" xlink:href="#c"/>
+            </g>
+            <g transform="translate(390 283)">
+                <use fill="#000" filter="url(#e)" xlink:href="#f"/>
+                <use fill-opacity=".95" fill="#03C75A" xlink:href="#f"/>
+            </g>
+            <g filter="url(#g)" stroke-linecap="round" stroke-linejoin="round" transform="translate(390 283)">
+                <g stroke="#222" stroke-width="1.5">
+                    <path d="M18.75 23.75h5v-5h-5zM18.75 32.75h5v-5h-5z"/>
+                    <path d="M35.25 38.75h-19a1.5 1.5 0 0 1-1.5-1.5v-21a1.5 1.5 0 0 1 1.5-1.5h19a1.5 1.5 0 0 1 1.5 1.5v21a1.5 1.5 0 0 1-1.5 1.5z"/>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

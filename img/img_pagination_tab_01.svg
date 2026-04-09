@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="126" height="18" viewBox="0 0 126 18">
+    <g fill="none" fill-rule="evenodd">
+        <g>
+            <g>
+                <g>
+                    <g transform="translate(-424.000000, -1507.000000) translate(110.000000, 1303.000000) translate(0.000000, 128.000000) translate(314.000000, 76.000000)">
+                        <circle cx="45" cy="9" r="9" fill="#CCC"/>
+                        <circle cx="81" cy="9" r="9" fill="#CCC"/>
+                        <circle cx="117" cy="9" r="9" fill="#CCC"/>
+                        <circle cx="9" cy="9" r="9" fill="#157EFB"/>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

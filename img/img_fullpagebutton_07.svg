@@ -1,0 +1,58 @@
+<svg width="1106" height="400" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <filter x="-7.9%" y="-12.8%" width="115.7%" height="125.7%" filterUnits="objectBoundingBox" id="b">
+            <feOffset dx="1" dy="5" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feGaussianBlur stdDeviation="5" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0" in="shadowBlurOuter1" result="shadowMatrixOuter1"/>
+            <feMerge>
+                <feMergeNode in="shadowMatrixOuter1"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+        <filter x="-7.9%" y="-12.8%" width="115.7%" height="125.7%" filterUnits="objectBoundingBox" id="d">
+            <feOffset dx="1" dy="5" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feGaussianBlur stdDeviation="5" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0" in="shadowBlurOuter1" result="shadowMatrixOuter1"/>
+            <feMerge>
+                <feMergeNode in="shadowMatrixOuter1"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+        <rect id="a" x="0" y="0" width="1106" height="400" rx="8"/>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <mask id="c" fill="#fff">
+            <use xlink:href="#a"/>
+        </mask>
+        <use fill="#EEE" xlink:href="#a"/>
+        <g filter="url(#b)" mask="url(#c)">
+            <g transform="translate(133 76)">
+                <path d="M0 28h375v194a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V28z" fill="#FFF"/>
+                <rect fill="#157EFB" x="16" y="166" width="343" height="48" rx="8"/>
+                <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="15">
+                                <tspan x="168.037" y="194.5" fill="#FFF">텍스트</tspan>
+                            </text>
+                <path d="M0 7.994C0 3.579 3.591 0 8.006 0h358.988C371.416 0 375 3.582 375 7.994V44H0V7.994z" fill="#FFF"/>
+                <g stroke="#FF17AA" stroke-linecap="square">
+                    <path d="M187.5 4v157.5M187.5 217.75v7.5M189 4h-3M189 161.5h-3M189 225.5h-3M189 217.5h-3"/>
+                </g>
+            </g>
+        </g>
+        <g filter="url(#d)" mask="url(#c)">
+            <g transform="translate(598 76)">
+                <path d="M0 28h375v194a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V28z" fill="#FFF"/>
+                <rect fill="#157EFB" x="16" y="122" width="343" height="48" rx="8"/>
+                <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="15">
+                                <tspan x="168.037" y="151" fill="#FFF">텍스트</tspan>
+                            </text>
+                <path d="M0 7.994C0 3.579 3.591 0 8.006 0h358.988C371.416 0 375 3.582 375 7.994V44H0V7.994z" fill="#FFF"/>
+                <g stroke="#FF17AA" stroke-linecap="square">
+                    <path d="M187.5 4v113.5M189 4h-3M189 117.5h-3"/>
+                </g>
+                <g stroke="#FF17AA" stroke-linecap="square">
+                    <path d="M187.5 175v50.5M189 175h-3M189 225.5h-3"/>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

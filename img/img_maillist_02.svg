@@ -1,0 +1,85 @@
+<svg width="1106" height="372" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" fill-rule="evenodd">
+        <rect fill="#EEE" width="1106" height="372" rx="8"/>
+        <path fill="#FFF" d="M315 81h475v57H315z"/>
+        <path d="M451.8 92.033h146.533c9.794 0 17.734 7.94 17.734 17.734s-7.94 17.733-17.734 17.733H451.8c-9.794 0-17.733-7.94-17.733-17.733 0-9.794 7.94-17.734 17.733-17.734z" fill-opacity=".1" fill="#157EFB"/>
+        <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="17.733" letter-spacing="-.38" fill="#222" transform="translate(434.067 92.033)">
+                                <tspan x="12.667" y="23.067">최성규 [Sungkyu Choi]</tspan>
+                            </text>
+        <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="19" fill="#767676" transform="translate(315 81)">
+                            <tspan x="20.267" y="33.1">보낸사람</tspan>
+                        </text>
+        <g transform="translate(406.2 98.367)" fill-rule="nonzero">
+            <circle fill="#989898" transform="rotate(-180 10.133 10.133)" cx="10.133" cy="10.133" r="7.6"/>
+            <path d="m7.151 10.319 2.534-2.534a.635.635 0 0 1 .896 0l2.534 2.534a.635.635 0 0 1-.897.896L10.133 9.13l-2.085 2.086a.635.635 0 0 1-.897-.896z" fill="#FFF"/>
+        </g>
+        <path fill="#FFF" d="M315 138h475v154H315z"/>
+        <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="19" fill="#767676" transform="translate(315 138)">
+                            <tspan x="20.267" y="36.9">받는사람</tspan>
+                        </text>
+        <g fill="#157EFB">
+            <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="16.467" transform="translate(568.333 251.633)">
+                                <tspan x="30.4" y="15">전체 약속초대</tspan>
+                            </text>
+            <path d="M574.135 266.01c.094-.153.21-.248.346-.282a.57.57 0 0 1 .438.09c.213.14.41.237.592.291.181.054.385.081.605.081.242 0 .446-.022.607-.068a1.03 1.03 0 0 0 .385-.185.66.66 0 0 0 .207-.275.906.906 0 0 0 .067-.347v-.075c0-.3-.098-.515-.295-.657-.2-.144-.536-.218-.997-.218h-.493c-.166 0-.289-.057-.366-.17a.674.674 0 0 1-.111-.39c0-.153.038-.283.111-.391.079-.114.2-.171.366-.171h.39c.4 0 .697-.076.88-.226.182-.145.273-.373.273-.676v-.028a.634.634 0 0 0-.232-.522c-.156-.13-.417-.196-.774-.196-.213 0-.398.035-.547.106-.15.07-.308.176-.465.317a.526.526 0 0 1-.79-.063.548.548 0 0 1-.135-.397.668.668 0 0 1 .156-.381c.204-.223.455-.4.753-.53a2.606 2.606 0 0 1 1.038-.193c.382 0 .715.048.998.142.284.093.521.221.71.38.186.158.325.345.415.556.089.21.133.432.133.66v.046c0 .171-.024.342-.074.511a1.66 1.66 0 0 1-.583.841c-.095.071-.198.13-.308.179.117.026.23.063.342.109.172.07.327.168.46.292.134.124.243.28.322.462.08.182.121.4.121.646v.093a1.813 1.813 0 0 1-.64 1.387c-.206.18-.468.324-.775.432-.307.106-.667.16-1.065.16a4.09 4.09 0 0 1-1.013-.118 3.003 3.003 0 0 1-.877-.382.556.556 0 0 1-.268-.392.638.638 0 0 1 .093-.447zm5.465-4.021a.52.52 0 0 1 .277-.37l1.567-.871c.162-.088.305-.151.424-.19a1.21 1.21 0 0 1 .36-.057c.188 0 .348.043.475.128.13.09.198.236.198.433v5.68c0 .197-.067.343-.198.431a.78.78 0 0 1-.447.13.768.768 0 0 1-.446-.13c-.132-.088-.199-.234-.199-.43v-4.712l-1.117.64c-.168.096-.332.113-.48.056a.656.656 0 0 1-.342-.306.646.646 0 0 1-.072-.432zm-10 6.744a1.9 1.9 0 0 0 1.9 1.9h13.934a1.9 1.9 0 0 0 1.9-1.9v-10.767h-17.733v10.767zm15.834-15.834h-13.933c-1.049 0-1.9.852-1.9 1.902v1.898h17.733v-1.898c0-1.05-.851-1.902-1.9-1.902z" fill-rule="nonzero"/>
+        </g>
+        <g fill="#157EFB">
+            <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="16.467" transform="translate(431.533 251.633)">
+                                <tspan x="30.4" y="15">전체 메시지</tspan>
+                            </text>
+            <path d="M445.467 261.45a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9m-3.8 0a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9m-3.8 0a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9m10.772-8.55h-13.946a1.894 1.894 0 0 0-1.892 1.894v15.86c0 .794.452 1.078.648 1.165.081.035.222.081.402.081.243 0 .556-.084.891-.394l3.7-3.406h10.197a1.895 1.895 0 0 0 1.895-1.894v-11.412a1.895 1.895 0 0 0-1.895-1.894" fill-rule="nonzero"/>
+        </g>
+        <path d="M451.733 152.833h161.534c9.794 0 17.733 7.94 17.733 17.734s-7.94 17.733-17.733 17.733H451.733c-9.794 0-17.733-7.94-17.733-17.733 0-9.794 7.94-17.734 17.733-17.734z" fill-opacity=".1" fill="#157EFB"/>
+        <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="17.733" letter-spacing="-.38" fill="#222" transform="translate(434 152.833)">
+                                <tspan x="12.667" y="23.067">한숙경 [Sukkyoung Han]</tspan>
+                            </text>
+        <path d="M647.2 195.9h35.467c9.794 0 17.733 7.94 17.733 17.733 0 9.794-7.94 17.734-17.733 17.734H647.2c-9.794 0-17.733-7.94-17.733-17.734s7.94-17.733 17.733-17.733z" fill-opacity=".1" fill="#157EFB"/>
+        <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="17.733" letter-spacing="-.38" fill="#222" transform="translate(629.467 195.9)">
+                                <tspan x="12.667" y="23.067">안지영</tspan>
+                            </text>
+        <path d="M654.2 152.9h35.467c9.794 0 17.733 7.94 17.733 17.733 0 9.794-7.94 17.734-17.733 17.734H654.2c-9.794 0-17.733-7.94-17.733-17.734s7.94-17.733 17.733-17.733z" fill-opacity=".1" fill="#157EFB"/>
+        <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="17.733" letter-spacing="-.38" fill="#222" transform="translate(636.467 152.9)">
+                                <tspan x="12.667" y="23.067">이유진</tspan>
+                            </text>
+        <g>
+            <path d="M730.2 152.9h35.467c9.794 0 17.733 7.94 17.733 17.733 0 9.794-7.94 17.734-17.733 17.734H730.2c-9.794 0-17.733-7.94-17.733-17.734s7.94-17.733 17.733-17.733z" fill-opacity=".1" fill="#157EFB"/>
+            <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="17.733" letter-spacing="-.38" fill="#222" transform="translate(712.467 152.9)">
+                                <tspan x="12.667" y="23.067">김성빈</tspan>
+                            </text>
+        </g>
+        <g>
+            <path d="M451.8 195.9h154.533c9.794 0 17.734 7.94 17.734 17.733 0 9.794-7.94 17.734-17.734 17.734H451.8c-9.794 0-17.733-7.94-17.733-17.734s7.94-17.733 17.733-17.733z" fill-opacity=".1" fill="#157EFB"/>
+            <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="17.733" letter-spacing="-.38" fill="#222" transform="translate(434.067 195.9)">
+                                <tspan x="12.667" y="23.067">디자인시스템</tspan>
+                                <tspan x="102.423" y="23.067" font-family="Helvetica"> </tspan>
+                                <tspan x="106.97" y="23.067">가이드</tspan>
+                                <tspan x="151.848" y="23.067" font-family="Helvetica"> TF</tspan>
+                            </text>
+        </g>
+        <g transform="translate(197 169)">
+            <circle fill="#222" cx="17.5" cy="17.5" r="17.5"/>
+            <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="16" fill="#FFF">
+                            <tspan x="13.453" y="22">1</tspan>
+                        </text>
+            <path fill="#222" d="M34 17h85v1H34z"/>
+            <circle fill="#222" cx="118.5" cy="17.5" r="2.5"/>
+        </g>
+        <path stroke="#222" d="M315.5 80.5h111v211h-111zM428.5 80.5h361v162h-361zM428.5 244.5h361v34h-361z"/>
+        <g transform="translate(787 244)">
+            <circle fill="#222" cx="83.5" cy="17.5" r="17.5"/>
+            <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="16" fill="#FFF">
+                            <tspan x="79.266" y="22">3</tspan>
+                        </text>
+            <path fill="#222" d="M2 16.96h65v1.079H2z"/>
+            <circle fill="#222" cx="2.5" cy="17.5" r="2.5"/>
+        </g>
+        <g transform="translate(787 143)">
+            <ellipse fill="#222" cx="83.5" cy="18.5" rx="17.5" ry="18.5"/>
+            <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="16" fill="#FFF">
+                            <tspan x="79.469" y="23">2</tspan>
+                        </text>
+            <path fill="#222" d="M4 18h63v1H4z"/>
+            <circle fill="#222" cx="2.5" cy="18.5" r="2.5"/>
+        </g>
+    </g>
+</svg>

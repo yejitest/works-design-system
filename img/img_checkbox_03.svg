@@ -1,0 +1,66 @@
+<svg width="542" height="400" viewBox="0 0 542 400" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <filter x="-7.9%" y="-11.3%" width="115.7%" height="122.7%" filterUnits="objectBoundingBox" id="a">
+            <feOffset dx="1" dy="5" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feGaussianBlur stdDeviation="5" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0" in="shadowBlurOuter1" result="shadowMatrixOuter1"/>
+            <feMerge>
+                <feMergeNode in="shadowMatrixOuter1"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <rect fill="#EEE" width="542" height="400" rx="8"/>
+        <g filter="url(#a)" transform="translate(83 70)">
+            <rect fill="#FFF" width="375" height="260" rx="8"/>
+            <path fill="none" d="M0 208h375v52H0z"/>
+            <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="15" letter-spacing="-.1" fill="#222" transform="translate(0 208)">
+                                        <tspan x="50" y="31">중요 메일</tspan>
+                                    </text>
+            <g transform="translate(16 225)">
+                <path d="M0 0h18v18H0z"/>
+                <circle stroke="#CCC" fill="#FFF" cx="9" cy="9" r="8.5"/>
+            </g>
+            <path fill="none" d="M0 156h375v52H0z"/>
+            <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="15" letter-spacing="-.1" fill="#222" transform="translate(0 156)">
+                                        <tspan x="50" y="31">메모함</tspan>
+                                    </text>
+            <g transform="translate(16 173)">
+                <path d="M0 0h18v18H0z"/>
+                <circle stroke="#CCC" fill="#FFF" cx="9" cy="9" r="8.5"/>
+            </g>
+            <g>
+                <path fill="none" d="M0 104h375v52H0z"/>
+                <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="15" letter-spacing="-.1" fill="#222" transform="translate(0 104)">
+                                        <tspan x="50" y="30">보낸메일함</tspan>
+                                    </text>
+                <g transform="translate(16 121)">
+                    <path d="M0 0h18v18H0z"/>
+                    <circle stroke="#CCC" fill="#FFF" cx="9" cy="9" r="8.5"/>
+                </g>
+            </g>
+            <g>
+                <path fill="none" d="M0 52h375v52H0z"/>
+                <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="15" letter-spacing="-.1" fill="#157EFB" transform="translate(0 52)">
+                                        <tspan x="50" y="31">받은메일함</tspan>
+                                    </text>
+                <g transform="translate(16 69)">
+                    <path d="M0 0h18v18H0z"/>
+                    <circle fill="#157EFB" cx="9" cy="9" r="9"/>
+                    <path d="M7.084 13.833h-.016a.75.75 0 0 1-.56-.27l-3.334-4a.748.748 0 0 1 .096-1.056.748.748 0 0 1 1.056.096l2.782 3.338 6.087-6.695a.75.75 0 1 1 1.11 1.008L7.64 13.587a.748.748 0 0 1-.555.246" fill="#FFF" fill-rule="nonzero"/>
+                </g>
+            </g>
+            <g>
+                <path fill="none" d="M0 0h375v52H0z"/>
+                <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="15" letter-spacing="-.1" fill="#222">
+                                        <tspan x="50" y="31">전체 메일</tspan>
+                                    </text>
+                <g transform="translate(16 17)">
+                    <path d="M0 0h18v18H0z"/>
+                    <circle stroke="#CCC" fill="#FFF" cx="9" cy="9" r="8.5"/>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

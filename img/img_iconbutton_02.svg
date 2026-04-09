@@ -1,0 +1,53 @@
+<svg width="542" height="500" viewBox="0 0 542 500" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <filter x="-4.4%" y="-5.2%" width="109.3%" height="114.6%" filterUnits="objectBoundingBox" id="a">
+            <feOffset dx="1" dy="5" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feGaussianBlur stdDeviation="5" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0" in="shadowBlurOuter1"/>
+        </filter>
+        <filter x="-.1%" y="-1.4%" width="100.1%" height="101.9%" filterUnits="objectBoundingBox" id="c">
+            <feOffset dy="-.5" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0" in="shadowOffsetOuter1"/>
+        </filter>
+        <rect id="b" x="83.5" y="125" width="375" height="240" rx="8"/>
+        <path d="M0 0h375v46a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V0z" id="d"/>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <path d="M0 0h542v492a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V0z" fill="#EEE"/>
+        <g>
+            <use fill="#000" filter="url(#a)" xlink:href="#b"/>
+            <use fill="#FFF" xlink:href="#b"/>
+        </g>
+        <g transform="translate(83.5 301.5)">
+            <use fill="#000" filter="url(#c)" xlink:href="#d"/>
+            <use fill="#FFF" xlink:href="#d"/>
+        </g>
+        <path fill="none" d="M383 303h75v49h-75z" fill-opacity="0"/>
+        <g stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+            <path d="M408.716 319.125h22.559v22.5M403.525 346.875l27.75-27.75"/>
+        </g>
+        <path stroke="#222" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M309.291 343.413v-22.174l20.87 22.174v-22.174"/>
+        <path d="M313.204 342.76a3.913 3.913 0 1 1-7.825.001 3.913 3.913 0 0 1 7.825 0" fill="#FFF"/>
+        <path d="M313.204 342.76a3.913 3.913 0 1 1-7.825.001 3.913 3.913 0 0 1 7.825 0z" stroke="#222" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M313.204 321.891a3.913 3.913 0 1 1-7.825 0 3.913 3.913 0 0 1 7.825 0" fill="#FFF"/>
+        <path d="M313.204 321.891a3.913 3.913 0 1 1-7.825 0 3.913 3.913 0 0 1 7.825 0z" stroke="#222" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M334.074 321.891a3.914 3.914 0 1 1-7.827 0 3.914 3.914 0 0 1 7.827 0" fill="#FFF"/>
+        <path d="M334.074 321.891a3.914 3.914 0 1 1-7.827 0 3.914 3.914 0 0 1 7.827 0z" stroke="#222" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M334.074 342.76a3.914 3.914 0 1 1-7.827 0 3.914 3.914 0 0 1 7.827 0" fill="#FFF"/>
+        <path d="M334.074 342.76a3.914 3.914 0 1 1-7.827 0 3.914 3.914 0 0 1 7.827 0z" stroke="#222" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g>
+            <path d="M232.094 343.972V320.75c0-1.013-.82-1.833-1.833-1.833H202.15c-1.013 0-1.833.82-1.833 1.833v23.222c0 1.013.82 1.834 1.833 1.834h28.111c1.013 0 1.833-.82 1.833-1.834" fill="#FFF"/>
+            <path d="M232.094 343.972V320.75c0-1.013-.82-1.833-1.833-1.833H202.15c-1.013 0-1.833.82-1.833 1.833v23.222c0 1.013.82 1.834 1.833 1.834h28.111c1.013 0 1.833-.82 1.833-1.834z" stroke="#222" stroke-width="1.5"/>
+            <path d="M214.372 338.472h-7.333a1.832 1.832 0 0 1-1.833-1.833v-8.556c0-1.013.82-1.833 1.833-1.833h7.333c1.013 0 1.834.82 1.834 1.833v8.556c0 1.013-.82 1.833-1.834 1.833zM227.206 328.694h-6.112M227.206 334.806h-6.112" stroke="#222" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g>
+            <path d="M120.16 329.817h-7.825a1.956 1.956 0 0 1-1.957-1.956v-7.826c0-1.082.875-1.957 1.957-1.957h7.826c1.081 0 1.956.875 1.956 1.957v7.826a1.956 1.956 0 0 1-1.956 1.956zM120.16 346.774h-7.825a1.956 1.956 0 0 1-1.957-1.957v-7.826c0-1.081.875-1.956 1.957-1.956h7.826c1.081 0 1.956.875 1.956 1.956v7.826a1.956 1.956 0 0 1-1.956 1.957z" stroke="#222" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M130.987 338.948h-3.392a.26.26 0 0 1-.26-.261v-3.391a.26.26 0 0 1 .26-.261h3.392a.26.26 0 0 1 .26.26v3.392a.26.26 0 0 1-.26.26M134.9 342.86h-3.392a.26.26 0 0 1-.26-.26v-3.391a.26.26 0 0 1 .26-.261h3.392a.26.26 0 0 1 .26.26v3.392a.26.26 0 0 1-.26.26M130.987 346.774h-3.392a.26.26 0 0 1-.26-.261v-3.391a.26.26 0 0 1 .26-.261h3.392a.26.26 0 0 1 .26.26v3.392a.26.26 0 0 1-.26.26M138.813 346.774h-3.392a.26.26 0 0 1-.26-.261v-3.391a.26.26 0 0 1 .26-.261h3.392a.26.26 0 0 1 .26.26v3.392a.26.26 0 0 1-.26.26M138.813 338.948h-3.392a.26.26 0 0 1-.26-.261v-3.391a.26.26 0 0 1 .26-.261h3.392a.26.26 0 0 1 .26.26v3.392a.26.26 0 0 1-.26.26" fill="#222"/>
+            <path d="M137.117 329.817h-7.826a1.956 1.956 0 0 1-1.956-1.956v-7.826c0-1.082.875-1.957 1.956-1.957h7.826c1.082 0 1.957.875 1.957 1.957v7.826a1.956 1.956 0 0 1-1.957 1.956z" stroke="#222" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <text font-family="SFProDisplay-Bold, SF Pro Display" font-size="24" font-weight="bold" fill="#FF9600">
+                    <tspan x="25" y="43">Caution</tspan>
+                </text>
+        <path fill="#FF9600" d="M0 0h542v4H0z"/>
+    </g>
+</svg>

@@ -1,0 +1,141 @@
+<svg width="1106" height="500" viewBox="0 0 1106 500" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <path d="M8 0h459a8 8 0 0 1 8 8v412H0V8a8 8 0 0 1 8-8z" id="a"/>
+        <path id="c" d="M0 0h454.733v60.8H0z"/>
+        <path id="e" d="M0 0h454.733v60.8H0z"/>
+        <path id="g" d="M0 0h454.733v60.8H0z"/>
+        <path id="i" d="M0 0h454.733v60.8H0z"/>
+        <path id="k" d="M0 0h475v50.667H0z"/>
+        <filter x="-.1%" y="-.8%" width="100.2%" height="101.6%" filterUnits="objectBoundingBox" id="d">
+            <feOffset dy="1" in="SourceAlpha" result="shadowOffsetInner1"/>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"/>
+            <feColorMatrix values="0 0 0 0 0.933333333 0 0 0 0 0.933333333 0 0 0 0 0.933333333 0 0 0 1 0" in="shadowInnerInner1"/>
+        </filter>
+        <filter x="-.1%" y="-.8%" width="100.2%" height="101.6%" filterUnits="objectBoundingBox" id="f">
+            <feOffset dy="1" in="SourceAlpha" result="shadowOffsetInner1"/>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"/>
+            <feColorMatrix values="0 0 0 0 0.933333333 0 0 0 0 0.933333333 0 0 0 0 0.933333333 0 0 0 1 0" in="shadowInnerInner1"/>
+        </filter>
+        <filter x="-.1%" y="-.8%" width="100.2%" height="101.6%" filterUnits="objectBoundingBox" id="h">
+            <feOffset dy="1" in="SourceAlpha" result="shadowOffsetInner1"/>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"/>
+            <feColorMatrix values="0 0 0 0 0.933333333 0 0 0 0 0.933333333 0 0 0 0 0.933333333 0 0 0 1 0" in="shadowInnerInner1"/>
+        </filter>
+        <filter x="-.1%" y="-.8%" width="100.2%" height="101.6%" filterUnits="objectBoundingBox" id="j">
+            <feOffset dy="1" in="SourceAlpha" result="shadowOffsetInner1"/>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"/>
+            <feColorMatrix values="0 0 0 0 0.933333333 0 0 0 0 0.933333333 0 0 0 0 0.933333333 0 0 0 1 0" in="shadowInnerInner1"/>
+        </filter>
+        <filter x="-.1%" y="-1%" width="100.2%" height="102%" filterUnits="objectBoundingBox" id="l">
+            <feOffset dy="-1" in="SourceAlpha" result="shadowOffsetInner1"/>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"/>
+            <feColorMatrix values="0 0 0 0 0.866666667 0 0 0 0 0.866666667 0 0 0 0 0.866666667 0 0 0 1 0" in="shadowInnerInner1"/>
+        </filter>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <rect width="1106" height="500" rx="8" fill="#EEE"/>
+        <g transform="translate(315 80)">
+            <mask id="b" fill="#fff">
+                <use xlink:href="#a"/>
+            </mask>
+            <use fill="#FFF" xlink:href="#a"/>
+            <g opacity=".9" mask="url(#b)">
+                <path fill="#FFF" d="M0 221.8h475v198H0z"/>
+                <g transform="translate(20.267 342.2)">
+                    <use fill-opacity="0" fill="#D8D8D8" xlink:href="#c"/>
+                    <use fill="#000" filter="url(#d)" xlink:href="#c"/>
+                </g>
+                <g transform="translate(20.267 342.2)">
+                    <use fill="#FFF" xlink:href="#e"/>
+                    <use fill="#000" filter="url(#f)" xlink:href="#e"/>
+                </g>
+                <g transform="translate(20.267 361.2)" fill-rule="nonzero">
+                    <circle fill="#FD472B" cx="11.4" cy="11.4" r="11.4"/>
+                    <path d="M5.042 12.033a.622.622 0 0 1-.609-.633c0-.35.273-.633.61-.633h12.715c.336 0 .609.283.609.633 0 .35-.273.633-.61.633H5.043z" fill="#FFF"/>
+                </g>
+                <path d="M454.073 376.4c.364 0 .66.284.66.633 0 .35-.296.634-.66.634h-21.48a.647.647 0 0 1-.66-.634c0-.35.296-.633.66-.633h21.48zm0-3.8c.364 0 .66.284.66.633 0 .35-.296.634-.66.634h-21.48a.647.647 0 0 1-.66-.634c0-.35.296-.633.66-.633h21.48zm0-3.8c.364 0 .66.284.66.633 0 .35-.296.634-.66.634h-21.48a.647.647 0 0 1-.66-.634c0-.35.296-.633.66-.633h21.48z" fill="#C5C5C6"/>
+                <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="19" letter-spacing="-.127" fill="#222" transform="translate(20.267 342.2)">
+                                            <tspan x="32.933" y="36">[공유]</tspan>
+                                            <tspan x="78.255" y="36" font-family="Helvetica"> </tspan>
+                                            <tspan x="83.407" y="36">정규</tspan>
+                                            <tspan x="116.023" y="36" font-family="Helvetica"> </tspan>
+                                            <tspan x="121.176" y="36">배포 관리</tspan>
+                                        </text>
+                <g>
+                    <g transform="translate(20.267 220.6)">
+                        <use fill-opacity="0" fill="#D8D8D8" xlink:href="#g"/>
+                        <use fill="#000" filter="url(#h)" xlink:href="#g"/>
+                    </g>
+                    <g transform="translate(20.267 239.6)" fill-rule="nonzero">
+                        <circle fill="#FD472B" cx="11.4" cy="11.4" r="11.4"/>
+                        <path d="M5.042 12.033a.622.622 0 0 1-.609-.633c0-.35.273-.633.61-.633h12.715c.336 0 .609.283.609.633 0 .35-.273.633-.61.633H5.043z" fill="#FFF"/>
+                    </g>
+                    <path d="M454.073 254.8c.364 0 .66.284.66.633 0 .35-.296.634-.66.634h-21.48a.647.647 0 0 1-.66-.634c0-.35.296-.633.66-.633h21.48zm0-3.8c.364 0 .66.284.66.633 0 .35-.296.634-.66.634h-21.48a.647.647 0 0 1-.66-.634c0-.35.296-.633.66-.633h21.48zm0-3.8c.364 0 .66.284.66.633 0 .35-.296.634-.66.634h-21.48a.647.647 0 0 1-.66-.634c0-.35.296-.633.66-.633h21.48z" fill="#C5C5C6"/>
+                    <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="19" letter-spacing="-.127" fill="#222" transform="translate(20.267 220.6)">
+                                            <tspan x="32.933" y="36">[공유]</tspan>
+                                            <tspan x="78.255" y="36" font-family="Helvetica"> </tspan>
+                                            <tspan x="83.407" y="36">디자인 시스템</tspan>
+                                        </text>
+                </g>
+                <g>
+                    <g transform="translate(20.267 281.4)">
+                        <use fill-opacity="0" fill="#D8D8D8" xlink:href="#i"/>
+                        <use fill="#000" filter="url(#j)" xlink:href="#i"/>
+                    </g>
+                    <g transform="translate(20.267 300.4)" fill-rule="nonzero">
+                        <circle fill="#FD472B" cx="11.4" cy="11.4" r="11.4"/>
+                        <path d="M5.042 12.033a.622.622 0 0 1-.609-.633c0-.35.273-.633.61-.633h12.715c.336 0 .609.283.609.633 0 .35-.273.633-.61.633H5.043z" fill="#FFF"/>
+                    </g>
+                    <path d="M454.073 315.6c.364 0 .66.284.66.633 0 .35-.296.634-.66.634h-21.48a.647.647 0 0 1-.66-.634c0-.35.296-.633.66-.633h21.48zm0-3.8c.364 0 .66.284.66.633 0 .35-.296.634-.66.634h-21.48a.647.647 0 0 1-.66-.634c0-.35.296-.633.66-.633h21.48zm0-3.8c.364 0 .66.284.66.633 0 .35-.296.634-.66.634h-21.48a.647.647 0 0 1-.66-.634c0-.35.296-.633.66-.633h21.48z" fill="#C5C5C6"/>
+                    <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="19" letter-spacing="-.127" fill="#222" transform="translate(20.267 281.4)">
+                                            <tspan x="32.933" y="36">[공유]</tspan>
+                                            <tspan x="78.255" y="36" font-family="Helvetica"> LINE WORS UI</tspan>
+                                        </text>
+                </g>
+                <g>
+                    <path fill="#F5F5F6" d="M0 161h475v60.8H0z"/>
+                    <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="16.467" letter-spacing="-.11" fill="#666" transform="translate(0 161)">
+                                            <tspan x="20.267" y="45.4">내 캘린더</tspan>
+                                        </text>
+                </g>
+            </g>
+            <g mask="url(#b)">
+                <g transform="translate(0 111)">
+                    <use fill="#FFF" xlink:href="#k"/>
+                    <use fill="#000" filter="url(#l)" xlink:href="#k"/>
+                </g>
+                <path fill="none" d="M0 111h238.133v50.667H0z"/>
+                <text font-family="AppleSDGothicNeo-SemiBold, Apple SD Gothic Neo" font-size="19" font-weight="500" letter-spacing="-.253" fill="#157EFB" transform="translate(0 111)">
+                                            <tspan x="84.965" y="32.2">목록 표시</tspan>
+                                        </text>
+                <path fill="#157EFB" d="M72.2 159.133h95v2.534h-95z"/>
+                <g>
+                    <path fill="none" d="M238.133 111H475v50.667H238.133z"/>
+                    <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="19" fill="#222" transform="translate(238.133 111)">
+                                            <tspan x="81.2" y="32.2">표시 안 함</tspan>
+                                        </text>
+                </g>
+            </g>
+            <g mask="url(#b)">
+                <path d="M0 0h475v111.467H0z" fill="#FFF"/>
+                <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="19" fill="#222">
+                                    <tspan x="421.863" y="87.933">저장</tspan>
+                                </text>
+                <text font-family="AppleSDGothicNeo-SemiBold, Apple SD Gothic Neo" font-size="21.533" font-weight="500" fill="#222">
+                                    <tspan x="65.867" y="89.933">캘린더 목록 관리</tspan>
+                                </text>
+                <path d="m36.81 83.6 9.779-9.779a.949.949 0 1 0-1.344-1.342l-9.779 9.777-9.777-9.777a.95.95 0 0 0-1.344 1.342l9.778 9.779-9.778 9.779a.949.949 0 1 0 1.344 1.342l9.777-9.777 9.779 9.777a.947.947 0 0 0 1.344 0 .949.949 0 0 0 0-1.342L36.81 83.6z" fill="#222" fill-rule="nonzero"/>
+            </g>
+            <g mask="url(#b)">
+                <path d="M449.607 22.697c1.326 0 1.816.116 2.303.376.439.235.783.579 1.018 1.017.26.488.376.977.376 2.304v5.695c0 1.326-.116 1.816-.376 2.304a2.445 2.445 0 0 1-1.018 1.017c-.487.26-.977.376-2.303.376h-19.206c-1.327 0-1.817-.116-2.304-.376a2.445 2.445 0 0 1-1.017-1.017c-.26-.488-.376-.978-.376-2.304v-5.695c0-1.327.116-1.816.376-2.304a2.445 2.445 0 0 1 1.017-1.017c.487-.26.977-.376 2.304-.376z" stroke="#000" stroke-width="1.267" opacity=".35"/>
+                <path d="M455.204 26.708v5.067a2.749 2.749 0 0 0 0-5.067" fill="#000" fill-rule="nonzero" opacity=".4"/>
+                <path d="M430.769 24.597h18.47c.753 0 1.026.078 1.3.226.276.147.492.363.64.638.146.275.225.548.225 1.301v4.959c0 .753-.079 1.026-.226 1.3a1.535 1.535 0 0 1-.638.64c-.275.146-.548.225-1.301.225h-18.47c-.753 0-1.026-.079-1.301-.226a1.535 1.535 0 0 1-.639-.638c-.147-.275-.225-.548-.225-1.301v-4.959c0-.753.078-1.026.225-1.301.148-.275.364-.491.639-.638.275-.148.548-.226 1.3-.226zM410.027 24.954c2.818 0 5.528 1.082 7.57 3.022.154.15.4.148.551-.004l1.47-1.483a.409.409 0 0 0-.003-.58c-5.36-5.132-13.817-5.132-19.178 0a.409.409 0 0 0-.003.58l1.47 1.483a.392.392 0 0 0 .551.004 10.994 10.994 0 0 1 7.572-3.022zm0 4.823c1.548 0 3.04.575 4.189 1.613.155.148.4.144.55-.007l1.47-1.482a.41.41 0 0 0-.007-.584 9.11 9.11 0 0 0-12.402 0 .41.41 0 0 0-.006.584l1.468 1.482a.395.395 0 0 0 .552.007 6.243 6.243 0 0 1 4.186-1.613zm2.822 3.538a.399.399 0 0 0-.012-.58 4.354 4.354 0 0 0-5.62 0 .399.399 0 0 0-.013.58l2.54 2.561a.397.397 0 0 0 .564 0l2.54-2.561zM373.715 30.93h1.267c.7 0 1.266.567 1.266 1.267v2.533c0 .7-.567 1.267-1.266 1.267h-1.267c-.7 0-1.267-.567-1.267-1.267v-2.533c0-.7.567-1.267 1.267-1.267zm5.911-2.533h1.267c.7 0 1.266.567 1.266 1.267v5.066c0 .7-.567 1.267-1.266 1.267h-1.267c-.7 0-1.267-.567-1.267-1.267v-5.066c0-.7.568-1.267 1.267-1.267zm5.911-2.956h1.267c.7 0 1.267.568 1.267 1.267v8.022c0 .7-.568 1.267-1.267 1.267h-1.267c-.7 0-1.266-.567-1.266-1.267v-8.022c0-.7.567-1.267 1.266-1.267zm5.911-2.955h1.267c.7 0 1.267.567 1.267 1.267V34.73c0 .7-.567 1.267-1.267 1.267h-1.267c-.7 0-1.266-.567-1.266-1.267V23.753c0-.7.567-1.267 1.266-1.267z" fill="#000" fill-rule="nonzero"/>
+                <g fill="#000" font-family="SFProText-Semibold, SF Pro Text" font-size="19" font-weight="500" letter-spacing="-.38">
+                    <text transform="translate(27.793 8.975)">
+                                            <tspan x="14.55" y="24.751">9:41</tspan>
+                                        </text>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

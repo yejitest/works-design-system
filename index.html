@@ -1,0 +1,3588 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WORKS Design System</title>
+<style>
+:root{
+  --green:#03C75A;--blue:#157EFB;
+  --g900:#222;--g800:#434343;--g700:#555;--g650:#767676;--g400:#ccc;--g300:#eee;--g200:#f2f2f2;--g100:#fafafa;
+  --sw:220px;--hh:40px;--th:38px;--top:78px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR',sans-serif;background:#fff;color:var(--g900);line-height:1.7;font-size:14px;padding-top:var(--top)}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+
+/* Header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:200;height:var(--hh);background:var(--g900);display:flex;align-items:center;padding:0 18px;gap:8px}
+.logo{font-size:16px;font-weight:900;color:#fff;letter-spacing:-.5px}.logo b{color:var(--green)}
+.ver{font-size:10px;color:#777;background:rgba(255,255,255,.1);padding:1px 7px;border-radius:8px}
+
+/* Tab bar */
+.tabs{position:fixed;top:var(--hh);left:0;right:0;z-index:199;height:var(--th);background:#fff;border-bottom:1px solid var(--g300);display:flex;align-items:stretch;padding:0 16px;gap:0}
+.tabs button{background:none;border:none;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--g650);padding:0 14px;position:relative;transition:color .15s;white-space:nowrap}
+.tabs button:hover{color:var(--g900)}
+.tabs button.on{color:var(--green)}
+.tabs button.on::after{content:'';position:absolute;bottom:0;left:8px;right:8px;height:2px;background:var(--green);border-radius:2px 2px 0 0}
+
+/* Layout — sidebar sticky, main scrolls with window */
+.wrap{display:flex;align-items:flex-start;min-height:calc(100vh - var(--top))}
+
+/* Sidebar */
+.side{
+  width:var(--sw);flex-shrink:0;
+  position:sticky;top:var(--top);
+  height:calc(100vh - var(--top));
+  overflow-y:auto;
+  background:var(--g100);border-right:1px solid var(--g300);
+  padding:8px 0;
+  scrollbar-width:thin;
+}
+.side::-webkit-scrollbar{width:3px}.side::-webkit-scrollbar-thumb{background:var(--g400);border-radius:2px}
+.side .gt{display:block;font-size:10px;font-weight:700;color:var(--g650);text-transform:uppercase;letter-spacing:.5px;padding:10px 12px 3px;user-select:none}
+.side a{display:block;padding:5px 12px 5px 18px;font-size:12px;color:var(--g800);cursor:pointer;transition:background .1s;border-left:2px solid transparent}
+.side a:hover{background:rgba(0,0,0,.04)}
+.side a.on{color:var(--green);background:rgba(3,199,90,.07);border-left-color:var(--green);font-weight:600}
+
+/* Main content */
+.main{flex:1;min-width:0;overflow-x:hidden}
+.tc{display:none}.tc.on{display:block}
+.content-inner{padding:24px 36px 80px;max-width:960px}
+
+/* Sections */
+.sec-title{font-size:20px;font-weight:800;margin:48px 0 16px;padding-bottom:8px;border-bottom:2.5px solid var(--g300)}
+.grp-title{font-size:16px;font-weight:700;margin:36px 0 10px;color:var(--g800);padding-left:10px;border-left:3px solid var(--green)}
+.page-block{border:1px solid var(--g300);border-radius:10px;padding:24px 28px;margin-bottom:20px;background:#fff}
+.page-block+.page-block{margin-top:0}
+
+/* Page title */
+.pg-title{font-size:18px;font-weight:700;margin-bottom:6px}
+.pg-desc{font-size:13px;color:var(--g700);margin-bottom:14px;line-height:1.6}
+.pg-files{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.btn-dl,.btn-fg{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:5px 12px;border-radius:6px;font-weight:500}
+.btn-dl{background:var(--g200);color:var(--g800)}
+.btn-dl:hover{background:var(--g300);text-decoration:none}
+.btn-fg{background:#EFF6FF;color:var(--blue)}
+.btn-fg:hover{background:#DBEAFE;text-decoration:none}
+.upd{font-size:11px;color:var(--g650);align-self:center}
+
+/* Kit sections */
+.kit,.kit_p{margin:16px 0;padding:16px;border-radius:8px;background:var(--g100)}
+.kit_p{background:#EFFFEF;border:1px solid #C3F0D0}
+.kit-h{font-size:14.5px;font-weight:700;margin-bottom:8px;color:var(--g900)}
+.kit-desc{font-size:13px;color:var(--g700);margin-bottom:10px;line-height:1.6;padding:8px 12px;background:rgba(255,255,255,.6);border-radius:6px}
+
+/* Example view */
+.ev{margin:10px 0}
+.ev-sub{font-size:12px;color:var(--g650);margin-bottom:6px;padding:4px 0;border-bottom:1px solid var(--g300)}
+.ev-desc{font-size:13px;color:var(--g700);margin:6px 0;padding:8px 12px;background:rgba(3,199,90,.06);border-left:3px solid var(--green);border-radius:0 5px 5px 0}
+
+/* Images */
+.fig{margin:10px 0;display:inline-block;max-width:100%}
+.fig img{max-width:100%;max-height:500px;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.1);display:block}
+.fig img:hover{box-shadow:0 3px 12px rgba(0,0,0,.18)}
+.pb{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}
+.ps{display:flex;flex-direction:column;gap:6px;max-width:320px}
+.ps img{max-width:100%;border-radius:6px;box-shadow:0 1px 5px rgba(0,0,0,.1)}
+.pd{font-size:12px;color:var(--g650);line-height:1.5}
+
+/* Anatomy list */
+.anat{margin:8px 0;padding-left:22px;font-size:13px}
+.anat li{margin:4px 0}
+.anat-d{color:var(--g700);font-weight:400}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;margin:10px 0;border-radius:8px;border:1px solid var(--g300)}
+.ct,.st{width:100%;border-collapse:collapse;font-size:12.5px;min-width:400px}
+.ct thead th,.st thead th{background:var(--g200);font-weight:600;padding:7px 10px;text-align:left;white-space:nowrap}
+.ct tbody td,.st tbody td,.st tbody th{padding:6px 10px;border-top:1px solid var(--g300);vertical-align:middle}
+.st tbody th{font-weight:600;white-space:nowrap;background:var(--g100)}
+.ct tbody tr:hover,.st tbody tr:hover{background:rgba(0,0,0,.025)}
+.sw{display:inline-block;width:20px;height:20px;border-radius:4px;border:1px solid rgba(0,0,0,.12);vertical-align:middle}
+code.hex{font-family:'SF Mono','Fira Code',monospace;font-size:11.5px;color:var(--g800)}
+.ct td code{font-family:'SF Mono','Fira Code',monospace;font-size:11.5px;color:#c7254e;background:#fdf2f4;padding:1px 4px;border-radius:3px}
+td.u{color:var(--g650);font-size:12px}
+.ct-grp{font-weight:700;font-size:13px;margin:14px 0 4px;color:var(--g800)}
+
+/* Footnote */
+.fn{font-size:12px;color:var(--g650);margin-top:8px;font-style:italic}
+
+/* Scroll to top */
+.stt{position:fixed;bottom:18px;right:18px;z-index:300;width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;border:none;cursor:pointer;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s;line-height:36px;text-align:center}
+.stt.v{opacity:1;pointer-events:auto}
+
+/* Overview */
+.ov-hero{padding:40px 0 24px;border-bottom:1px solid var(--g300);margin-bottom:32px}
+.ov-hero h1{font-size:28px;font-weight:900;margin-bottom:8px}
+.ov-hero h1 span{color:var(--green)}
+.ov-hero p{font-size:15px;color:var(--g700);max-width:560px;line-height:1.7}
+.ov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.ov-card{border:1px solid var(--g300);border-radius:10px;padding:20px;cursor:pointer;transition:all .18s}
+.ov-card:hover{border-color:var(--green);box-shadow:0 2px 12px rgba(3,199,90,.12);transform:translateY(-2px)}
+.ov-card h3{font-size:14px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.ov-card h3 .ico{font-size:20px}
+.ov-card p{font-size:12.5px;color:var(--g650);line-height:1.55}
+.ov-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;background:var(--g200);color:var(--g700);padding:2px 7px;border-radius:10px;margin-top:10px;font-weight:500}
+
+@media(max-width:860px){
+  .side{display:none}.main{margin-left:0}
+  .content-inner{padding:20px 16px 60px}
+  .ov-grid{grid-template-columns:1fr}
+  .tabs{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="logo">W<b>DS</b></div>
+  <span class="ver">Ver 1.0.0</span>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="on" data-t="ov">Overview</button>
+  <button data-t="ph">Brand Philosophy</button>
+  <button data-t="bf">Brand Foundation</button>
+  <button data-t="ac">App Components</button>
+</nav>
+
+<div class="wrap">
+  <aside class="side" id="side"></aside>
+  <main class="main">
+
+    <!-- Overview -->
+    <div id="t-ov" class="tc on">
+      <div class="content-inner">
+        <div class="ov-hero">
+          <h1>WORKS <span>Design System</span></h1>
+          <p>웍스 디자인 시스템은 가이드라인 · 라이브러리 · 스토리북으로 구성되어 있습니다.<br>누구나 쉽게 화면 설계가 가능하도록 지원하며, 일관된 사용자 경험을 만들어보세요.</p>
+        </div>
+        <div class="ov-grid">
+          <div class="ov-card" onclick="go('ph')">
+            <h3><span class="ico">💬</span>Brand Philosophy</h3>
+            <p>브랜드 메시지 — 라인웍스의 가치를 사용자에게 전달하기 위한 커뮤니케이션 핵심 요소</p>
+            <span class="ov-badge">1개 섹션</span>
+          </div>
+          <div class="ov-card" onclick="go('bf')">
+            <h3><span class="ico">🎨</span>Brand Foundation</h3>
+            <p>Brand Mark · Color · Typeface · Photography · Graphic Asset · Screen Mockup · Service Icon · Document Template</p>
+            <span class="ov-badge">11개 섹션</span>
+          </div>
+          <div class="ov-card" onclick="go('ac')">
+            <h3><span class="ico">🧩</span>App Components</h3>
+            <p>Foundation · Button · Controls · Input · List · Message · Tab · Toolbar · Combined Component</p>
+            <span class="ov-badge">31개 컴포넌트</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand Philosophy -->
+    <div id="t-ph" class="tc">
+      <div class="content-inner">
+        <h3 class="pg-title" id="pg-04_brand_message">Brand message</h3>
+<p class="pg-desc">브랜드 메시지는 라인웍스의 가치를 사용자에게 전달하기 위한 커뮤니케이션 핵심 요소입니다. 가이드 외 협의되지 않은 다른 메시지의 활용은 금지합니다.</p>
+<div class="pg-files"><a href="https://works.do/xphbEZ" target="_blank" class="btn-dl">↓ UDShinGoPro_Font.zip (121.5 MB)</a> <a href="https://works.do/x9PsSQ" target="_blank" class="btn-dl">↓ NotoSans_JP_Font.zip (150.5 MB)</a></div>
+<section class="kit_p">
+<div class="ev">
+<figure class="fig"><img src="img/img_brandmessage_01.svg" alt="현장에 강한 업무용 라인" loading="lazy"></figure>
+<p class="fn">* 권장 서체: · - UD Shin Go Pro Demibold / Bold / Heavy · - Noto Sans JP Medium / Bold / Black</p>
+</div>
+</section>
+<section class="kit">
+<div class="ev">
+<figure class="fig"><img src="img/img_brandmessage_02.svg" alt="스마트폰 하나로 현장이 움직인다" loading="lazy"></figure>
+<p class="fn">* 권장 서체: · - UD Shin Go Pro Demibold / Bold / Heavy · - Noto Sans JP Medium / Bold / Black</p>
+</div>
+</section>
+<section class="kit">
+<div class="ev">
+<figure class="fig"><img src="img/img_brandmessage_03.svg" alt="라인과 같은 간편함을 일하는 현장에서도" loading="lazy"></figure>
+<p class="fn">* 권장 서체: · - UD Shin Go Pro Demibold / Bold / Heavy · - Noto Sans JP Medium / Bold / Black</p>
+</div>
+</section>
+      </div>
+    </div>
+
+    <!-- Brand Foundation -->
+    <div id="t-bf" class="tc">
+      <div class="content-inner">
+        <h2 class="sec-title">Brand Mark</h2>
+<div class="page-block"><h3 class="pg-title" id="pg-06_logotype">Logotype</h3>
+<p class="pg-desc">로고타입은 브랜드 이미지를 대표하여 커뮤니케이션 전반에 활용합니다. 끝이 둥글게 마무리된 서체와 밝은 그린 색상으로 디자인되어 친근함과 전문적인 이미지를 전달합니다.</p>
+<div class="pg-files"><a href="https://works.do/Fiwhm4" target="_blank" class="btn-dl">↓ LW_Logotype.pdf (150.5 MB)</a> <a href="https://works.do/FRSFzv" target="_blank" class="btn-dl">↓ LW_Logotype.ai (150.5 MB)</a></div>
+<section class="kit_p">
+<h4 class="kit-h">Logotype</h4>
+<p class="kit-desc">로고타입은 Single line을 우선순위로 사용합니다.</p>
+<div class="ev">
+<p class="ev-sub"><b>Single line</b></p>
+<figure class="fig"><img src="img/img_logotype_01.svg" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Stacked</b></p>
+<figure class="fig"><img src="img/img_logotype_02.svg" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Margin</h4>
+<p class="kit-desc">로고타입의 가시성을 보장할 수 있도록 최소한의 공간을 확보해야 합니다.</p>
+<div class="ev">
+<p class="ev-sub"><b>Single line</b></p>
+<figure class="fig"><img src="img/img_logotype_03.svg" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Stacked</b></p>
+<figure class="fig"><img src="img/img_logotype_04.svg" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Regulation</h4>
+<div class="ev">
+<figure class="fig"><img src="img/don-t.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_logotype_05.svg" alt="Don't LINE WORKS" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_logotype_06.svg" alt="Don't LINE WORKS" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_logotype_07.svg" alt="Don't LINE WORKS" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_logotype_08.png" alt="Don't LINE WORKS" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_logotype_09.svg" alt="Don't LINE WORKS" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Color</h4>
+<div class="ev">
+<p class="ev-sub"><b>Primary color</b></p>
+<figure class="fig"><img src="img/img_logotype_10.svg" alt="LINE WORKS" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_logotype_11.svg" alt="LINE WORKS" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_logotype_10.svg" alt="LINE WORKS" loading="lazy">
+<p class="pd">HEX #03C75A / RGB 3, 199, 90 / CMYK 76, 0, 80, 0 / Pantone 7479C, 7479U</p>
+</div>
+<div class="ps">
+<img src="img/img_logotype_11.svg" alt="LINE WORKS" loading="lazy">
+<p class="pd">HEX #FFFFFF / RGB 255, 255, 255 / CMYK 0, 0, 0, 0</p>
+</div>
+</div>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Secondary color</b></p>
+<figure class="fig"><img src="img/img_logotype_12.svg" alt="LINE WORKS" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_logotype_13.svg" alt="LINE WORKS" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_logotype_12.svg" alt="LINE WORKS" loading="lazy">
+<p class="pd">HEX #000000 / RGB 0, 0, 0 / CMYK 0, 0, 0, 100</p>
+</div>
+<div class="ps">
+<img src="img/img_logotype_13.svg" alt="LINE WORKS" loading="lazy">
+<p class="pd">HEX #FFFFFF / RGB 255, 255, 255 / CMYK 0, 0, 0, 0</p>
+</div>
+</div>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Regulation</b></p>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Arrangement</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_logotype_15.svg" alt="Do 좌측/상단 배치" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_logotype_18.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy"></figure>
+<figure class="fig"><img src="img/img_logotype_19.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy"></figure>
+<figure class="fig"><img src="img/img_logotype_20.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy"></figure>
+<figure class="fig"><img src="img/img_logotype_21.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy"></figure>
+<figure class="fig"><img src="img/img_logotype_22.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy"></figure>
+<figure class="fig"><img src="img/img_logotype_23.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy"></figure>
+<figure class="fig"><img src="img/img_logotype_16.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy"></figure>
+<figure class="fig"><img src="img/img_logotype_24.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_logotype_25.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy"></figure>
+<figure class="fig"><img src="img/img_logotype_26.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy"></figure>
+<figure class="fig"><img src="img/img_logotype_27.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy"></figure>
+<figure class="fig"><img src="img/img_logotype_28.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_logotype_15.svg" alt="Do 좌측/상단 배치" loading="lazy">
+<img src="img/img_logotype_18.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy">
+<img src="img/img_logotype_19.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy">
+<img src="img/img_logotype_20.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy">
+<img src="img/img_logotype_21.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy">
+<img src="img/img_logotype_22.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy">
+<img src="img/img_logotype_23.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_logotype_16.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy">
+<img src="img/img_logotype_24.svg" alt="가이드 이미지 없음" loading="lazy">
+<img src="img/img_logotype_25.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy">
+<img src="img/img_logotype_26.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy">
+<img src="img/img_logotype_27.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy">
+<img src="img/img_logotype_28.svg" alt="Don't 텍스트와 로고를 조합하여 사용하지 않습니다." loading="lazy">
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Text writing</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_logotype_14.svg" alt="현장에 강한 업무용 라인" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage example</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_logotype_17.png" alt="현장에 강한 업무용 라인" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_logotype_29.png" alt="현장에 강한 업무용 라인" loading="lazy"></figure>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-13_app_icon">App icon</h3>
+<p class="pg-desc">앱 아이콘은 로고타입과 함께 브랜드 이미지를 대표합니다. 특히 좁은 공간에서 라인웍스를 상징하는데 효과적입니다. 앱 아이콘은 4개의 획이 겹쳐 ‘W’를 이루며 라인웍스의 본질인 협업을 상징적으로 표현합니다.</p>
+<div class="pg-files"><a href="https://works.do/xeM4xo" target="_blank" class="btn-dl">↓ LW_App_icon.pdf (150.5 MB)</a> <a href="https://works.do/GP1e8v" target="_blank" class="btn-dl">↓ LW_App_icon.ai (150.5 MB)</a></div>
+<section class="kit_p">
+<h4 class="kit-h">W Square</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_appicon_01.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Margin</h4>
+<p class="kit-desc">앱 아이콘의 가시성을 보장할 수 있도록 최소한의 공간을 확보해야 합니다.</p>
+<div class="ev">
+<figure class="fig"><img src="img/img_appicon_02.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Regulation</h4>
+<div class="ev">
+<figure class="fig"><img src="img/don-t.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_appicon_03.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_appicon_04.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_appicon_05.png" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_appicon_06.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_appicon_07.svg" alt="Caution" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Color</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_appicon_08.svg" alt="appicon" loading="lazy"></figure>
+</div>
+<div class="ev">
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Monotone</h4>
+<p class="kit-desc">모노톤 사용이 필요한 경우를 위해 제작되었습니다. 모노톤 앱 아이콘은 브랜드를 대표하는 요소로 사용할 수 없습니다. 모노톤 앱 아이콘 시 Brand Design에 문의 바랍니다.</p>
+<div class="ev">
+<figure class="fig"><img src="img/img_appicon_09.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_appicon_10.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_appicon_09.svg" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_appicon_10.svg" alt="appicon" loading="lazy">
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage example</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_appicon_11.png" alt="appicon" loading="lazy"></figure>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-23_combination">Combination</h3>
+<p class="pg-desc">로고타입과 앱 아이콘을 함께 사용하기 위해 제작된 조합형입니다. 콤비네이션 사용 시 Brand Design에 문의 바랍니다.</p>
+<div class="pg-files"><a href="https://works.do/G54y9L" target="_blank" class="btn-dl">↓ LW_Combination.pdf (150.5 MB)</a> <a href="https://works.do/GAp9cA" target="_blank" class="btn-dl">↓ LW_Combination.ai (150.5 MB)</a></div>
+<section class="kit_p">
+<h4 class="kit-h">Combination</h4>
+<div class="ev">
+<p class="ev-sub"><b>Primary combination</b></p>
+<figure class="fig"><img src="img/img_combination_01.svg" alt="color" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Reverse combination</b></p>
+<figure class="fig"><img src="img/img_combination_02.svg" alt="color" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Margin</h4>
+<p class="kit-desc">로고 조합형의 가시성을 보장할 수 있도록 최소한의 공간을 확보해야 합니다.</p>
+<div class="ev">
+<figure class="fig"><img src="img/img_combination_03.svg" alt="color" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage example</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_combination_04.png" alt="color" loading="lazy"></figure>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-08_partnerships">Partnerships</h3>
+<p class="pg-desc">파트너 및 협업 브랜드와 협력 관계를 나타낼 때 사용합니다. 가이드에 포함되지 않은 협력 관계의 경우 Brand Design에 문의 바랍니다.</p>
+<div class="pg-files"><a href="https://works.do/FsIEzG" target="_blank" class="btn-dl">↓ LW_Partnerships.pdf (150.5 MB)</a> <a href="https://works.do/FU2pjg" target="_blank" class="btn-dl">↓ LW_Partnerships.ai (150.5 MB)</a></div>
+<section class="kit_p">
+<h4 class="kit-h">Partner brand</h4>
+<p class="kit-desc">파트너사 로고를 함께 사용할 경우 로고의 높이와 비율을 시각적으로 동일하게 보이도록 배치합니다.</p>
+<div class="ev">
+<p class="ev-sub"><b>Single line</b></p>
+<figure class="fig"><img src="img/img_partnerships_01_2x.png" alt="partnerships" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Stacked</b></p>
+<figure class="fig"><img src="img/img_partnerships_02_2x.png" alt="partnerships" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Margin</b></p>
+<figure class="fig"><img src="img/img_partnerships_03_2x.png" alt="partnerships" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_partnerships_04_2x.png" alt="partnerships" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Collaboration brand</h4>
+<p class="kit-desc">협업사 로고를 함께 사용할 경우 로고의 높이와 비율을 시각적으로 동일하게 보이도록 배치합니다.</p>
+<div class="ev">
+<p class="ev-sub"><b>Single line</b></p>
+<figure class="fig"><img src="img/img_partnerships_05_2x.png" alt="partnerships" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Stacked</b></p>
+<figure class="fig"><img src="img/img_partnerships_06_2x.png" alt="partnerships" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Margin</b></p>
+<figure class="fig"><img src="img/img_partnerships_07_2x.png" alt="partnerships" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_partnerships_08_2x.png" alt="partnerships" loading="lazy"></figure>
+</div>
+</section></div>
+<h2 class="sec-title">Color</h2>
+<div class="page-block"><h3 class="pg-title" id="pg-24_color_brand">Color</h3>
+<p class="pg-desc">브랜드 컬러는 라인웍스의 이미지를 효과적으로 전달하는 요소 중 하나입니다. 일관된 브랜드 이미지를 위해 규정을 준수하여 사용합니다. *앱 서비스 컬러 가이드는 다음 메뉴에서 확인 바랍니다. (App compenents → Foundation → Color)</p>
+<div class="pg-files"><a href="https://works.do/x1Woyo" target="_blank" class="btn-dl">↓ LW_Color.pdf (150.5 MB)</a> <a href="https://works.do/5MLt4u" target="_blank" class="btn-dl">↓ LW_Color.ai (150.5 MB)</a></div>
+<section class="kit_p">
+<h4 class="kit-h">Primary color</h4>
+<p class="kit-desc">라인웍스의 대표 컬러는 그린(Green)으로 생명력과 변화를 상징하는 동시에 전 세대를 아우르는 안정적인 색상입니다. 주로 Black과 White를 함께 활용합니다.</p>
+<div class="ev">
+<figure class="fig"><img src="img/img_color_brand_01.svg" alt="color" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_color_brand_02.svg" alt="color" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_color_brand_03.svg" alt="color" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Primary color families</h4>
+<p class="kit-desc">Primary color로만 표현할 수 없고 확장성이 필요한 상황에 Primary color families를 사용합니다.</p>
+<div class="ev">
+<div class="pb">
+<div class="ps">
+</div>
+<div class="ps">
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Secondary color</h4>
+<p class="kit-desc">Primary color의 보조 색상으로 브랜드의 다양한 커뮤니케이션을 위해 사용합니다.</p>
+<div class="ev">
+</div>
+</section></div>
+<h2 class="sec-title">Typeface</h2>
+<div class="page-block"><h3 class="pg-title" id="pg-09_typeface">Typeface</h3>
+<p class="pg-desc">같은 양식의 서체는 사용자에게 일관된 경험을 제공합니다. 이를 위해 전용 서체를 규정에 맞게 사용합니다.</p>
+<div class="pg-files"><a href="https://works.do/xphbEZ" target="_blank" class="btn-dl">↓ UDShinGoPro_Font.zip (121.5 MB)</a> <a href="https://works.do/xVNzu3" target="_blank" class="btn-dl">↓ Volte_Font.zip (150.5 MB)</a> <a href="https://works.do/x9PsSQ" target="_blank" class="btn-dl">↓ NotoSans_JP_Font.zip (150.5 MB)</a></div>
+<section class="kit_p">
+<h4 class="kit-h">UD Shin GO Pro Family</h4>
+<p class="kit-desc">*사용범위: Online&Offline AD Title / Internal Branding / Stationery /
+                                        Promotion&Key Visual Title</p>
+<div class="ev">
+<figure class="fig"><img src="img/img_typeface_01.svg" alt="typeface" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_typeface_02.svg" alt="typeface" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_typeface_03.svg" alt="typeface" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_typeface_04.svg" alt="typeface" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_typeface_05.svg" alt="typeface" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_typeface_06.svg" alt="typeface" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Volte Family</h4>
+<p class="kit-desc">*사용범위: Online&Offline AD Title / Internal Branding / Stationery /
+                                        Promotion&Key Visual Title</p>
+<div class="ev">
+<figure class="fig"><img src="img/img_typeface_07.svg" alt="typeface" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_typeface_08.svg" alt="typeface" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_typeface_09.svg" alt="typeface" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_typeface_10.svg" alt="typeface" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_typeface_11.svg" alt="typeface" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Noto Sans JP Family</h4>
+<p class="kit-desc">*사용범위: Online&Offline Information Text / Video Subtitle / Brand Site Information
+                                        Text</p>
+<div class="ev">
+<figure class="fig"><img src="img/img_typeface_12.svg" alt="typeface" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_typeface_13.svg" alt="typeface" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_typeface_14.svg" alt="typeface" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_typeface_15.svg" alt="typeface" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_typeface_16.svg" alt="typeface" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_typeface_17.svg" alt="typeface" loading="lazy"></figure>
+</div>
+</section></div>
+<h2 class="sec-title">Photography</h2>
+<div class="page-block"><h3 class="pg-title" id="pg-22_photography">Photography</h3>
+<p class="pg-desc">사진은 브랜드 가치를 매우 효과적으로 전달하는 요소입니다. 일관된 브랜드 이미지를 위해 규정을 준수하여 사용합니다.</p>
+<div class="pg-files"><a href="https://works.do/xhVdIW" target="_blank" class="btn-dl">↓ LW_Photography.pdf (150.5 MB)</a></div>
+<section class="kit_p">
+<h4 class="kit-h">Point of view</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_photography_01.png" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Worker&Group</h4>
+<p class="kit-desc">*사진 사용을 위한 예시 이미지이며 작업에 사용할 수 없습니다.</p>
+<div class="ev">
+<figure class="fig"><img src="img/img_photography_02.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_03.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_04.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_05.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_06.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_07.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_08.png" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_photography_02.png" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_photography_03.png" alt="appicon" loading="lazy">
+</div>
+</div>
+<div class="pb">
+<div class="ps">
+<img src="img/img_photography_04.png" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_photography_05.png" alt="appicon" loading="lazy">
+</div>
+</div>
+<div class="pb">
+</div>
+<div class="pb">
+<div class="ps">
+<img src="img/img_photography_07.png" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_photography_08.png" alt="appicon" loading="lazy">
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Workplace</h4>
+<p class="kit-desc">*사진 사용을 위한 예시 이미지이며 작업에 사용할 수 없습니다.</p>
+<div class="ev">
+<figure class="fig"><img src="img/img_photography_09.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_10.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_11.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_12.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_13.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_14.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_15.png" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_photography_10.png" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_photography_11.png" alt="appicon" loading="lazy">
+</div>
+</div>
+<div class="pb">
+<div class="ps">
+<img src="img/img_photography_12.png" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_photography_13.png" alt="appicon" loading="lazy">
+</div>
+</div>
+<div class="pb">
+<div class="ps">
+<img src="img/img_photography_14.png" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_photography_15.png" alt="appicon" loading="lazy">
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Use smartphone</h4>
+<p class="kit-desc">*사진 사용을 위한 예시 이미지이며 작업에 사용할 수 없습니다.</p>
+<div class="ev">
+<figure class="fig"><img src="img/img_photography_16.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_17.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_18.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_19.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_20.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_21.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_22.png" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_photography_16.png" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_photography_17.png" alt="appicon" loading="lazy">
+</div>
+</div>
+<div class="pb">
+<div class="ps">
+<img src="img/img_photography_18.png" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_photography_19.png" alt="appicon" loading="lazy">
+</div>
+</div>
+<div class="pb">
+</div>
+<div class="pb">
+<div class="ps">
+<img src="img/img_photography_21.png" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_photography_22.png" alt="appicon" loading="lazy">
+</div>
+</div>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_photography_16.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_17.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_18.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_19.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_20.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_21.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_22.png" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_photography_16.png" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_photography_17.png" alt="appicon" loading="lazy">
+</div>
+</div>
+<div class="pb">
+<div class="ps">
+<img src="img/img_photography_18.png" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_photography_19.png" alt="appicon" loading="lazy">
+</div>
+</div>
+<div class="pb">
+</div>
+<div class="pb">
+<div class="ps">
+<img src="img/img_photography_21.png" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_photography_22.png" alt="appicon" loading="lazy">
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Regulation</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_photography_23.png" alt="checkbox" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_24.png" alt="checkbox" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_25.png" alt="checkbox" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_26.png" alt="checkbox" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_27.png" alt="checkbox" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_photography_28.png" alt="checkbox" loading="lazy"></figure>
+</div>
+</section></div>
+<h2 class="sec-title">Graphic Asset</h2>
+<div class="page-block"><h3 class="pg-title" id="pg-12_graphic_asset">Graphic asset</h3>
+<p class="pg-desc">심볼마크에서 발전되어 제작된 그래픽 에셋입니다. 브랜드 이미지를 식별하는 용도로 사용합니다.</p>
+<div class="pg-files"><a href="https://works.do/GKqfQn" target="_blank" class="btn-dl">↓ LW_Graphic_asset.pdf (121.5 MB)</a> <a href="https://works.do/xQDufM" target="_blank" class="btn-dl">↓ LW_Graphic_asset.ai (121.5 MB)</a></div>
+<section class="kit_p">
+<h4 class="kit-h">Graphic motif</h4>
+<p class="kit-desc">그래픽 모티프는 Filled 타입을 우선순위로 사용합니다.</p>
+<div class="ev">
+<p class="ev-sub"><b>Filled type (Primary)</b></p>
+<figure class="fig"><img src="img/img_graphicasset_01.svg" alt="graphicasset" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Line type (Primary)</b></p>
+<figure class="fig"><img src="img/img_graphicasset_02.svg" alt="graphicasset" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_graphicasset_03.svg" alt="graphicasset" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_graphicasset_04.svg" alt="graphicasset" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_graphicasset_03.svg" alt="graphicasset" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_graphicasset_04.svg" alt="graphicasset" loading="lazy">
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Regulation</h4>
+<div class="ev">
+<figure class="fig"><img src="img/don-t.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_graphicasset_05.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_graphicasset_06.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_graphicasset_07.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_graphicasset_08.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_graphicasset_09.svg" alt="Caution" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_graphicasset_10.svg" alt="Caution" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Graphic pattern</h4>
+<p class="kit-desc">그래픽 패턴은 Filled 타입을 우선순위로 사용합니다.</p>
+<div class="ev">
+<p class="ev-sub"><b>Filled type (Primary)</b></p>
+<figure class="fig"><img src="img/img_graphicasset_11.svg" alt="graphicasset" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Line type (Secondary)</b></p>
+<figure class="fig"><img src="img/img_graphicasset_12.svg" alt="graphicasset" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage example</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_graphicasset_13_2x.png" alt="graphicasset" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_graphicasset_14_2x.png" alt="graphicasset" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_graphicasset_15_2x.png" alt="graphicasset" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_graphicasset_16_2x.png" alt="graphicasset" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_graphicasset_17_2x.png" alt="graphicasset" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_graphicasset_18_2x.png" alt="graphicasset" loading="lazy"></figure>
+</div>
+</section></div>
+<h2 class="sec-title">Screen Mockup</h2>
+<div class="page-block"><h3 class="pg-title" id="pg-11_screen_mockup">Screen mockup</h3>
+<p class="pg-desc">서비스 화면을 잘 보여주기 위해 제작된 전용 스크린 목업입니다. 각 용도에 맞는 스크린 목업을 사용합니다.</p>
+<div class="pg-files"><a href="https://works.do/F2zBx8" target="_blank" class="btn-dl">↓ LW_Screen_mockup.pdf (121.5 MB)</a> <a href="https://works.do/FzgDOT" target="_blank" class="btn-dl">↓ LW_Screen_mockup.ai (121.5 MB)</a></div>
+<section class="kit_p">
+<h4 class="kit-h">Primary phone mockup</h4>
+<div class="ev">
+<p class="ev-sub"><b>iOS / White</b></p>
+<figure class="fig"><img src="img/img_screenmockup_01_2x.png" alt="screenmockup" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_screenmockup_02_2x.png" alt="screenmockup" loading="lazy"></figure>
+<div class="pb">
+</div>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>iOS / Black</b></p>
+<figure class="fig"><img src="img/img_screenmockup_03_2x.png" alt="screenmockup" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_screenmockup_04_2x.png" alt="screenmockup" loading="lazy"></figure>
+<div class="pb">
+</div>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Android / White</b></p>
+<figure class="fig"><img src="img/img_screenmockup_05_2x.png" alt="screenmockup" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_screenmockup_06_2x.png" alt="screenmockup" loading="lazy"></figure>
+<div class="pb">
+</div>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Android / Black</b></p>
+<figure class="fig"><img src="img/img_screenmockup_07_2x.png" alt="screenmockup" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_screenmockup_08_2x.png" alt="screenmockup" loading="lazy"></figure>
+<div class="pb">
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Primary tablet mockup</h4>
+<div class="ev">
+<p class="ev-sub"><b>White</b></p>
+<figure class="fig"><img src="img/img_screenmockup_17_2x.png" alt="screenmockup" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Black</b></p>
+<figure class="fig"><img src="img/img_screenmockup_18_2x.png" alt="screenmockup" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Primary PC mockup</h4>
+<div class="ev">
+<p class="ev-sub"><b>White</b></p>
+<figure class="fig"><img src="img/img_screenmockup_19_2x.png" alt="screenmockup" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Black</b></p>
+<figure class="fig"><img src="img/img_screenmockup_20_2x.png" alt="screenmockup" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">iOS phone mockup</h4>
+<div class="ev">
+<p class="ev-sub"><b>Silver</b></p>
+<figure class="fig"><img src="img/img_screenmockup_09_2x.png" alt="screenmockup" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_screenmockup_10_2x.png" alt="screenmockup" loading="lazy"></figure>
+<div class="pb">
+</div>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Dark gray</b></p>
+<figure class="fig"><img src="img/img_screenmockup_11_2x.png" alt="screenmockup" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_screenmockup_12_2x.png" alt="screenmockup" loading="lazy"></figure>
+<div class="pb">
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Android phone mockup</h4>
+<div class="ev">
+<p class="ev-sub"><b>Silver</b></p>
+<figure class="fig"><img src="img/img_screenmockup_13_2x.png" alt="screenmockup" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_screenmockup_14_2x.png" alt="screenmockup" loading="lazy"></figure>
+<div class="pb">
+</div>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Dark gray</b></p>
+<figure class="fig"><img src="img/img_screenmockup_15_2x.png" alt="screenmockup" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_screenmockup_16_2x.png" alt="screenmockup" loading="lazy"></figure>
+<div class="pb">
+</div>
+</div>
+</section></div>
+<h2 class="sec-title">Service Icon</h2>
+<div class="page-block"><h3 class="pg-title" id="pg-10_service_icon">Service icon</h3>
+<p class="pg-desc">디지털 미디어 광고와 기능 소개 등. 정보 전달이 필요한 콘텐츠 제작에 사용되는 서비스 아이콘입니다. 라인웍스 앱 기능 아이콘과 혼용하지 않습니다.</p>
+<div class="pg-files"><a href="https://works.do/FuHUZD" target="_blank" class="btn-dl">↓ LW_Service_icon.pdf (150.5 MB)</a> <a href="https://works.do/5MJAZF" target="_blank" class="btn-dl">↓ LW_Service_icon.ai (150.5 MB)</a></div>
+<section class="kit_p">
+<h4 class="kit-h">Service icon</h4>
+<div class="ev">
+<p class="ev-sub"><b>Base grid</b></p>
+<figure class="fig"><img src="img/img_serviceicon_01.svg" alt="typeface" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Line type</b></p>
+<figure class="fig"><img src="img/img_serviceicon_02.svg" alt="typeface" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Filled type</b></p>
+<figure class="fig"><img src="img/img_serviceicon_04.svg" alt="typeface" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Square Combination</h4>
+<div class="ev">
+<p class="ev-sub"><b>Base grid</b></p>
+<figure class="fig"><img src="img/img_serviceicon_06.svg" alt="typeface" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Line type</b></p>
+<figure class="fig"><img src="img/img_serviceicon_07.svg" alt="typeface" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Filled type</b></p>
+<figure class="fig"><img src="img/img_serviceicon_09.svg" alt="typeface" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Circular Combination</h4>
+<div class="ev">
+<p class="ev-sub"><b>Base grid</b></p>
+<figure class="fig"><img src="img/img_serviceicon_11.svg" alt="typeface" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Line type</b></p>
+<figure class="fig"><img src="img/img_serviceicon_12.svg" alt="typeface" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Filled type</b></p>
+<figure class="fig"><img src="img/img_serviceicon_14.svg" alt="typeface" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Multi-color icons</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_serviceicon_16.svg" alt="typeface" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Regulation</h4>
+<div class="ev">
+<p class="ev-sub"><b>Incorrect</b></p>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/don-t.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_serviceicon_17.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_serviceicon_18.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_serviceicon_19.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_serviceicon_20.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_serviceicon_21.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_serviceicon_22.png" alt="Don't" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Incorrect (Combination)</b></p>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/don-t.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_serviceicon_23.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_serviceicon_24.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_serviceicon_25.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_serviceicon_26.png" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/caution.svg" alt="Caution" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_serviceicon_27.svg" alt="Caution" loading="lazy"></figure>
+</div>
+</section></div>
+<h2 class="sec-title">Document Template</h2>
+<div class="page-block"><h3 class="pg-title" id="pg-07_document_template">Document template</h3>
+<p class="pg-desc">쉽고 빠르게 문서 작업을 할 수 있도록 다양한 레이아웃과 디자인 에셋을 보유한 사내 공통 문서입니다. 외부로 유출되어 구성원 외에 관계자들이 사용하는 것은 금지합니다.</p>
+<div class="pg-files"><a href="https://connect.navercorp.com/internalDoc/viewList" target="_blank" class="btn-fg">◆ Document template</a></div>
+<section class="kit_p">
+<h4 class="kit-h">Document template</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_documenttemplate_02_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_documenttemplate_03_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_documenttemplate_04_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_documenttemplate_05_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_documenttemplate_06_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_documenttemplate_07_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_documenttemplate_08_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_documenttemplate_09_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_documenttemplate_10_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_documenttemplate_11_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_documenttemplate_12_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_documenttemplate_13_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_documenttemplate_14_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_documenttemplate_15_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_documenttemplate_16_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_documenttemplate_17_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_documenttemplate_18_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_documenttemplate_19_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_documenttemplate_20_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_documenttemplate_21_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_documenttemplate_22_2x.png" alt="제목을 입력하세요 나눔스퀘어 Heavy" loading="lazy"></figure>
+</div>
+</section></div>
+      </div>
+    </div>
+
+    <!-- App Components -->
+    <div id="t-ac" class="tc">
+      <div class="content-inner">
+        <h2 class="sec-title">Foundation</h2>
+<div class="page-block"><h3 class="pg-title" id="pg-25_color_app">Color</h3>
+<p class="pg-desc">컬러는 계층을 표현하고 행동 유도성에 영향을 주는 요소입니다. 일관된 사용자 경험을 위해 컬러 가이드를 준수하여 사용합니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/eo7q8VzVlHWl4YKnYMjFk8/?node-id=0%3A1" target="_blank" class="btn-fg">◆ Color · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Primary color</h4>
+<div class="ev">
+<div class="tbl-wrap"><table class="ct"><thead><tr><th>Token</th><th colspan="2">Color</th><th>Name</th><th>Usage</th></tr></thead><tbody>
+<tr><td><code>Green700</code></td><td><span class="sw" style="background:#03C75A"></span></td><td><code class="hex">#03C75A</code></td><td>LINE WORKS Green</td><td class="u">Theme</td></tr>
+<tr><td><code>Blue600</code></td><td><span class="sw" style="background:#157EFB"></span></td><td><code class="hex">#157EFB</code></td><td>LINE WORKS Blue</td><td class="u">Accent / Active</td></tr>
+<tr><td><code>Red640</code></td><td><span class="sw" style="background:#FD472B"></span></td><td><code class="hex">#FD472B</code></td><td>LINE WORKS Red</td><td class="u">Error / Warning</td></tr>
+<tr><td><code>Orange500</code></td><td><span class="sw" style="background:#F9A826"></span></td><td><code class="hex">#F9A826</code></td><td>LINE WORKS Orange</td><td class="u">Caution</td></tr>
+</tbody></table></div>
+<p class="ct-grp"><b>LINE WORKS Gray</b></p>
+<div class="tbl-wrap"><table class="ct"><thead><tr><th>Token</th><th colspan="2">Color</th><th>Name</th><th>Usage</th></tr></thead><tbody>
+<tr><td><code>Black</code></td><td><span class="sw" style="background:#000000"></span></td><td><code class="hex">#000000</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Gray 900</code></td><td><span class="sw" style="background:#222222"></span></td><td><code class="hex">#222222</code></td><td></td><td class="u">Primary text</td></tr>
+<tr><td><code>Gray 800</code></td><td><span class="sw" style="background:#434343"></span></td><td><code class="hex">#434343</code></td><td></td><td class="u">Secondary text</td></tr>
+<tr><td><code>Gray 750</code></td><td><span class="sw" style="background:#555555"></span></td><td><code class="hex">#555555</code></td><td></td><td class="u">Edit mode title</td></tr>
+<tr><td><code>Gray 650</code></td><td><span class="sw" style="background:#767676"></span></td><td><code class="hex">#767676</code></td><td></td><td class="u">Tertiary text</td></tr>
+<tr><td><code>Gray 580</code></td><td><span class="sw" style="background:#989898"></span></td><td><code class="hex">#989898</code></td><td></td><td class="u">Placeholder text</td></tr>
+<tr><td><code>Gray 400</code></td><td><span class="sw" style="background:#CCCCCC"></span></td><td><code class="hex">#CCCCCC</code></td><td></td><td class="u">Disabled Full button</td></tr>
+<tr><td><code>Gray 350</code></td><td><span class="sw" style="background:#DDDDDD"></span></td><td><code class="hex">#DDDDDD</code></td><td></td><td class="u">Line, Text button Outline</td></tr>
+<tr><td><code>Gray 300</code></td><td><span class="sw" style="background:#EEEEEE"></span></td><td><code class="hex">#EEEEEE</code></td><td></td><td class="u">Line</td></tr>
+<tr><td><code>Gray 150</code></td><td><span class="sw" style="background:#F5F5F6"></span></td><td><code class="hex">#F5F5F6</code></td><td></td><td class="u">Contents Margin</td></tr>
+<tr><td><code>Gray 100</code></td><td><span class="sw" style="background:#FAFAFA"></span></td><td><code class="hex">#FAFAFA</code></td><td></td><td class="u">BG</td></tr>
+<tr><td><code>White</code></td><td><span class="sw" style="background:#FFFFFF"></span></td><td><code class="hex">#FFFFFF</code></td><td></td><td class="u"></td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Rainbow color</h4>
+<div class="ev">
+<p class="ct-grp"><b>Free plan</b></p>
+<div class="tbl-wrap"><table class="ct"><thead><tr><th>Token</th><th colspan="2">Color</th><th>Name</th><th>Usage</th></tr></thead><tbody>
+<tr><td><code>Violet550</code></td><td><span class="sw" style="background:#786DD8"></span></td><td><code class="hex">#786DD8</code></td><td></td><td class="u"></td></tr>
+</tbody></table></div>
+<p class="ct-grp"><b>Icon button BG</b></p>
+<div class="tbl-wrap"><table class="ct"><thead><tr><th>Token</th><th colspan="2">Color</th><th>Name</th><th>Usage</th></tr></thead><tbody>
+<tr><td><code>Green700</code></td><td><span class="sw" style="background:#03C75A"></span></td><td><code class="hex">#03C75A</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Cyan560</code></td><td><span class="sw" style="background:#3AB6C1"></span></td><td><code class="hex">#3AB6C1</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Blue480</code></td><td><span class="sw" style="background:#7CAAE0"></span></td><td><code class="hex">#7CAAE0</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Blue270</code></td><td><span class="sw" style="background:#E8F2FF"></span></td><td><code class="hex">#E8F2FF</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Violet490</code></td><td><span class="sw" style="background:#8E8EDC"></span></td><td><code class="hex">#8E8EDC</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Gray600</code></td><td><span class="sw" style="background:#999999"></span></td><td><code class="hex">#999999</code></td><td></td><td class="u"></td></tr>
+</tbody></table></div>
+<p class="ct-grp"><b>Initial profile BG</b></p>
+<div class="tbl-wrap"><table class="ct"><thead><tr><th>Token</th><th colspan="2">Color</th><th>Name</th><th>Usage</th></tr></thead><tbody>
+<tr><td><code>Green500</code></td><td><span class="sw" style="background:#8BCB99"></span></td><td><code class="hex">#8BCB99</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Cyan490</code></td><td><span class="sw" style="background:#83BEB7"></span></td><td><code class="hex">#83BEB7</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Cyan420</code></td><td><span class="sw" style="background:#9ACCD7"></span></td><td><code class="hex">#9ACCD7</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>LightBlue480</code></td><td><span class="sw" style="background:#7FB8D9"></span></td><td><code class="hex">#7FB8D9</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Blue490</code></td><td><span class="sw" style="background:#86A4D4"></span></td><td><code class="hex">#86A4D4</code></td><td></td><td class="u"></td></tr>
+</tbody></table></div>
+<p class="ct-grp"><b>Message room</b></p>
+<div class="tbl-wrap"><table class="ct"><thead><tr><th>Token</th><th colspan="2">Color</th><th>Name</th><th>Usage</th></tr></thead><tbody>
+<tr><td><code>Blue320</code></td><td><span class="sw" style="background:#C5DFFF"></span></td><td><code class="hex">#C5DFFF</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Gray280</code></td><td><span class="sw" style="background:#EFEFEF"></span></td><td><code class="hex">#EFEFEF</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Yellow250</code></td><td><span class="sw" style="background:#DDDBD2"></span></td><td><code class="hex">#DDDBD2</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Green460</code></td><td><span class="sw" style="background:#D1DACE"></span></td><td><code class="hex">#D1DACE</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Purple340</code></td><td><span class="sw" style="background:#D8CCE2"></span></td><td><code class="hex">#D8CCE2</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Red260</code></td><td><span class="sw" style="background:#EBCECA"></span></td><td><code class="hex">#EBCECA</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Cyan360</code></td><td><span class="sw" style="background:#C3D7DD"></span></td><td><code class="hex">#C3D7DD</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>BlueGray380</code></td><td><span class="sw" style="background:#C7CDD5"></span></td><td><code class="hex">#C7CDD5</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Magenta370</code></td><td><span class="sw" style="background:#D8CAD2"></span></td><td><code class="hex">#D8CAD2</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>BlueGray720</code></td><td><span class="sw" style="background:#485D77"></span></td><td><code class="hex">#485D77</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Lemon500</code></td><td><span class="sw" style="background:#F5FF00"></span></td><td><code class="hex">#F5FF00</code></td><td></td><td class="u"></td></tr>
+</tbody></table></div>
+<p class="ct-grp"><b>Multi account BG</b></p>
+<div class="tbl-wrap"><table class="ct"><thead><tr><th>Token</th><th colspan="2">Color</th><th>Name</th><th>Usage</th></tr></thead><tbody>
+<tr><td><code>Gray700</code></td><td><span class="sw" style="background:#666666"></span></td><td><code class="hex">#666666</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Gray400</code></td><td><span class="sw" style="background:#CCCCCC"></span></td><td><code class="hex">#CCCCCC</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Red750</code></td><td><span class="sw" style="background:#9C2E2E"></span></td><td><code class="hex">#9C2E2E</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Rose650</code></td><td><span class="sw" style="background:#FF1844"></span></td><td><code class="hex">#FF1844</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Rose450</code></td><td><span class="sw" style="background:#FF80AB"></span></td><td><code class="hex">#FF80AB</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>DeepOrange720</code></td><td><span class="sw" style="background:#F54811"></span></td><td><code class="hex">#F54811</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>DeepOrange560</code></td><td><span class="sw" style="background:#FF7043"></span></td><td><code class="hex">#FF7043</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Orange600</code></td><td><span class="sw" style="background:#E89C0C"></span></td><td><code class="hex">#E89C0C</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Yellow550</code></td><td><span class="sw" style="background:#F0C00A"></span></td><td><code class="hex">#F0C00A</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Green880</code></td><td><span class="sw" style="background:#007402"></span></td><td><code class="hex">#007402</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>LightGreen600</code></td><td><span class="sw" style="background:#8BE428"></span></td><td><code class="hex">#8BE428</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>BlueGray520</code></td><td><span class="sw" style="background:#989EAA"></span></td><td><code class="hex">#989EAA</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Cyan730</code></td><td><span class="sw" style="background:#008786"></span></td><td><code class="hex">#008786</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Cyan500</code></td><td><span class="sw" style="background:#23E6E3"></span></td><td><code class="hex">#23E6E3</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Blue650</code></td><td><span class="sw" style="background:#3F5FBB"></span></td><td><code class="hex">#3F5FBB</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Violet780</code></td><td><span class="sw" style="background:#3800B3"></span></td><td><code class="hex">#3800B3</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Violet660</code></td><td><span class="sw" style="background:#6300EE"></span></td><td><code class="hex">#6300EE</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Purple620</code></td><td><span class="sw" style="background:#8A4BA6"></span></td><td><code class="hex">#8A4BA6</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Purple470</code></td><td><span class="sw" style="background:#B168FF"></span></td><td><code class="hex">#B168FF</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Magenta620</code></td><td><span class="sw" style="background:#BB3F85"></span></td><td><code class="hex">#BB3F85</code></td><td></td><td class="u"></td></tr>
+</tbody></table></div>
+<p class="ct-grp"><b>Calendar</b></p>
+<div class="tbl-wrap"><table class="ct"><thead><tr><th>Token</th><th colspan="2">Color</th><th>Name</th><th>Usage</th></tr></thead><tbody>
+<tr><td><code>Rose750</code></td><td><span class="sw" style="background:#A02131"></span></td><td><code class="hex">#A02131</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Rose650</code></td><td><span class="sw" style="background:#F35055"></span></td><td><code class="hex">#F35055</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Rose570</code></td><td><span class="sw" style="background:#EB8A9F"></span></td><td><code class="hex">#EB8A9F</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Rose340</code></td><td><span class="sw" style="background:#FBC9D3"></span></td><td><code class="hex">#FBC9D3</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Rose280</code></td><td><span class="sw" style="background:#FFE3E9"></span></td><td><code class="hex">#FFE3E9</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>DeepOrange780</code></td><td><span class="sw" style="background:#BE5233"></span></td><td><code class="hex">#BE5233</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>DeepOrange680</code></td><td><span class="sw" style="background:#F87331"></span></td><td><code class="hex">#F87331</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>DeepOrange480</code></td><td><span class="sw" style="background:#FF9C71"></span></td><td><code class="hex">#FF9C71</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>DeepOrange360</code></td><td><span class="sw" style="background:#FCCBB6"></span></td><td><code class="hex">#FCCBB6</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>DeepOrange310</code></td><td><span class="sw" style="background:#FAE3DA"></span></td><td><code class="hex">#FAE3DA</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Yellow720</code></td><td><span class="sw" style="background:#9F776A"></span></td><td><code class="hex">#9F776A</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Yellow650</code></td><td><span class="sw" style="background:#D19C21"></span></td><td><code class="hex">#D19C21</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Yellow500</code></td><td><span class="sw" style="background:#F9BC23"></span></td><td><code class="hex">#F9BC23</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Yellow380</code></td><td><span class="sw" style="background:#FFEC7F"></span></td><td><code class="hex">#FFEC7F</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Yellow300</code></td><td><span class="sw" style="background:#FDFAC1"></span></td><td><code class="hex">#FDFAC1</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Green850</code></td><td><span class="sw" style="background:#007136"></span></td><td><code class="hex">#007136</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Green720</code></td><td><span class="sw" style="background:#38A23A"></span></td><td><code class="hex">#38A23A</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>LightGreen730</code></td><td><span class="sw" style="background:#83B730"></span></td><td><code class="hex">#83B730</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>LightGreen450</code></td><td><span class="sw" style="background:#CFDF7E"></span></td><td><code class="hex">#CFDF7E</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>LightGreen330</code></td><td><span class="sw" style="background:#E9F2C2"></span></td><td><code class="hex">#E9F2C2</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Blue720</code></td><td><span class="sw" style="background:#16489F"></span></td><td><code class="hex">#16489F</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Blue580</code></td><td><span class="sw" style="background:#4B84D9"></span></td><td><code class="hex">#4B84D9</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>LightBlue540</code></td><td><span class="sw" style="background:#42AFDD"></span></td><td><code class="hex">#42AFDD</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>LightBlue460</code></td><td><span class="sw" style="background:#ACE1F0"></span></td><td><code class="hex">#ACE1F0</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>LightBlue300</code></td><td><span class="sw" style="background:#DAEFF3"></span></td><td><code class="hex">#DAEFF3</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Violet680</code></td><td><span class="sw" style="background:#5830B3"></span></td><td><code class="hex">#5830B3</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Violet600</code></td><td><span class="sw" style="background:#744DC8"></span></td><td><code class="hex">#744DC8</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Purple520</code></td><td><span class="sw" style="background:#9D65DB"></span></td><td><code class="hex">#9D65DB</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Purple350</code></td><td><span class="sw" style="background:#D4BFF3"></span></td><td><code class="hex">#D4BFF3</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Purple290</code></td><td><span class="sw" style="background:#EDE0FA"></span></td><td><code class="hex">#EDE0FA</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Gray850</code></td><td><span class="sw" style="background:#333333"></span></td><td><code class="hex">#333333</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Gray750</code></td><td><span class="sw" style="background:#555555"></span></td><td><code class="hex">#555555</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Gray600</code></td><td><span class="sw" style="background:#999999"></span></td><td><code class="hex">#999999</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Gray330</code></td><td><span class="sw" style="background:#E9E9E9"></span></td><td><code class="hex">#E9E9E9</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>White</code></td><td><span class="sw" style="background:#FFFFFF"></span></td><td><code class="hex">#FFFFFF</code></td><td></td><td class="u"></td></tr>
+</tbody></table></div>
+<p class="ct-grp"><b>File extension icon</b></p>
+<div class="tbl-wrap"><table class="ct"><thead><tr><th>Token</th><th colspan="2">Color</th><th>Name</th><th>Usage</th></tr></thead><tbody>
+<tr><td><code>Red620</code></td><td><span class="sw" style="background:#DA5937"></span></td><td><code class="hex">#DA5937</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Red580</code></td><td><span class="sw" style="background:#E76C4E"></span></td><td><code class="hex">#E76C4E</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Red560</code></td><td><span class="sw" style="background:#ED6E5B"></span></td><td><code class="hex">#ED6E5B</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>DeepOrange550</code></td><td><span class="sw" style="background:#F77D4D"></span></td><td><code class="hex">#F77D4D</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>DeepOrange530</code></td><td><span class="sw" style="background:#F68E49"></span></td><td><code class="hex">#F68E49</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Blue640</code></td><td><span class="sw" style="background:#477ED4"></span></td><td><code class="hex">#477ED4</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Blue630</code></td><td><span class="sw" style="background:#4389DD"></span></td><td><code class="hex">#4389DD</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Blue620</code></td><td><span class="sw" style="background:#4890E8"></span></td><td><code class="hex">#4890E8</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>LightBlue560</code></td><td><span class="sw" style="background:#43A6DD"></span></td><td><code class="hex">#43A6DD</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>LightBlue500</code></td><td><span class="sw" style="background:#6DB9EE"></span></td><td><code class="hex">#6DB9EE</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Orange650</code></td><td><span class="sw" style="background:#968069"></span></td><td><code class="hex">#968069</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Orange610</code></td><td><span class="sw" style="background:#DDA33E"></span></td><td><code class="hex">#DDA33E</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Orange470</code></td><td><span class="sw" style="background:#F8C64E"></span></td><td><code class="hex">#F8C64E</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Green690</code></td><td><span class="sw" style="background:#30A364"></span></td><td><code class="hex">#30A364</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Green640</code></td><td><span class="sw" style="background:#39B878"></span></td><td><code class="hex">#39B878</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>BlueGray620</code></td><td><span class="sw" style="background:#767988"></span></td><td><code class="hex">#767988</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>BlueGray400</code></td><td><span class="sw" style="background:#C4C6C9"></span></td><td><code class="hex">#C4C6C9</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>BlueGray320</code></td><td><span class="sw" style="background:#E2E3E5"></span></td><td><code class="hex">#E2E3E5</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Purple510</code></td><td><span class="sw" style="background:#9671DB"></span></td><td><code class="hex">#9671DB</code></td><td></td><td class="u"></td></tr>
+<tr><td><code>Magenta540</code></td><td><span class="sw" style="background:#D352B4"></span></td><td><code class="hex">#D352B4</code></td><td></td><td class="u"></td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Opacity</h4>
+<p class="kit-desc">LINE WORKS Black color의 투명도를 10% 단위로 조정하여 사용합니다. 10% 단위에 어긋나게 사용 되고 있는 투명도 값은 반올림하여
+                                        적용합니다.</p>
+<div class="ev">
+<div class="tbl-wrap"><table class="ct"><thead><tr><th>Token</th><th colspan="2">Color</th><th>Name</th><th>Usage</th></tr></thead><tbody>
+<tr><td><code>#000000 90%</code></td><td></td><td><code class="hex"></code></td><td></td><td class="u"></td></tr>
+<tr><td><code>#000000 80%</code></td><td></td><td><code class="hex"></code></td><td></td><td class="u"></td></tr>
+<tr><td><code>#000000 70%</code></td><td></td><td><code class="hex"></code></td><td></td><td class="u">Drive viewer, Message toast</td></tr>
+<tr><td><code>#000000 60%</code></td><td></td><td><code class="hex"></code></td><td></td><td class="u"></td></tr>
+<tr><td><code>#000000 50%</code></td><td></td><td><code class="hex"></code></td><td></td><td class="u">Img viewer title</td></tr>
+<tr><td><code>#000000 40%</code></td><td></td><td><code class="hex"></code></td><td></td><td class="u">Dimmed Layer, Disabled</td></tr>
+<tr><td><code>#000000 30%</code></td><td></td><td><code class="hex"></code></td><td></td><td class="u"></td></tr>
+<tr><td><code>#000000 20%</code></td><td></td><td><code class="hex"></code></td><td></td><td class="u"></td></tr>
+<tr><td><code>#000000 10%</code></td><td></td><td><code class="hex"></code></td><td></td><td class="u">Profile border</td></tr>
+</tbody></table></div>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-05_icon_library">Icon library</h3>
+<p class="pg-desc">LINE WORKS 서비스에 사용한 아이콘입니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/eo7q8VzVlHWl4YKnYMjFk8/?node-id=461%3A31" target="_blank" class="btn-fg">◆ Icon library · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit">
+<h4 class="kit-h">Action icons</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_iconlibrary_01.svg" alt="Action icons" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_iconlibrary_02.svg" alt="Action icons" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Tab bar</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_iconlibrary_03.svg" alt="Action icons" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_iconlibrary_04.svg" alt="Action icons" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">More button</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_iconlibrary_05.svg" alt="Action icons" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_iconlibrary_06.svg" alt="Action icons" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Menu icons</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_iconlibrary_07.svg" alt="Action icons" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_iconlibrary_08.svg" alt="Action icons" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Message attach</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_iconlibrary_09.svg" alt="Action icons" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_iconlibrary_10.svg" alt="Action icons" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Bullet icons</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_iconlibrary_11.svg" alt="Action icons" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_iconlibrary_12.svg" alt="Action icons" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">List icons</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_iconlibrary_13.svg" alt="Action icons" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_iconlibrary_14.svg" alt="Action icons" loading="lazy"></figure>
+</div>
+</section></div>
+<h2 class="sec-title">Components</h2>
+<h3 class="grp-title">Button</h3>
+<div class="page-block"><h3 class="pg-title" id="pg-27_fullpage_button">Fullpage button</h3>
+<p class="pg-desc">풀페이지 버튼은 전체를 대상으로 하는 주요 기능을 버튼으로 제공할 때 사용하는 컴포넌트입니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=0%3A1" target="_blank" class="btn-fg">◆ Fullpage button component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Background area</b><span class="anat-d"> — 버튼 배경 영역으로 컬러가 있거나 없을 수 있습니다.</span></li>
+<li><b>Text area</b><span class="anat-d"> — 버튼 내용을 최대 1줄까지 사용합니다.</span></li>
+<li><b>Outlined area</b><span class="anat-d"> — 버튼 아웃라인 영역으로 페이지 내에서 보조 액션 버튼으로 사용합니다.</span></li>
+<li><b>Background container area</b><span class="anat-d"> — 버튼 외부 배경 영역으로 마진이 있거나 없을 수 있습니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_fullpagebutton_01.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Status</h4>
+<div class="ev">
+<p class="ev-sub"><b>Primary blue600</b></p>
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Normal</th><th>Disabled</th>
+</tr></thead><tbody>
+<tr><th>Normal</th><td></td></tr>
+<tr><th>Disabled</th><td></td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_fullpagebutton_11.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_fullpagebutton_12.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Outlined blue600/gray350</b></p>
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Normal</th><th>Disabled</th>
+</tr></thead><tbody>
+<tr><th>Normal</th><td></td></tr>
+<tr><th>Disabled</th><td></td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_fullpagebutton_13.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_fullpagebutton_14.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<p class="kit-desc">버튼의 의미와 중요도에 따라 타입을 분류합니다.</p>
+<div class="ev">
+</div>
+<div class="ev">
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Primary blue600</th><th>Outlined blue600</th><th>Outlined gray350</th>
+</tr></thead><tbody>
+<tr><th>Primary blue600</th><td></td><td>우선순위가 가장 높은 주요 액션 버튼으로 사용합니다.</td></tr>
+<tr><th>Outlined blue600</th><td></td><td>Primary blue600 버튼보다 우선순위가 다소 떨어지는 보조 액션 버튼으로 사용합니다. 아이콘을 함께 사용하여 강조할 수 있습니다.</td></tr>
+<tr><th>Outlined gray350</th><td></td><td>보조 액션 버튼으로 사용합니다. 아이콘을 함께 사용하여 강조할 수 있습니다.</td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_fullpagebutton_tab_01.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_fullpagebutton_tab_02.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_fullpagebutton_tab_03.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_fullpagebutton_02.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_fullpagebutton_03.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_fullpagebutton_02.svg" alt="appicon" loading="lazy">
+<p class="pd">텍스트는 최대 1줄까지 작성합니다. 최대 영역을 초과할 경우 말줄임을 사용합니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_fullpagebutton_03.svg" alt="appicon" loading="lazy">
+<p class="pd">Primary blue600 버튼은 상하 화면을 기준으로 하나만 존재하도록 합니다. (화면 내 버튼이 두 개일 경우 좌우 배치는 가능)</p>
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage</h4>
+<div class="ev">
+<p class="ev-sub"><b>General</b></p>
+<figure class="fig"><img src="img/img_fullpagebutton_04.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">전체 화면에서 가장 우선 순위가 높은 버튼을 표시할 때 사용합니다.</p>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_fullpagebutton_05_2x.png" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">온보딩 또는 콘텐츠 영역 내에서 두 가지 주요 기능 버튼을 표시할 때 좌우에 배치하여 사용합니다.</p>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_fullpagebutton_06.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">바텀시트에서 중요한 기능을 제공할 때 Primary blue600 버튼을 사용합니다.</p>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Placement</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_fullpagebutton_07.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Position</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_fullpagebutton_08.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Design spec</h4>
+<p class="kit-desc">풀페이지 버튼은 제공된 디자인 가이드를 반드시 준수해야 하지만, 일부 상황에 따라 커스텀이 가능합니다.</p>
+<div class="ev">
+<figure class="fig"><img src="img/img_fullpagebutton_09.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_fullpagebutton_10.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_fullpagebutton_09.svg" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_fullpagebutton_10.svg" alt="appicon" loading="lazy">
+</div>
+</div>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-28_text_button">Text button</h3>
+<p class="pg-desc">텍스트 버튼은 아이콘 없이 텍스트만으로 이루어진 컴포넌트이며, 중요도에 따라 배경과 아웃라인을 함께 사용합니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=0%3A1" target="_blank" class="btn-fg">◆ Text button component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Text button area</b><span class="anat-d"> — 버튼의 내용을 나타냅니다.</span></li>
+<li><b>Contained area</b><span class="anat-d"> — 버튼 배경 영역입니다.</span></li>
+<li><b>Outlined area</b><span class="anat-d"> — 버튼 아웃라인 영역입니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_textbutton_01.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Status</h4>
+<div class="ev">
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Normal</th><th>Disabled</th>
+</tr></thead><tbody>
+<tr><th>Normal</th><td></td></tr>
+<tr><th>Disabled</th><td></td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_textbutton_tab_01.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textbutton_tab_02.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<p class="kit-desc">버튼의 기능에 따라 중요도를 구분하여 네 타입으로 분류합니다.</p>
+<div class="ev">
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_textbutton_02_2x.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textbutton_03.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_textbutton_02_2x.png" alt="appicon" loading="lazy">
+<p class="pd">텍스트 버튼은 직관적이고 간결하게 작성합니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_textbutton_03.svg" alt="appicon" loading="lazy">
+<p class="pd">버튼 내 텍스트는 최대 1줄까지 작성합니다. 최대 영역을 초과할 경우 말줄임을 사용합니다.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage & Placement</h4>
+<div class="ev">
+<p class="ev-sub"><b>General</b></p>
+<figure class="fig"><img src="img/img_textbutton_04.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">텍스트 버튼은 화면 내 콘텐츠 구성에 맞게 자유롭게 배치할 수 있으나, 한 행에 하나의 텍스트 버튼 사용을 권장합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Popup</b></p>
+<figure class="fig"><img src="img/img_textbutton_05.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">화면 최하단에 배치하며, 텍스트 너비 기준하에 중앙 정렬로 사용합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Top navigation</b></p>
+<figure class="fig"><img src="img/img_textbutton_06.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">맨 오른쪽에 위치하며, 일정한 마진을 두고 배치합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Toast</b></p>
+<figure class="fig"><img src="img/img_textbutton_07.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">맨 오른쪽에 위치하며, 일정한 마진을 두고 배치합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Bottom sheet</b></p>
+<figure class="fig"><img src="img/img_textbutton_08_2x.png" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">바텀시트에서 액션 버튼으로 사용할 경우 양 사이 일정한 마진을 두고 배치합니다.</p>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Design spec</h4>
+<p class="kit-desc">텍스트 버튼 컴포넌트는 가이드 적용이 원칙이지만, 일부 상황에 따라 변형이 가능합니다.</p>
+<div class="ev">
+<p class="ev-sub"><b>Size</b></p>
+<figure class="fig"><img src="img/img_textbutton_09.svg" alt="appicon" loading="lazy"></figure>
+</div>
+<div class="ev">
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Height 48</th><th>Height 40</th><th>Height 32</th><th>Height 28</th><th>Height 24</th>
+</tr></thead><tbody>
+<tr><th>Height 48</th><td></td><td></td></tr>
+<tr><th>Height 40</th><td></td><td></td></tr>
+<tr><th>Height 32</th><td></td><td></td></tr>
+<tr><th>Height 28</th><td></td><td></td></tr>
+<tr><th>Height 24</th><td></td><td></td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_textbutton_tab_12.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textbutton_tab_13.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textbutton_tab_14.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textbutton_tab_15.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textbutton_tab_16.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textbutton_tab_17.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textbutton_tab_18.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textbutton_tab_19.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textbutton_tab_20.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textbutton_tab_21.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+<p class="ev-desc">버튼 높이를 기준으로 지정된 크기에 따라 텍스트와 패딩 값을 알맞게 사용합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Shape</b></p>
+<figure class="fig"><img src="img/img_textbutton_10.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">텍스트 버튼의 모서리 라운드 값은 버튼 사이즈에 따라 4 또는 8pt로 사용합니다.</p>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-29_floating_action_button">Floating action button (FAB)</h3>
+<p class="pg-desc">플로팅 액션 버튼은 화면 앞에 노출되는 원형 모양의 컴포넌트이며, 가장 기본적이고 일반적인 기능일 때 사용합니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=0%3A1" target="_blank" class="btn-fg">◆ Floating action button component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Contained area</b><span class="anat-d"> — 버튼 배경 영역으로서, 컬러 커스터마이징이 가능합니다.</span></li>
+<li><b>Icon area</b><span class="anat-d"> — 버튼의 내용을 나타냅니다.</span></li>
+<li><b>Number area</b><span class="anat-d"> — 메일쓰기/일정쓰기 창의 갯수를 나타냅니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_floatingactionbutton_01.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Status</h4>
+<div class="ev">
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Normal</th>
+</tr></thead><tbody>
+<tr><th>Normal</th><td></td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_floatingactionbutton_tab_01.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<p class="kit-desc">버튼의 기능에 따라 두 타입으로 분류합니다.</p>
+<div class="ev">
+</div>
+<div class="ev">
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Green700</th><th>Gray750</th>
+</tr></thead><tbody>
+<tr><th>Green700</th><td></td><td>서비스별 메인 화면에서 사용하는 기본 타입입니다.</td></tr>
+<tr><th>Gray750</th><td></td><td>개별 서비스 메인 화면에서 과업 수행 시 노출되는 타입으로, 숫자는 1~5까지만 표현 가능합니다. (ex. 메일>메일쓰기, 캘린더>일정쓰기 제공)</td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_floatingactionbutton_tab_02.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_floatingactionbutton_tab_03.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage</h4>
+<p class="kit-desc">플로팅 액션 버튼은 전체 화면에 대한 일반적인 기능을 제공해야 하는 경우 사용합니다.</p>
+<div class="ev">
+<p class="ev-sub"><b>General</b></p>
+<figure class="fig"><img src="img/img_floatingactionbutton_02_2x.png" alt="appicon" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_floatingactionbutton_03.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">그레이 플로팅 버튼은 메일/일정쓰기 시 화면 전환을 통해 다른 서비스의 내용을 확인하고 재작성할 때 사용됩니다. (메일 보관함은 최대 5개까지만 가능)</p>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_floatingactionbutton_04.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_floatingactionbutton_05.svg" alt="Don't" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_floatingactionbutton_04.svg" alt="Don't" loading="lazy">
+<p class="pd">FAB에는 뱃지를 달거나 텍스트를 사용하지 않습니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_floatingactionbutton_05.svg" alt="Don't" loading="lazy">
+<p class="pd">불명확한 아이콘 사용하지 않습니다.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Placement</h4>
+<div class="ev">
+<p class="ev-sub"><b>General</b></p>
+<figure class="fig"><img src="img/img_floatingactionbutton_06.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Design spec</h4>
+<p class="kit-desc">플로팅 액션 버튼 컴포넌트는 커스텀이 불가능하므로 변형하여 사용하지 않습니다.</p>
+<div class="ev">
+<p class="ev-sub"><b>Size</b></p>
+<figure class="fig"><img src="img/img_floatingactionbutton_07.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">버튼의 컬러와 크기는 그린 52pt /그레이 40pt로 제공하며, 아이콘 크기는 24pt로 동일합니다.</p>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-31_icon_button">Icon button</h3>
+<p class="pg-desc">아이콘 버튼은 메타포만으로도 충분한 시각적 힌트가 있을 때 사용하는 컴포넌트이며, 텍스트와 함께 사용할 수 있습니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=0%3A1" target="_blank" class="btn-fg">◆ Icon button component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_iconbutton_01.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Status</h4>
+<p class="kit-desc">아이콘 버튼은 기본/토글 타입에 따라 다른 상태 값을 가지고 사용합니다.</p>
+<div class="ev">
+<p class="ev-sub"><b>Basic</b></p>
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Normal</th><th>Disabled</th>
+</tr></thead><tbody>
+<tr><th></th><td></td><td></td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_iconbutton_tab_01.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_iconbutton_tab_02.svg" alt="appicon" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Toggle</b></p>
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Normal</th><th>Selected</th>
+</tr></thead><tbody>
+<tr><th></th><td></td><td></td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_iconbutton_tab_03.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_iconbutton_tab_04.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<p class="kit-desc">메타포의 직관성 여부에 따라 두 타입으로 분류하여 사용합니다.</p>
+<div class="ev">
+<p class="ev-sub"><b>Icon type</b></p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Action type</b></p>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_iconbutton_02.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_iconbutton_03.svg" alt="Don't" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_iconbutton_02.svg" alt="Don't" loading="lazy">
+<p class="pd">아이콘만 단독으로 사용될 경우, 반드시 직관적인 메타포를 사용합니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_iconbutton_03.svg" alt="Don't" loading="lazy">
+<p class="pd">토글 버튼의 상태 값은 기본 상태에서도 명확하게 보이도록 사용합니다.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage & Placement</h4>
+<div class="ev">
+<p class="ev-sub"><b>Top navigation</b></p>
+<figure class="fig"><img src="img/img_iconbutton_04.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">왼쪽/오른쪽 양 사이 일정한 마진을 주고 배치합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Left menu</b></p>
+<figure class="fig"><img src="img/img_iconbutton_05.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">왼쪽 영역과 아이콘, 텍스트 사이 동일한 마진을 두고 배치합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Navigation toolbar</b></p>
+<figure class="fig"><img src="img/img_iconbutton_06.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">버튼과 버튼 사이 동일한 마진을 두고 배치합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>List</b></p>
+<figure class="fig"><img src="img/img_iconbutton_07_2x.png" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">오른쪽 영역에 마진을 두고 배치합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Toolbar</b></p>
+<figure class="fig"><img src="img/img_iconbutton_08.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">버튼과 버튼 사이 동일한 마진을 두고 배치합니다.</p>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Design spec</h4>
+<p class="kit-desc">아이콘 버튼 컴포넌트는 공통 가이드 준수를 목표로 하지만, 상황에 맞는 커스텀이 가능합니다.</p>
+<div class="ev">
+<p class="ev-sub"><b>Size</b></p>
+<figure class="fig"><img src="img/img_iconbutton_09.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">아이콘 버튼 크기는 최소 16x16pt를 시작으로 하여 2의 배수씩 증가하며 사용합니다.</p>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-30_capsule_button">Capsule button</h3>
+<p class="pg-desc">캡슐 버튼은 텍스트 또는 정보를 그룹화하여 보여주거나, 이를 액션 버튼으로 사용하는 컴포넌트입니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=0%3A1" target="_blank" class="btn-fg">◆ Capsule button component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Contained area</b><span class="anat-d"> — 버튼 배경 영역이며, 버튼 성격에 따라 다양한 컬러로 사용됩니다.</span></li>
+<li><b>Text area</b><span class="anat-d"> — 버튼의 내용을 나타냅니다.</span></li>
+<li><b>Icon area (Optional)</b><span class="anat-d"> — 캡슐 형태를 삭제할 때 사용됩니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_capsulebutton_01.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Status</h4>
+<div class="ev">
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Normal</th><th>Pressed</th><th>Disabled</th>
+</tr></thead><tbody>
+<tr><th>Normal</th><td></td></tr>
+<tr><th>Pressed</th><td></td></tr>
+<tr><th>Disabled</th><td></td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_capsulebutton_tab_01.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_capsulebutton_tab_02.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_capsulebutton_tab_03.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<p class="kit-desc">버튼 기능 여부에 따라 두 타입으로 분류합니다.</p>
+<div class="ev">
+</div>
+<div class="ev">
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Text</th><th>Text + Icon</th>
+</tr></thead><tbody>
+<tr><th>Text</th><td></td><td>멤버 또는 조직 정보를 텍스트로 나타내거나 이를 그룹화하여 캡슐 형태를 액션 버튼으로 사용합니다. 일반적으로 기본(Normal)상태만 표시하지만, 액션 버튼으로 사용될 경우 눌린(Pressed)상태도 함께 제공합니다. (ex. 메일 > 메일 쓰기 > 받는 사람 영역)</td></tr>
+<tr><th>Text + Icon</th><td></td><td>아이콘을 액션 버튼으로 사용합니다. 아이콘 배치는 기능에 따라 왼쪽/오른쪽 영역 모두 가능합니다. (ex. 캘린더 > 일정 추가 > 설비 : 오른쪽 배치 메일 > 메인 리스트 내 첨부파일 표시 : 왼쪽 배치)</td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_capsulebutton_tab_04.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_capsulebutton_tab_05.svg" alt="가이드 이미지 없음" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_capsulebutton_02.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_capsulebutton_03.svg" alt="Don't" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_capsulebutton_02.svg" alt="Don't" loading="lazy">
+<p class="pd">캡슐 내에서 텍스트 최대 영역을 초과할 경우 말줄임을 사용합니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_capsulebutton_03.svg" alt="Don't" loading="lazy">
+<p class="pd">캡슐 내에서 텍스트는 최대 한 줄까지 작성합니다.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage</h4>
+<p class="kit-desc">캡슐 버튼은 서비스 콘텐츠 영역에서 사용합니다.</p>
+<div class="ev">
+<p class="ev-sub"><b>General</b></p>
+<figure class="fig"><img src="img/img_capsulebutton_04.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">캡슐 영역 내에서 텍스트를 보여주거나, 정보를 그룹화하여 액션 버튼으로 사용합니다.</p>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Design spec</h4>
+<p class="kit-desc">캡슐 버튼 컴포넌트는 커스텀이 불가능하므로 변형하여 사용하지 않습니다.</p>
+<div class="ev">
+<p class="ev-sub"><b>Size</b></p>
+<figure class="fig"><img src="img/img_capsulebutton_05.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section></div>
+<h3 class="grp-title">Controls</h3>
+<div class="page-block"><h3 class="pg-title" id="pg-14_checkbox">Checkbox</h3>
+<p class="pg-desc">체크박스는 요소를 선택할 때 사용하는 컴포넌트이며, 복수 선택이 가능합니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/%5BM%5D-Components-v1.0?node-id=201%3A896" target="_blank" class="btn-fg">◆ Checkbox component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Background area</b><span class="anat-d"> — 선택한 옵션일 경우, 배경 영역이 #157EFB 색상으로 노출됩니다.</span></li>
+<li><b>Contents area</b><span class="anat-d"> — 선택 시 체크 아이콘 혹은 숫자가 표시됩니다.</span></li>
+<li><b>Outline area</b><span class="anat-d"> — 선택하지 않은 상태일 경우, 아웃라인 영역을 통해 체크박스임을 인지할 수 있습니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_checkbox_01.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Status</h4>
+<div class="ev">
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th></th><th>Default</th><th>Disable</th>
+</tr></thead><tbody>
+<tr><th>Unselect</th><td></td><td></td></tr>
+<tr><th>Select</th><td></td><td></td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_checkbox_tab_01.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_checkbox_tab_02.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_checkbox_tab_03.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_checkbox_tab_04.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<p class="kit-desc">콘텐츠 영역에 표시되는 내용과 목적에 따라 타입을 분류합니다.</p>
+<div class="ev">
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Checkbox</th><th>Countingbox</th><th>Textbox</th>
+</tr></thead><tbody>
+<tr><th>Checkbox</th><td></td><td>선택한 내용 자체가 중요할 때 사용합니다.</td></tr>
+<tr><th>Countingbox</th><td></td><td>선택한 내용의 갯수가 중요할 때 사용합니다. 카운팅 박스는 최대 두 자리 숫자까지 표시합니다.</td></tr>
+<tr><th>Textbox</th><td></td><td>텍스트 박스는 콘텐츠 영역의 내용을 선택할 때 사용합니다.</td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_checkbox_tab_05.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_checkbox_tab_06.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_checkbox_tab_07.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage</h4>
+<p class="kit-desc">체크 박스, 카운팅 박스, 텍스트 박스는 아래와 같이 사용합니다.</p>
+<div class="ev">
+<p class="ev-sub"><b>List</b></p>
+<figure class="fig"><img src="img/img_checkbox_02_2x.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_checkbox_03.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_checkbox_02_2x.png" alt="appicon" loading="lazy">
+<p class="pd">선택한 리스트가 두 줄일 경우, 텍스트 색상은 변화하지 않습니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_checkbox_03.svg" alt="appicon" loading="lazy">
+<p class="pd">선택한 리스트가 한 줄일 경우, 텍스트 색상에 #157EFB를 적용합니다.</p>
+</div>
+</div>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_checkbox_04_2x.png" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">단독 체크박스로 사용할 경우, 옵션이나 기능을 선택하는 용도로 사용합니다. 선택 시 텍스트 색상은 변화하지 않습니다.</p>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_checkbox_05.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_checkbox_05.svg" alt="appicon" loading="lazy">
+<p class="pd">복수의 날짜를 선택할 경우, 텍스트 박스를 사용합니다.</p>
+</div>
+</div>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Card</b></p>
+<figure class="fig"><img src="img/img_checkbox_06_2x.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_checkbox_07.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_checkbox_06_2x.png" alt="appicon" loading="lazy">
+<p class="pd">선택한 순서대로 넘버링이 됩니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_checkbox_07.svg" alt="appicon" loading="lazy">
+<p class="pd">메시지방 배경 색상 선택화면에 사용한 체크박스의 경우, 예외적으로 복수 선택이 불가능합니다. 또한, 미선택한 상태에 배경이 없습니다.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Placement</h4>
+<div class="ev">
+<p class="ev-sub"><b>List</b></p>
+<figure class="fig"><img src="img/img_checkbox_08_2x.png" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">리스트의 좌측에 16pt 마진을 두고 배치합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Card</b></p>
+<figure class="fig"><img src="img/img_checkbox_09.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">카드의 우상단에 8pt 마진을 두고 배치합니다.</p>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Design spec</h4>
+<p class="kit-desc">체크박스 컴포넌트는 커스텀이 불가능하므로 변형하지 않습니다.</p>
+<div class="ev">
+<figure class="fig"><img src="img/img_checkbox_10.svg" alt="checkbox" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_checkbox_11.svg" alt="checkbox" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_checkbox_12.svg" alt="checkbox" loading="lazy"></figure>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-15_checkmark">Checkmark</h3>
+<p class="pg-desc">체크마크는 선택한 리스트를 표시할 때 사용하는 컴포넌트이며, 단일 선택만 가능합니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/%5BM%5D-Components-v1.0?node-id=201%3A896" target="_blank" class="btn-fg">◆ Checkmark component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Icon area</b><span class="anat-d"> — 선택한 리스트에 표시되는 체크 아이콘입니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_checkmark_01.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Status</h4>
+<div class="ev">
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Unselect</th><th>Select</th>
+</tr></thead><tbody>
+<tr><th>Unselect</th><td></td><td>선택하지 않은 리스트에는 아이콘을 노출하지 않습니다.</td></tr>
+<tr><th>Select</th><td></td><td>선택한 리스트에는 아이콘을 노출합니다. 선택한 리스트의 텍스트 색상에 #157EFB를 적용합니다.</td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_checkmark_tab_01.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_checkmark_tab_02.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_checkmark_02.svg" alt="appicon" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_checkmark_03.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">복수 선택 시 체크마크를 사용하지 않습니다.</p>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Placement</h4>
+<div class="ev">
+<p class="ev-sub"><b>List</b></p>
+<figure class="fig"><img src="img/img_checkmark_04.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">리스트의 우측에 16pt 마진을 두고 배치합니다.</p>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-16_pagination">Pagination</h3>
+<p class="pg-desc">페이지네이션 컴포넌트는 콘텐츠를 다음, 이전으로 이동할 수 있을 때 사용합니다. 콘텐츠의 양과 사용자가 보고있는 지점을 알려주는 역할을 합니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/%5BM%5D-Components-v1.0?node-id=201%3A896" target="_blank" class="btn-fg">◆ Pagination component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Activated dot</b><span class="anat-d"> — 현재 사용자가 보고 있는 콘텐츠 지점입니다.</span></li>
+<li><b>Inactive dot</b><span class="anat-d"> — 사용자가 스와이프를 통해 볼 수 있는 페이지 양을 나타냅니다.</span></li>
+<li><b>Current page</b><span class="anat-d"> — 현재 사용자가 보고 있는 콘텐츠 페이지입니다.</span></li>
+<li><b>Total page</b><span class="anat-d"> — 전체 페이지를 나타냅니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_pagination_01.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_pagination_02.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_pagination_01.svg" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_pagination_02.svg" alt="appicon" loading="lazy">
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<p class="kit-desc">페이지네이션 컴포넌트의 형태와 사용 목적에 따라 타입을 분류합니다.</p>
+<div class="ev">
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Dot</th><th>Number</th>
+</tr></thead><tbody>
+<tr><th>Dot</th><td></td><td>점으로 콘텐츠 양과 현재 지점을 파악합니다.</td></tr>
+<tr><th>Number</th><td></td><td>숫자로 콘텐츠 양과 현재 지점을 정확히 파악합니다.</td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_pagination_tab_01.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_pagination_tab_02.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage</h4>
+<div class="ev">
+<p class="ev-sub"><b>Swiping contents</b></p>
+<figure class="fig"><img src="img/img_pagination_03.svg" alt="appicon" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Detail view</b></p>
+<figure class="fig"><img src="img/img_pagination_04_2x.png" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Placement</h4>
+<p class="kit-desc">넘버 타입은 탑 내비게이션 바에 위치하므로 변형하지 않습니다.</p>
+<div class="ev">
+<p class="ev-sub"><b>Dot type</b></p>
+<figure class="fig"><img src="img/img_pagination_05.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Design spec</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_pagination_06.svg" alt="graphicasset" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_pagination_07.svg" alt="graphicasset" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_pagination_06.svg" alt="graphicasset" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_pagination_07.svg" alt="graphicasset" loading="lazy">
+<p class="pd">탑 내비게이션 바의 폰트 스타일을 따릅니다.</p>
+</div>
+</div>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-17_switch">Switch</h3>
+<p class="pg-desc">스위치 컴포넌트는 옵션을 끄거나 켤 때 사용합니다. 스위치를 통해 옵션의 상태값을 알 수 있습니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/%5BM%5D-Components-v1.0?node-id=201%3A896" target="_blank" class="btn-fg">◆ Switch component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Background area</b><span class="anat-d"> — 옵션을 껐을 경우 #DDDDDD 색상으로 노출합니다. 옵션을 켰을 경우 #157EFB 색상으로 노출합니다.</span></li>
+<li><b>Circle area</b><span class="anat-d"> — 옵션을 껐을 경우 원형이 좌측에 있습니다. 옵션을 켰을 경우 원형이 우측에 있습니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_switch_01.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Status</h4>
+<div class="ev">
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>OFF</th><th>ON</th><th>Disabled</th>
+</tr></thead><tbody>
+<tr><th>OFF</th><td></td><td>옵션이 꺼진 상태입니다.</td></tr>
+<tr><th>ON</th><td></td><td>옵션이 켜진 상태입니다.</td></tr>
+<tr><th>Disabled</th><td></td><td>비활성화되어 딤드된 상태입니다.</td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_switch_tab_01.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_switch_tab_02.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_switch_tab_03.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_switch_02.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">리스트에서 옵션, 기능을 끄고 켜는 용도로 사용합니다.</p>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_switch_03.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_switch_04.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_switch_03.svg" alt="appicon" loading="lazy">
+<p class="pd">간결하고 명확한 레이블을 사용합니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_switch_04.svg" alt="appicon" loading="lazy">
+<p class="pd">이중부정 혹은 복잡한 레이블을 사용하지 않습니다.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Placement</h4>
+<div class="ev">
+<p class="ev-sub"><b>List</b></p>
+<figure class="fig"><img src="img/img_switch_05.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">리스트 우측에 16pt 마진을 두고 배치합니다.</p>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Design spec</h4>
+<p class="kit-desc">스위치 컴포넌트는 커스텀이 불가능하므로 변형하지 않습니다.</p>
+<div class="ev">
+<figure class="fig"><img src="img/img_switch_06.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section></div>
+<h3 class="grp-title">Input</h3>
+<div class="page-block"><h3 class="pg-title" id="pg-33_text_area">Text area</h3>
+<p class="pg-desc">여러줄의 텍스트를 입력하고 편집하는 기능을 제공하는 컴포넌트입니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=244%3A6593" target="_blank" class="btn-fg">◆ Text area component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Label (Optional)</b><span class="anat-d"> — 사용자가 텍스트 필드에 입력해야하는 내용을 표기합니다.</span></li>
+<li><b>Text area</b><span class="anat-d"> — 세로폭을 기획 의도에 맞게 설정할 수 있습니다. 입력한 텍스트양이 길어질 경우, 그에 맞춰 세로 폭이 늘어 납니다. 최대 세로폭 보다 텍스트가 많을 경우 스크롤이 생깁니다.</span></li>
+<li><b>Input text</b><span class="anat-d"> — 사용자가 입력한 텍스트를 표기합니다. 사용자가 입력하기 전에는 플레이스 홀더 혹은 디폴트 텍스트를 노출합니다.</span></li>
+<li><b>Character counter (Optional)</b><span class="anat-d"> — 사용자가 입력할 수 있는 최대 글자 수와 현재 입력한 글자 수를 나타냅니다</span></li>
+</ol>
+<figure class="fig"><img src="img/img_textarea_01.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<p class="kit-desc">두 가지 타입의 멀티 라인 텍스트 필드 스타일을 제공합니다.</p>
+<div class="ev">
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Status</h4>
+<div class="ev">
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Inactive</th><th>Focused</th><th>Typing</th><th>Active</th>
+</tr></thead><tbody>
+<tr><th>Inactive</th><td></td><td>텍스트 필드가 활성화 되지 않은 상태입니다.</td></tr>
+<tr><th>Focused</th><td></td><td>사용자가 텍스트 필드를 선택한 상태 혹은 페이지에 진입하여 자동으로 포커스된 상태입니다. 키보드가 활성화 되며, 깜빡이는 커서가 선택된 상태임을 나타냅니다</td></tr>
+<tr><th>Typing</th><td></td><td>사용자가 텍스트를 입력 중인 상태입니다.</td></tr>
+<tr><th>Active</th><td></td><td>사용자가 입력을 완료하고 해당 텍스트 필드가 선택되지 않은 상태입니다.</td></tr>
+<tr><th></th><td></td><td>입력한 텍스트의 양이 많아지면 세로폭이 확장됩니다</td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_textarea_tab_01.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textarea_tab_02.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textarea_tab_03.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textarea_tab_04.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textarea_tab_05.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage</h4>
+<div class="ev">
+<p class="ev-sub"><b>Full page</b></p>
+<figure class="fig"><img src="img/img_textarea_02.svg" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">주로 사용자가 서술형으로 자유롭게 입력하는 게시글 작성 등에 사용합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Multi-line fields</b></p>
+<figure class="fig"><img src="img/img_textarea_03.svg" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">일반적으로 제목이나 소개와 같이 간결하지만 때에 따라 길어질 수 있는 정보를 입력하는데 사용합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Placeholder in multi-line text area</b></p>
+<figure class="fig"><img src="img/img_textarea_04.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textarea_05.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textarea_06.svg" alt="Don't" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_textarea_04.svg" alt="Don't" loading="lazy">
+<p class="pd">레이블이 있더라도 플레이스 홀더를 사용합니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_textarea_05.svg" alt="Don't" loading="lazy">
+<p class="pd">플레이스 홀더가 없는 경우 텍스트를 입력할 수 있는 영역이라는 것을 사용자가 인지하기 어렵습니다.</p>
+</div>
+</div>
+<div class="pb">
+<div class="ps">
+<img src="img/img_textarea_06.svg" alt="Don't" loading="lazy">
+<p class="pd">레이블과 플레이스 홀더를 같은 내용으로 쓰지 않습니다.</p>
+</div>
+</div>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Text size options</b></p>
+<figure class="fig"><img src="img/img_textarea_07.svg" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">텍스트는 세 가지 크기로 제공하며, 기획자/디자이너가 의도에 맞게 선택해서 적용합니다.</p>
+<p class="ev-desc">할일/캘린더 제목 입력시 사용됩니다.</p>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_textarea_08.svg" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">리스트 상단에 주로 위치하며, 제목 등을 입력할때 사용합니다.</p>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_textarea_09.svg" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">본문 크기의 텍스트입니다. 주로 긴글 입력이나 리스트 컴포넌트와 함께 사용될 경우에 사용합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Charcter counter</b></p>
+<figure class="fig"><img src="img/img_textarea_10.svg" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">최대 입력 문자수가 입력하는데 중요한 정보인 경우에는 글자수 카운터를 제공합니다.</p>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-32_text_field">Text field</h3>
+<p class="pg-desc">가입, 로그인 등 서비스 이용에 관련된 정보나 사용자의 개인 정보 등 민감하고 중요한 정보를 입력할 때, 또는 한줄로 입력값 노출이 가능할 경우에 쓰는 컴포넌트 입니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=244%3A6593" target="_blank" class="btn-fg">◆ Text field component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<p class="ev-sub"><b>Line type text field</b></p>
+<ol class="anat">
+<li><b>Underline</b><span class="anat-d"> — 텍스트 필드 상태를 시각적으로 나타냅니다. (default, focused, Error)</span></li>
+<li><b>Text</b><span class="anat-d"> — 사용자가 입력한 텍스트를 표기합니다. 사용자가 입력하기전에는 플레이스 홀더 혹은 디폴트 텍스트를 노출합니다.</span></li>
+<li><b>Trailing Icon (Optional)</b><span class="anat-d"> — 사용자가 민감한 정보를 입력할 때 텍스트가 보이지 않도록 합니다.</span></li>
+<li><b>Helper text (Optional)</b><span class="anat-d"> — 사용자가 텍스트 필드에 입력해야하는 내용에 대한 부가적인 설명을 할 수 있습니다.</span></li>
+<li><b>Reset button (Optional)</b><span class="anat-d"> — 사용자가 입력한 내용을 한번에 지웁니다. 텍스트 필드에 내용이 있을 경우 활성화됩니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_textfield_01.svg" alt="appicon" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>List type text field</b></p>
+<ol class="anat">
+<li><b>Text</b><span class="anat-d"> — 사용자가 입력한 텍스트를 표기합니다. 사용자가 입력하기전에는 플레이스 홀더 혹은 디폴트 텍스트를 노출합니다.</span></li>
+<li><b>Reset button (Optional)</b><span class="anat-d"> — 사용자가 입력한 내용을 한번에 지웁니다. 텍스트 필드에 내용이 있을 경우 활성화됩니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_textfield_02.svg" alt="appicon" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Filled type text field</b></p>
+<ol class="anat">
+<li><b>Label (Optional)</b><span class="anat-d"> — 사용자가 입력해야 하는 내용이 무엇인지 전달합니다.</span></li>
+<li><b>Text</b><span class="anat-d"> — 사용자가 입력한 텍스트를 표기합니다. 사용자가 입력하기전에는 플레이스 홀더 혹은 디폴트 텍스트를 노출합니다.</span></li>
+<li><b>Trailing icon (Optional)</b><span class="anat-d"> — 사용자가 민감한 정보를 입력할 때 텍스트가 보이지 않도록 합니다.</span></li>
+<li><b>Helper text (Optional)</b><span class="anat-d"> — 사용자가 텍스트 필드에 입력해야하는 내용에 대한 부가적인 설명을 할 수 있습니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_textfield_03.svg" alt="appicon" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Password text field</b></p>
+<ol class="anat">
+<li><b>Text</b><span class="anat-d"> — 사용자가 입력한 패스워드의 내용을 보이지 않도록 표시합니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_textfield_04.svg" alt="appicon" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Icon</b></p>
+<figure class="fig"><img src="img/img_textfield_05.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">텍스트 필드의 아이콘은 선택 사항입니다. 텍스트 필드 아이콘은 입력창의 상태나 추가 기능 등을 표시합니다.</p>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<p class="kit-desc">네 가지 타입의 싱글 라인 텍스트 필드 스타일을 제공합니다.</p>
+<div class="ev">
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Status</h4>
+<div class="ev">
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Inactive</th><th>Focused</th><th>Typing</th><th>Active</th><th>Error</th><th>Trailing (Active)</th><th>Trailing (Inactive)</th>
+</tr></thead><tbody>
+<tr><th>Inactive</th><td></td><td>텍스트 필드가 활성화 되지 않은 상태입니다.</td></tr>
+<tr><th>Focused</th><td></td><td>사용자가 텍스트 필드를 선택한 상태입니다. 키보드가 활성화 되며, 깜빡이는 커서와 언더라인이 선택된 상태임을 나타냅니다.</td></tr>
+<tr><th>Typing</th><td></td><td>사용자가 텍스트를 입력 중인 상태입니다.</td></tr>
+<tr><th>Active</th><td></td><td>사용자가 입력을 완료하고 해당 텍스트 필드가 선택되지 않은 상태입니다.</td></tr>
+<tr><th>Error</th><td></td><td>사용자가 잘못된 정보를 입력한 경우, 빨간색 라인과 에러 텍스트로 에러 내용을 안내합니다.</td></tr>
+<tr><th>Trailing (Active)</th><td></td><td>Trailing 아이콘이 활성화된 상태입니다.</td></tr>
+<tr><th>Trailing (Inactive)</th><td></td><td>Trailing 아이콘이 비활성화된 상태입니다.</td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_textfield_tab_01.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textfield_tab_02.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textfield_tab_03.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textfield_tab_04.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textfield_tab_05.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textfield_tab_06.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textfield_tab_07.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage</h4>
+<div class="ev">
+<p class="ev-sub"><b>Trailing icon</b></p>
+<figure class="fig"><img src="img/img_textfield_06.svg" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">사용자의 개인 정보와 같이 민감하고 중요한 정보를 입력할 때 사용합니다.</p>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_textfield_07.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_textfield_08.svg" alt="Don't" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_textfield_07.svg" alt="Don't" loading="lazy">
+<p class="pd">패스워드와 같은 민감한 정보를 사용자가 입력할 때는 Trailing 기능을 적용하여 입력하는 내용을 보이지 않도록 합니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_textfield_08.svg" alt="Don't" loading="lazy">
+<p class="pd">패스워드와 같은 민감한 정보를 입력할 때 Trailing 기능을 적용하지 않으면 사용자 정보가 노출 될 위험이 있습니다.</p>
+</div>
+</div>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Read-only field</b></p>
+<figure class="fig"><img src="img/img_textfield_09_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">사용자가 편집할 수 없는 상태일 경우, 텍스트 필드는 미리 채워진 텍스트가 표시됩니다. 읽기 전용 텍스트 필드는 일반 텍스트 필드와 같은 스타일로 지정됩니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Input text</b></p>
+<figure class="fig"><img src="img/img_textfield_10.svg" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Placeholder & Default text</b></p>
+<figure class="fig"><img src="img/img_textfield_11.svg" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">인풋 텍스트 영역에는 사용자가 입력하는 텍스트뿐만 아니라 플레이스 홀더와 디폴트 텍스트가 들어갈 수 있습니다</p>
+</div>
+</section></div>
+<h3 class="grp-title">List</h3>
+<div class="page-block"><h3 class="pg-title" id="pg-34_common_list">Common list</h3>
+<p class="pg-desc">여러 요소가 혼합된 항목을 수직으로 나열한 컴포넌트이며, 서비스 구분 없이 공통으로 적용 가능합니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=201%3A1253" target="_blank" class="btn-fg">◆ List component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>List</b><span class="anat-d"> — </span></li>
+<li><b>Row</b><span class="anat-d"> — </span></li>
+<li><b>List item content</b><span class="anat-d"> — </span></li>
+<li><b>Left area</b><span class="anat-d"> — 이미지, 프로필, 아이콘으로 항목을 구분합니다.</span></li>
+<li><b>Contents area</b><span class="anat-d"> — 제목과 내용들을 구성에 따라서 텍스트와 기타 요소로 표시합니다.</span></li>
+<li><b>Right area</b><span class="anat-d"> — 컨트롤하는 아이콘, 텍스트 버튼 또는 옵션 정보를 표시합니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_commonlist_01_2x.png" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<p class="kit-desc">리스트 항목의 좌측, 우측 영역에 다음과 같은 요소를 배치하여 리스트를 구성합니다.</p>
+<div class="ev">
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_commonlist_02.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_commonlist_03_2x.png" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_commonlist_04.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_commonlist_05_2x.png" alt="Don't" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_commonlist_02.svg" alt="Don't" loading="lazy">
+<p class="pd">좌측 영역은 항목 식별을 위해 프로필 이외에 이미지, 아이콘을 사용할 수 있습니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_commonlist_03_2x.png" alt="Don't" loading="lazy">
+<p class="pd">텍스트 영역은 텍스트 이외에 필요한 요소를 같이 구성할 수 있습니다.</p>
+</div>
+</div>
+<div class="pb">
+<div class="ps">
+<img src="img/img_commonlist_04.svg" alt="Don't" loading="lazy">
+<p class="pd">리스트 높이값은 텍스트 영역을 기준으로 정해집니다. 다만, 텍스트 영역에 동일한 요소를 노출하는 리스트들은 공통 컴포넌트 관리를 위해 동일한 높이값으로 제공합니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_commonlist_05_2x.png" alt="Don't" loading="lazy">
+<p class="pd">우측 영역에 3개 이상의 요소를 노출할 경우, 텍스트 영역과 버튼 터치 영역이 충분하지 않아 사용성에 지장을 줄 수 있습니다.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_commonlist_06_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_commonlist_07_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_commonlist_08.svg" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Action</h4>
+<div class="ev">
+<p class="ev-sub"><b>Selection</b></p>
+<figure class="fig"><img src="img/img_commonlist_09_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">편집모드 진입시 제공하는 화면입니다. 컨트롤 UI는 화면 하단에서 툴바로 제공합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Change order</b></p>
+<figure class="fig"><img src="img/img_commonlist_10.svg" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">우측 영역 리스트 컨트롤 요소를 통해 항목 순서를 변경합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Swipe gesture</b></p>
+<figure class="fig"><img src="img/img_commonlist_11_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">리스트 항목을 개별적으로 설정이 필요할때 사용합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Delete</b></p>
+<figure class="fig"><img src="img/img_commonlist_12.svg" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">리스트 항목을 개별적으로 삭제할때 사용합니다. 한번에 다수의 리스트 항목 컨트롤이 필요한 경우 편집모드를 사용합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Add</b></p>
+<figure class="fig"><img src="img/img_commonlist_13_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">리스트 최상단 또는 최하단에 새로운 항목을 추가하는 버튼을 제공합니다.</p>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Design spec</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_commonlist_14_2x.png" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_commonlist_15_2x.png" alt="Don't" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_commonlist_14_2x.png" alt="Don't" loading="lazy">
+<p class="pd">리스트내 요소별 배치를 마진 16pt를 기준으로 합니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_commonlist_15_2x.png" alt="Don't" loading="lazy">
+<p class="pd">좌측 영역에 있는 프로필, 아이콘, 이미지 사이즈는 56x56으로 제공합니다.</p>
+</div>
+</div>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-35_mail_list">Mail list</h3>
+<p class="pg-desc">여러 요소가 혼합된 항목을 수직으로 나열한 컴포넌트이며, 메일에서만 적용 가능합니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=201%3A1253" target="_blank" class="btn-fg">◆ Mail list component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>List</b><span class="anat-d"> — </span></li>
+<li><b>Row</b><span class="anat-d"> — </span></li>
+<li><b>List item content</b><span class="anat-d"> — </span></li>
+<li><b>Left area</b><span class="anat-d"> — 이미지, 프로필, 아이콘으로 항목을 구분합니다.</span></li>
+<li><b>Contents area</b><span class="anat-d"> — 제목과 내용들을 구성에 따라서 텍스트와 기타 요소로 표시합니다.</span></li>
+<li><b>Attachment area</b><span class="anat-d"> — 첨부된 파일을 표시합니다. 3개 이상의 첨부 파일이 있는 경우 숫자와 함께 표시합니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_maillist_01.svg" alt="appicon" loading="lazy"></figure>
+</div>
+<div class="ev">
+<ol class="anat">
+<li><b>Left area</b><span class="anat-d"> — 항목의 타이틀이 위치합니다. 보낸사람 리스트를 제외한 나머지 항목을 접을수 있는 아이콘 버튼을 제공합니다.</span></li>
+<li><b>Capsule button area</b><span class="anat-d"> — 제목과 내용들을 구성에 따라서 텍스트와 기타 요소로 표시합니다.</span></li>
+<li><b>Button area</b><span class="anat-d"> — 첨부된 파일을 표시합니다. 3개 이상의 첨부 파일이 있는 경우 숫자와 함께 표시합니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_maillist_02.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<p class="kit-desc">리스트 항목의 좌측, 우측 영역에 다음과 같은 요소를 배치하여 리스트를 구성합니다.</p>
+<div class="ev">
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Action</h4>
+<div class="ev">
+<p class="ev-sub"><b>Selection</b></p>
+<figure class="fig"><img src="img/img_maillist_03.svg" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">편집모드 진입시 제공하는 화면입니다. 컨트롤 UI는 화면 하단에서 툴바로 제공합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Swipe gesture</b></p>
+<figure class="fig"><img src="img/img_maillist_04_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">리스트 항목을 개별적으로 설정이 필요할때 사용합니다.</p>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-36_calendar_list">Calendar list</h3>
+<p class="pg-desc">3가지 뷰와 타임존 리스트로 구성된 컴포넌트이며, 캘린더에서만 적용 가능합니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=201%3A1253" target="_blank" class="btn-fg">◆ Calendar list component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Types</h4>
+<p class="kit-desc">캘린더에서만 사용되는 리스트이며, Month, Week, Day 이렇게 3가지 타입으로 제공합니다.</p>
+<div class="ev">
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Interaction & Action</h4>
+<div class="ev">
+<p class="ev-sub"><b>Drag & Flick</b></p>
+<figure class="fig"><img src="img/img_calendarlist_01_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Swipe & Flick</b></p>
+<figure class="fig"><img src="img/img_calendarlist_02_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Scroll</b></p>
+<figure class="fig"><img src="img/img_calendarlist_03_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">제스처 방향에 따라 1일 단위로 이전 또는 다음으로 이동합니다.</p>
+</div>
+</section></div>
+<h3 class="grp-title">Message</h3>
+<div class="page-block"><h3 class="pg-title" id="pg-37_message_bubble">Message bubble</h3>
+<p class="pg-desc">메시지 버블은 사용자 간의 실시간 및 과거의 채팅 로그를 표시하는 데 사용합니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=406%3A4961" target="_blank" class="btn-fg">◆ Message bubble component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Types</h4>
+<div class="ev">
+<p class="ev-sub"><b>Text type</b></p>
+<figure class="fig"><img src="img/img_messagebubble_01_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Contents type</b></p>
+<figure class="fig"><img src="img/img_messagebubble_02_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Notification type</b></p>
+<figure class="fig"><img src="img/img_messagebubble_03_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">메시지방 내 알림를 표시할 때 사용합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Attached file type</b></p>
+<figure class="fig"><img src="img/img_messagebubble_04_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Media type</b></p>
+<figure class="fig"><img src="img/img_messagebubble_05_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage</h4>
+<div class="ev">
+<p class="ev-sub"><b>연속메시지</b></p>
+<figure class="fig"><img src="img/img_messagebubble_06_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">동일한 시간에 연속으로 전송된 메시지는 묶어서 노출되며 묶인 메시지의 중복 정보 (프로필, 시간표시, 버블 꼭지)는 한번만 노출됩니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Error</b></p>
+<figure class="fig"><img src="img/img_messagebubble_07_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">일반적으로 제목이나 소개와 같이 간결하지만 때에 따라 길어질수있는 정보를 입력하는데 사용합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Translation</b></p>
+<figure class="fig"><img src="img/img_messagebubble_08_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">일반적으로 제목이나 소개와 같이 간결하지만 때에 따라 길어질수있는 정보를 입력하는데 사용합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Reply</b></p>
+<figure class="fig"><img src="img/img_messagebubble_09_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">특정 메시지에 답장하였을때 답장하려는 메시지 정보를 같이 노출합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Message search results</b></p>
+<figure class="fig"><img src="img/img_messagebubble_10_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">메시지 내부 검색시 검색된 메시지를 포커스하여 노출합니다.</p>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-38_bot_contents_template">Bot contents template</h3>
+<p class="pg-desc">대화방 내 봇이 제공하는 콘텐츠를 표시하는 데 사용합니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=406%3A4961" target="_blank" class="btn-fg">◆ Bot contents template component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Carousel template</h4>
+<div class="ev">
+<p class="ev-sub"><b>Carousel template</b></p>
+<figure class="fig"><img src="img/img_botcontentstemplate_01_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">하나의 메시지에서 슬라이딩 형식으로 여러 개의 말풍선을 지원하는 템플릿입니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Image carousel template</b></p>
+<figure class="fig"><img src="img/img_botcontentstemplate_02_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">하나의 메시지에서 슬라이딩 형식으로 여러 개의 이미지로 구성된 말풍선을 지원하는 템플릿입니다.</p>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Link template</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_botcontentstemplate_03_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Button template</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_botcontentstemplate_04_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">List template</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_botcontentstemplate_05_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Quick reply</h4>
+<p class="kit-desc">사용자가 빠른 응답 버튼이 포함 된 메시지를 받으면 봇에 빠른 답장을 할 수 있도록 퀵리플라이 버튼을 제공합니다.</p>
+<div class="ev">
+<figure class="fig"><img src="img/img_botcontentstemplate_06.svg" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Persistent keyboard template</h4>
+<p class="kit-desc">키보드 영역에서 고정된 메뉴를 제공하는 템플릿입니다.</p>
+<div class="ev">
+<figure class="fig"><img src="img/img_botcontentstemplate_07.svg" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Rich menu</h4>
+<p class="kit-desc">키보드 영역에서 고정된 메뉴를 제공하는 템플릿입니다.</p>
+<div class="ev">
+<figure class="fig"><img src="img/img_botcontentstemplate_08_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-39_flex_message_bubble">Flex message bubble</h3>
+<p class="pg-desc">여러 요소(버튼, 리스트 등)를 조합하여 알림등의 정보성의 메시지를 전달할 때 사용합니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=406%3A4961" target="_blank" class="btn-fg">◆ Flex message bubble component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Media area (Optional)</b><span class="anat-d"> — 미디어 영역은 항상 버블 상단에 표시합니다.</span></li>
+<li><b>Label (Optional)</b><span class="anat-d"> — 레이블이 필요한 경우 사용할 수 있으며, 타이틀이나 콘텐츠 영역의 상단에 노출합니다.</span></li>
+<li><b>Title area (Optional)</b><span class="anat-d"> — 필요에 따라 생략하거나, 타이틀 텍스트를 추가적으로 함께 사용할 수 있습니다.</span></li>
+<li><b>Contents area (Optional)</b><span class="anat-d"> — 전달하려는 내용에 따라 구성 요소의 다양한 조합이 가능합니다.</span></li>
+<li><b>Button area (Optional)</b><span class="anat-d"> — 버튼을 통한 특정 액션이 필요한 경우 사용합니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_flexmessagebubble_01_2x.png" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<div class="ev">
+<p class="ev-sub"><b>Default type</b></p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Card type</b></p>
+<figure class="fig"><img src="img/img_flexmessagebubble_02_2x.png" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage</h4>
+<div class="ev">
+<p class="ev-sub"><b>Default type</b></p>
+<figure class="fig"><img src="img/img_flexmessagebubble_03_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Card type</b></p>
+<figure class="fig"><img src="img/img_flexmessagebubble_04_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Sent messages</b></p>
+<figure class="fig"><img src="img/img_flexmessagebubble_05.svg" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">내가 보낸 메시지의 경우 레이블, 버튼, 배경 컬러등에 차이를 줍니다.</p>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-40_message_input_field">Message input field</h3>
+<p class="pg-desc">사용자가 대화방의 실시간 메시지나 게시글의 댓글을 입력하는 기능을 제공하는 컴포넌트입니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=406%3A4961" target="_blank" class="btn-fg">◆ Message input field component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Attach BTN</b><span class="anat-d"> — 카메라, 파일, 위치 공유 등 첨부 메뉴를 보여줍니다.</span></li>
+<li><b>Image BTN</b><span class="anat-d"> — 송부할 이미지, 동영상을 선택할 수 있습니다.</span></li>
+<li><b>Message input text</b><span class="anat-d"> — 사용자가 입력한 메시지 텍스트를 표시합니다. 사용자가 입력하기 전에는 플레이스홀더를 항상 노출합니다.</span></li>
+<li><b>Voice message BTN (Optional)</b><span class="anat-d"> — 음성메시지를 전송합니다.</span></li>
+<li><b>More BTN</b><span class="anat-d"> — 인풋 영역 좌측의 버튼이 2개 이상일때 타이핑시, 인풋 영역이 확장되며 나타납니다. 타이핑 모드에서 이미지 첨부 등의 버튼을 노출합니다</span></li>
+<li><b>Sticker BTN</b><span class="anat-d"> — 스티커를 전송할 수 있습니다.</span></li>
+<li><b>Send</b><span class="anat-d"> — 텍스트를 입력한 경우 노출됩니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_messageinputfield_01.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<p class="kit-desc">단일 타입의 메시지 인풋 필드를 컴포넌트로 제공합니다.</p>
+<div class="ev">
+<p class="ev-sub"><b>Message input field</b></p>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Status</h4>
+<div class="ev">
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Disabled</th><th>Inactive</th><th>Focused</th><th>Typing</th><th>Sticker (Active)</th><th>Image (Active)</th><th>Attach (Active)</th><th>Voice Message (Active)</th>
+</tr></thead><tbody>
+<tr><th>Disabled</th><td></td><td>텍스트를 입력할 수 없는 상태입니다.</td></tr>
+<tr><th>Inactive</th><td></td><td>텍스트 필드가 활성화 되지 않은 상태입니다.</td></tr>
+<tr><th>Focused</th><td></td><td>사용자가 텍스트 필드를 선택한 상태입니다. 키보드가 활성화 되며, 깜빡이는 커서와 언더라인이 선택된 상태임을 보여줍니다.</td></tr>
+<tr><th>Typing</th><td></td><td>사용자가 텍스트를 입력 중인 상태 입니다.</td></tr>
+<tr><th>Sticker (Active)</th><td></td><td>사용자가 스티커 버튼을 선택하여 스티커 선택 레이어가 활성화 된 상태입니다.</td></tr>
+<tr><th>Image (Active)</th><td></td><td>사용자가 이미지 첨부 버튼을 선택하여 송부할 이미지를 선택할 수 있는 상태입니다.</td></tr>
+<tr><th>Attach (Active)</th><td></td><td>사용자가 +버튼을 선택한 상태로, 선택후 +버튼은 첨부 레이어를 닫을수 있는 X(닫기) 버튼으로 변경됩니다. 카메라 기능이나 파일 등을 선택 하여 송부할 수 있는 레이어가 활성화 됩니다.</td></tr>
+<tr><th>Voice Message (Active)</th><td></td><td>음성 메시지를 전송 할 수 있는 경우, 음성 메시지 버튼이 노출됩니다. 음성 메시지 버튼 선택시 음성을 녹음 할 수 있는 레이어가 활성화 됩니다.</td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_messageinputfield_tab_01.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_messageinputfield_tab_02.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_messageinputfield_tab_03.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_messageinputfield_tab_04.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_messageinputfield_tab_05.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_messageinputfield_tab_06.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_messageinputfield_tab_07.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_messageinputfield_tab_08.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage</h4>
+<div class="ev">
+<p class="ev-sub"><b>Maximum size</b></p>
+<figure class="fig"><img src="img/img_messageinputfield_02.svg" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Voice message</b></p>
+<figure class="fig"><img src="img/img_messageinputfield_03.svg" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Mention</b></p>
+<figure class="fig"><img src="img/img_messageinputfield_04_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+</section></div>
+<h3 class="grp-title">Tab</h3>
+<div class="page-block"><h3 class="pg-title" id="pg-19_capsule_tab">Capsule tab</h3>
+<p class="pg-desc">탭은 콘텐츠를 그룹핑하고, 페이지 전환 없이 각각의 콘텐츠로 이동할 때 사용합니다. 캡슐 탭은 각 탭이 버블로 감싸진 형태입니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/%5BM%5D-Components-v1.0?node-id=201%3A12933" target="_blank" class="btn-fg">◆ Capsule tab component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Background area</b><span class="anat-d"> — 각 탭을 캡슐 형태로 감싸고 있는 영역입니다.</span></li>
+<li><b>Text area</b><span class="anat-d"> — 탭의 타이틀이 표시됩니다.</span></li>
+<li><b>Container area</b><span class="anat-d"> — 전체 탭을 포함하는 컨테이너 영역입니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_capsuletab_01.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Status</h4>
+<div class="ev">
+<p class="ev-sub"><b>Select & Unselect</b></p>
+<figure class="fig"><img src="img/img_capsuletab_02_2x.png" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">선택, 미선택 모두 동일한 디자인으로 제공됩니다. 선택된 탭의 텍스트는 탑 내비게이션의 타이틀에서도 사용됩니다.</p>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Placement & Layout</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_capsuletab_03.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_capsuletab_04.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_capsuletab_03.svg" alt="appicon" loading="lazy">
+<p class="pd">탭에 속한 콘텐츠의 상단에 위치합니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_capsuletab_04.svg" alt="appicon" loading="lazy">
+<p class="pd">탭의 갯수가 많을 경우, 접고 펼침이 가능하며 다음 줄로 내려갑니다.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Design spec</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_capsuletab_05.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-18_text_tab">Text tab</h3>
+<p class="pg-desc">탭은 콘텐츠를 그룹핑하고, 페이지 전환 없이 각각의 콘텐츠로 이동할 때 사용합니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/%5BM%5D-Components-v1.0?node-id=201%3A12933" target="_blank" class="btn-fg">◆ Text tab component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Selected text</b><span class="anat-d"> — 선택한 탭의 타이틀이 표시됩니다.</span></li>
+<li><b>Unselected text</b><span class="anat-d"> — 선택하지 않은 탭의 타이틀이 표시됩니다.</span></li>
+<li><b>Selected border</b><span class="anat-d"> — 활성화된 탭을 구분하기 위해 하단 라인을 적용합니다.</span></li>
+<li><b>Bottom border</b><span class="anat-d"> — 활성화된 탭을 구분하기 위해 하단 라인을 적용합니다.</span></li>
+<li><b>Container area</b><span class="anat-d"> — 전체 탭을 포함하는 컨테이너 영역입니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_texttab_01.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_texttab_02.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_texttab_01.svg" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_texttab_02.svg" alt="appicon" loading="lazy">
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Status</h4>
+<div class="ev">
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Unselect</th><th>Select</th>
+</tr></thead><tbody>
+<tr><th>Unselect</th><td></td><td>선택하지 않은 탭입니다. Regular 폰트 혹은 #767676 컬러를 사용합니다.</td></tr>
+<tr><th>Select</th><td></td><td>선택한 탭입니다. Semibold 폰트 혹은 #157efb 컬러를 사용해 강조합니다.</td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_texttab_tab_01.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_texttab_tab_02.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<div class="ev">
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Border + text</th><th>Text</th>
+</tr></thead><tbody>
+<tr><th></th><td></td><td></td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_texttab_tab_03.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_texttab_tab_04.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Interaction</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_texttab_03_2x.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_texttab_04.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_texttab_03_2x.png" alt="appicon" loading="lazy">
+<p class="pd">탭을 터치하여 각 탭으로 이동합니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_texttab_04.svg" alt="appicon" loading="lazy">
+<p class="pd">메시지방의 그룹 화면에서는 스와이프를 통해 탭을 이동할 수 있습니다.</p>
+</div>
+</div>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Scroll</b></p>
+<figure class="fig"><img src="img/img_texttab_05_2x.png" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">화면 스크롤 시 탭을 화면 상단에 고정합니다.</p>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Placement</h4>
+<div class="ev">
+<p class="ev-sub"><b>Border + text type</b></p>
+<figure class="fig"><img src="img/img_texttab_06_2x.png" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">탭에 속한 콘텐츠의 상단에 위치합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Text type</b></p>
+<figure class="fig"><img src="img/img_texttab_07_2x.png" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">탑 내비게이션에 종속된 탭입니다. 탑 내비게이션 하단에 위치합니다.</p>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Layout</h4>
+<p class="kit-desc">탭을 나열하는 방식은 탭의 갯수와 텍스트 길이에 따라 두 가지 방식 중 하나를 사용합니다.</p>
+<div class="ev">
+<figure class="fig"><img src="img/img_texttab_08.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_texttab_09.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_texttab_08.svg" alt="appicon" loading="lazy">
+<p class="pd">전체 W값에서 텍스트 영역을 제외한 여백이 균등해야합니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_texttab_09.svg" alt="appicon" loading="lazy">
+<p class="pd">전체 W값에서 탭의 갯수만큼 영역을 균등하게 배분한 후 텍스트를 중앙에 배치합니다.</p>
+</div>
+</div>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_texttab_10.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_texttab_11.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_texttab_10.svg" alt="appicon" loading="lazy">
+<p class="pd">탭의 텍스트는 명확하고 정확하게 콘텐츠를 설명해야 합니다. 텍스트가 길 경우 축약하여 의미를 잘 전달할 수 있도록 합니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_texttab_11.svg" alt="appicon" loading="lazy">
+<p class="pd">두 줄 처리는 하지 않습니다.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Design spec</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_texttab_12.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">텍스트의 길이에 맞춰 하단 라인이 가변 처리됩니다.</p>
+</div>
+</section></div>
+<h3 class="grp-title">Toolbar</h3>
+<div class="page-block"><h3 class="pg-title" id="pg-41_icon_text_toolbar">Icon, Text toolbar</h3>
+<p class="pg-desc">아이콘, 텍스트 툴바는 화면 하단에 노출되는 컴포넌트입니다. 필요한 기능을 아이콘 또는 텍스트 버튼으로 제공합니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=201%3A13073" target="_blank" class="btn-fg">◆ Toolbar component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<p class="ev-sub"><b>Icon</b></p>
+<ol class="anat">
+<li><b>Container area</b><span class="anat-d"> — 아이콘 버튼을 포함하는 바 형태의 컨테이너입니다.</span></li>
+<li><b>Button area</b><span class="anat-d"> — 최대 다섯 개 버튼이 일정한 영역에서 중앙정렬로 노출합니다.</span></li>
+<li><b>Border area</b><span class="anat-d"> — 툴바 영역과 콘텐츠 영역에 대한 경계입니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_icontexttoolbar_01.svg" alt="appicon" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Text</b></p>
+<ol class="anat">
+<li><b>Container area</b><span class="anat-d"> — 텍스트 버튼을 포함하는 바 형태의 컨테이너입니다.</span></li>
+<li><b>Button area</b><span class="anat-d"> — 최대 세 개 버튼을 제공하며, 일정한 영역에서 중앙정렬로 노출합니다.</span></li>
+<li><b>Border area</b><span class="anat-d"> — 툴바 영역과 콘텐츠 영역에 대한 경계입니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_icontexttoolbar_02.svg" alt="appicon" loading="lazy"></figure>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_icontexttoolbar_03.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_icontexttoolbar_04.svg" alt="Don't" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_icontexttoolbar_03.svg" alt="Don't" loading="lazy">
+<p class="pd">버튼은 항상 중앙정렬만 사용합니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_icontexttoolbar_04.svg" alt="Don't" loading="lazy">
+<p class="pd">텍스트, 아이콘 크기를 변경하지 않습니다.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<p class="kit-desc">아이콘 또는 텍스트로 구성된 툴바입니다.</p>
+<div class="ev">
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_icontexttoolbar_05_2x.png" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_icontexttoolbar_06_2x.png" alt="Don't" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_icontexttoolbar_05_2x.png" alt="Don't" loading="lazy">
+<p class="pd">아이콘과 텍스트 레이블을 함께 사용하지 않습니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_icontexttoolbar_06_2x.png" alt="Don't" loading="lazy">
+<p class="pd">정해진 컬러 이외에 컬러를 사용하지 않습니다.</p>
+</div>
+</div>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_icontexttoolbar_07.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_icontexttoolbar_08.svg" alt="Don't" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_icontexttoolbar_07.svg" alt="Don't" loading="lazy">
+<p class="pd">기능에 대한 빠른 이해를 위해 명시성 있는 아이콘을 사용합니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_icontexttoolbar_08.svg" alt="Don't" loading="lazy">
+<p class="pd">기능에 대한 빠른 이해를 위해서 명사형으로 사용합니다.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Placement & Layout</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_icontexttoolbar_09.svg" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-42_navigation_toolbar">Navigation toolbar</h3>
+<p class="pg-desc">내비게이션 툴바는 계층으로 구성된 화면 하단에 노출되는 컴포넌트이며, 탐색에 필요한 기능을 아이콘, 텍스트 버튼으로 제공됩니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=201%3A13073" target="_blank" class="btn-fg">◆ Toolbar component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Container area</b><span class="anat-d"> — 내비게이션 버튼을 포함하는 바 형태의 컨테이너입니다.</span></li>
+<li><b>Button area</b><span class="anat-d"> — 툴바 좌, 우 영역에서 이동 버튼을 표시합니다.</span></li>
+<li><b>Border area</b><span class="anat-d"> — 툴바 영역과 콘텐츠 영역에 대한 경계입니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_navigationtoolbar_01.svg" alt="appicon" loading="lazy"></figure>
+</div>
+<div class="ev">
+<ol class="anat">
+<li><b>Container area</b><span class="anat-d"> — 텍스트 버튼을 포함하는 바 형태의 컨테이너입니다.</span></li>
+<li><b>Button area</b><span class="anat-d"> — 툴바 좌, 우 영역에서 이동 버튼을 표시합니다.</span></li>
+<li><b>Pagination area</b><span class="anat-d"> — 현재 위치한 화면의 일련 번호를 표기합니다.</span></li>
+<li><b>Border area</b><span class="anat-d"> — 툴바 영역과 콘텐츠 영역에 대한 경계입니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_navigationtoolbar_02.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<p class="kit-desc">화면 이동 버튼으로 구성된 툴바입니다.</p>
+<div class="ev">
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_navigationtoolbar_03_2x.png" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_navigationtoolbar_04_2x.png" alt="Don't" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_navigationtoolbar_03_2x.png" alt="Don't" loading="lazy">
+<p class="pd">제공되는 내비게이션 이외에 추가로 사용하지 않습니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_navigationtoolbar_04_2x.png" alt="Don't" loading="lazy">
+<p class="pd">정해진 컬러 이외에 사용하지 않습니다.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Placement & Layout</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_navigationtoolbar_05_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-43_image_viewer_toolbar">Image viewer toolbar</h3>
+<p class="pg-desc">이미지 뷰어 화면 하단에 노출되는 컴포넌트이며, 뷰잉에 필요한 기능을 아이콘 버튼으로 제공합니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=201%3A13073" target="_blank" class="btn-fg">◆ Toolbar component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Container area</b><span class="anat-d"> — 아이콘 버튼을 포함하는 바 형태의 컨테이너입니다.</span></li>
+<li><b>Button area</b><span class="anat-d"> — 최대 다섯 개 버튼이 일정한 영역에서 중앙정렬로 노출합니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_imageviewertoolbar_01.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<p class="kit-desc">아이콘으로 구성된 툴바입니다.</p>
+<div class="ev">
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_imageviewertoolbar_02_2x.png" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_imageviewertoolbar_03.svg" alt="Don't" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_imageviewertoolbar_02_2x.png" alt="Don't" loading="lazy">
+<p class="pd">정해진 컬러, 투명도 이외에 사용하지 않습니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_imageviewertoolbar_03.svg" alt="Don't" loading="lazy">
+<p class="pd">기능에 대한 빠른 이해를 위해 명시성 있는 아이콘을 사용합니다.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Interaction</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_imageviewertoolbar_04_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Placement & Layout</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_imageviewertoolbar_05_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-26_list_header">List header</h3>
+<p class="pg-desc">리스트 헤더는 해당 리스트를 그룹화하여 타이틀로 표현한 컴포넌트입니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=201%3A8965" target="_blank" class="btn-fg">◆ List header component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Title area</b><span class="anat-d"> — 리스트를 대표하는 타이틀 영역입니다.</span></li>
+<li><b>Right area (Optional)</b><span class="anat-d"> — 오른쪽에 텍스트 정보가 노출되거나 아이콘 또는 텍스트 버튼을 사용합니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_listheader_01.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<p class="kit-desc">리스트 헤더는 콘텐츠 영역에 따라 세 타입으로 분류됩니다.</p>
+<div class="ev">
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_listheader_02.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_listheader_03.png" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_listheader_02.svg" alt="appicon" loading="lazy">
+<p class="pd">텍스트는 한 줄에 표시되도록 명확하고 간결하게 작성합니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_listheader_03.png" alt="appicon" loading="lazy">
+<p class="pd">오른쪽 영역에서 텍스트와 아이콘이 함께 버튼으로 사용되는 경우, 텍스트는 되도록 한눈에 들어오는 짧은 레이블을 사용합니다.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage</h4>
+<div class="ev">
+<p class="ev-sub"><b>List</b></p>
+<figure class="fig"><img src="img/img_listheader_04_2x.png" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">메인 리스트 영역에서 헤더로 사용합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Contents</b></p>
+<figure class="fig"><img src="img/img_listheader_05_2x.png" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">콘텐츠 영역에서 헤더로 사용합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Sub navigation</b></p>
+<figure class="fig"><img src="img/img_listheader_06_2x.png" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">콘텐츠 영역에서 서브 내비게이션으로 사용합니다.</p>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-20_menu_drawer">Menu(Drawer)</h3>
+<p class="pg-desc">메뉴는 선택할 수 있는 목록을 표시하는 컴포넌트이며, 선택시 목적 화면에 액세스 할 수 있습니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=201%3A9316" target="_blank" class="btn-fg">◆ Menu(Drawer) component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Container</b><span class="anat-d"> — 햄버거 아이콘을 선택하면 애니메이션과 함께 노출되며, 화면을 다 덮지 않습니다.</span></li>
+<li><b>Header</b><span class="anat-d"> — </span></li>
+<li><b>Filter (Optional)</b><span class="anat-d"> — 최대 4개 까지 노출되며, 경우에 따라 노출하지 않는 경우도 있습니다.</span></li>
+<li><b>Divider (Optional)</b><span class="anat-d"> — </span></li>
+<li><b>List : Active text</b><span class="anat-d"> — 현재 선택된 항목입니다.</span></li>
+<li><b>List : Inactive text</b><span class="anat-d"> — 선택되지 않은 상태의 항목입니다.</span></li>
+<li><b>Subtitle</b><span class="anat-d"> — 경우에 따라 접고 펴기 기능을 적용 할 수 있습니다.</span></li>
+<li><b>Tree types</b><span class="anat-d"> — 하위 메뉴가 있을 경우에 사용 할 수 있습니다</span></li>
+<li><b>Scrim</b><span class="anat-d"> — 스크림을 사용하여 나머지 앱과의 상호 작용을 차단합니다. 스크림은 서랍 시트 바로 아래에 배치되며 탭하여 서랍을 닫을 수
+                                                                있습니다.</span></li>
+<li><b>Profile & Group menu (Optional)</b><span class="anat-d"> — 기본적으로 대화방 프로필 정보가 노출되고, 그룹 대화방일 경우에 그룹 메뉴를 최대3개까지 함께 노출합니다.</span></li>
+<li><b>List (Custom)</b><span class="anat-d"> — 정보에 따라 다양한 형태의 리스트를 사용할 수 있습니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_menudrawer_01_2x.png" alt="appicon" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Container size</b></p>
+<figure class="fig"><img src="img/img_menudrawer_02_2x.png" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">80% 비율로 해상도에 따라 늘어납니다.</p>
+</div>
+<div class="ev">
+<figure class="fig"><img src="img/img_menudrawer_03_2x.png" alt="appicon" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Destination label</b></p>
+<figure class="fig"><img src="img/img_menudrawer_04.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_menudrawer_05.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_menudrawer_04.svg" alt="appicon" loading="lazy">
+<p class="pd">텍스트 레이블을 간결하고 명료하게 컨테이너 너비를 초과할 경우 말줄임을 사용합니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_menudrawer_05.svg" alt="appicon" loading="lazy">
+<p class="pd">한 줄에 텍스트 레이블을 맞추기 위해 텍스트 크기를 축소하지 않습니다.</p>
+</div>
+</div>
+<p class="ev-desc">텍스트 레이블은 시트에 의해 잘리지 않을만큼 명확하고 짧아야합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Destination icon (Optional)</b></p>
+<figure class="fig"><img src="img/img_menudrawer_06.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_menudrawer_07.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_menudrawer_06.svg" alt="appicon" loading="lazy">
+<p class="pd">다른 기본 목적지를 나타내는 데 동일한 아이콘을 사용하지 않습니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_menudrawer_07.svg" alt="appicon" loading="lazy">
+<p class="pd">보조 대상이 컬렉션의 일부인 경우, 동일한 아이콘으로 표시할 수 있습니다.</p>
+</div>
+</div>
+<p class="ev-desc">레이블을 보완 할 수 있는 아이콘을 사용하는 경우 항상 텍스트 앞에 배치합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Divider (Optional)</b></p>
+<figure class="fig"><img src="img/img_menudrawer_08.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_menudrawer_09.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_menudrawer_08.svg" alt="appicon" loading="lazy">
+<p class="pd">구분선을 사용하여 대상 그룹을 구분합니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_menudrawer_09.svg" alt="appicon" loading="lazy">
+<p class="pd">구분선을 사용하여 개별 리스트를 구분하지 않습니다.</p>
+</div>
+</div>
+<p class="ev-desc">가로 구분선을 사용하여 목록 내에서 그룹을 구분할 수 있습니다.</p>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<div class="ev">
+<p class="ev-sub"><b>Navigation drawer (Left)</b></p>
+<figure class="fig"><img src="img/img_menudrawer_10.svg" alt="appicon" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Message drawer (Right)</b></p>
+<figure class="fig"><img src="img/img_menudrawer_11_2x.png" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Status</h4>
+<div class="ev">
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Activated</th><th>Inactive</th><th>Pressed</th>
+</tr></thead><tbody>
+<tr><th>Activated</th><td></td><td>선택된 항목입니다. 한 번에 하나의 항목만 활성화 할 수 있습니다.</td></tr>
+<tr><th>Inactive</th><td></td><td>서랍의 항목에 대한 기본 상태입니다.</td></tr>
+<tr><th>Pressed</th><td></td><td>항목을 누르고 있는 상태입니다.</td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_menudrawer_tab_01.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_menudrawer_tab_02.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_menudrawer_tab_03.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Action</h4>
+<div class="ev">
+<p class="ev-sub"><b>Expand and Collapse</b></p>
+<figure class="fig"><img src="img/img_menudrawer_12.svg" alt="appicon" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Opening and Closing</b></p>
+<figure class="fig"><img src="img/img_menudrawer_13_2x.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_menudrawer_14.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_menudrawer_13_2x.png" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_menudrawer_14.svg" alt="appicon" loading="lazy">
+</div>
+</div>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Scrolling</b></p>
+<figure class="fig"><img src="img/img_menudrawer_15_2x.png" alt="appicon" loading="lazy"></figure>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-44_profile">Profile</h3>
+<p class="pg-desc">프로필은 사용자를 의미하는 원형의 컴포넌트입니다. 사용자가 설정한 사진 혹은 이니셜이 보여집니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/%5BM%5D-Components-v1.0?node-id=201%3A12477" target="_blank" class="btn-fg">◆ Profile component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Image area</b><span class="anat-d"> — 사용자가 설정한 사진 혹은 이니셜이 노출됩니다.</span></li>
+<li><b>Pin area</b><span class="anat-d"> — 메시지 리스트에서 사용자를 고정할 경우, 핀 아이콘이 표시됩니다.</span></li>
+<li><b>Icon area</b><span class="anat-d"> — 사용자의 상태 혹은 속성을 나타내는 뱃지가 표시됩니다.</span></li>
+<li><b>Ring area</b><span class="anat-d"> — 원형 프로필에 둘러지는 링 요소는 사용자의 상태를 나타내는 기능을 합니다. (ex. 발화중)</span></li>
+<li><b>Delete area</b><span class="anat-d"> — 사용자를 삭제할 수 있을 때 삭제 버튼을 배치합니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_profile_01_2x.png" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<div class="ev">
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage</h4>
+<p class="kit-desc">프로필 컴포넌트는 사용자를 나타내는 영역에 전부 적용됩니다. 아래 영역 외에도 사용자를 나타내야하는 영역엔 프로필을 노출합니다.</p>
+<div class="ev">
+<figure class="fig"><img src="img/img_profile_02_2x.png" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_profile_03_2x.png" alt="Don't" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_profile_02_2x.png" alt="Don't" loading="lazy">
+<p class="pd">탑 내비게이션 우상단의 프로필을 통해 나의 상태나 알림 상태를 확인할 수 있습니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_profile_03_2x.png" alt="Don't" loading="lazy">
+<p class="pd">토스트의 프로필을 통해 상대방을 빠르게 확인할 수 있습니다.</p>
+</div>
+</div>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>List</b></p>
+<figure class="fig"><img src="img/img_profile_04_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">구성원 목록, 메시지 목록 등 사용자를 의미하는 영역에 프로필을 사용합니다. 아이콘을 통해 사용자의 상태나 속성을 알 수 있습니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Profile</b></p>
+<figure class="fig"><img src="img/img_profile_05_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">연락처 상세, 미니 프로필 등 연락처의 상세 정보를 나타내는 영역에서 프로필을 사용합니다.</p>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Placement</h4>
+<div class="ev">
+<p class="ev-sub"><b>List</b></p>
+<figure class="fig"><img src="img/img_profile_06_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">리스트의 상하 가운데 위치하며 16pt의 마진을 두고 배치합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Full page</b></p>
+<figure class="fig"><img src="img/img_profile_07_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Design spec</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_profile_08_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+</section></div>
+<h2 class="sec-title">Combined Component</h2>
+<div class="page-block"><h3 class="pg-title" id="pg-02_top_navigation">Top navigation</h3>
+<p class="pg-desc">탑 내비게이션은 현재 위치한 화면의 타이틀과 검색, 그리고 주요 액션 버튼을 노출할 때 사용하는 컴포넌트입니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=201%3A14160" target="_blank" class="btn-fg">◆ Top navigation component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Title area</b><span class="anat-d"> — 현재 위치한 화면의 타이틀을 나타냅니다.</span></li>
+<li><b>Left area (Optional)</b><span class="anat-d"> — 메뉴 또는 액션 아이콘 버튼으로 배치합니다. (ex. ‘메뉴’, ‘이전’, ‘닫기’ 등)</span></li>
+<li><b>Right area (Optional)</b><span class="anat-d"> — 해당 화면과 관련된 액션 아이콘 버튼으로 배치합니다. (최대 4개의 기능만 표시)</span></li>
+<li><b>Container area</b><span class="anat-d"> — 탑 내비게이션의 배경 영역입니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_topnavigation_01_2x.png" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<p class="kit-desc">메뉴 아이콘 여부에 따라 아래 두 타입으로 분류됩니다.</p>
+<div class="ev">
+<p class="ev-sub"><b>Emphasis type</b></p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Regular type</b></p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Sheet modal type</b></p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Emphasis type</b></p>
+<figure class="fig"><img src="img/img_topnavigation_02.svg" alt="Don't" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_topnavigation_03.svg" alt="Don't" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_topnavigation_02.svg" alt="Don't" loading="lazy">
+<p class="pd">오른쪽 영역은 최대 4개의 기능만 표시합니다.</p>
+</div>
+<div class="ps">
+<img src="img/img_topnavigation_03.svg" alt="Don't" loading="lazy">
+<p class="pd">타이틀은 최대 1줄까지 작성합니다. 최대 영역을 초과할 경우 말줄임을 사용합니다.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage</h4>
+<div class="ev">
+<p class="ev-sub"><b>General</b></p>
+<figure class="fig"><img src="img/img_topnavigation_04_2x.png" alt="Don't" loading="lazy"></figure>
+<p class="ev-desc">서비스 메인과 서브 페이지 내에서 메뉴별 진입이 가능한 내비게이션으로 사용합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Sheet modal</b></p>
+<figure class="fig"><img src="img/img_topnavigation_05_2x.png" alt="Don't" loading="lazy"></figure>
+<p class="ev-desc">시트 모달 내 상단 내비게이션 영역에서 액션 버튼으로 사용합니다.</p>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Placement</h4>
+<div class="ev">
+<p class="ev-sub"><b>General</b></p>
+<figure class="fig"><img src="img/img_topnavigation_06_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">화면의 최상단이자, 상태 표시줄 바로 아래에 배치합니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Sheet modal</b></p>
+<figure class="fig"><img src="img/img_topnavigation_07.svg" alt="LINE WORKS" loading="lazy"></figure>
+<p class="ev-desc">시트 모달의 최상단 영역에 배치합니다.</p>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Interaction</h4>
+<p class="kit-desc">탑 내비게이션은 스크롤 시 아래와 같이 사용합니다.</p>
+<div class="ev">
+<figure class="fig"><img src="img/img_topnavigation_08_2x.png" alt="가이드 이미지 없음" loading="lazy"></figure>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-03_empty">Empty</h3>
+<p class="pg-desc">콘텐츠가 없거나, 네트워크 오류 등 화면에 표시할 내용이 없을 때 안내 문구를 포함한 빈 화면을 제공합니다. 필요 시 행동을 유도할 수 있는 액션 버튼도 함께 제공합니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/%5BM%5D-Components-v1.0?node-id=201%3A948" target="_blank" class="btn-fg">◆ Empty component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Illust area (Optional)</b><span class="anat-d"> — 빈 화면의 상황과 어울리는 일러스트를 제공하여 이해를 돕습니다.</span></li>
+<li><b>Title area</b><span class="anat-d"> — 빈 화면의 상황에 알맞는 텍스트를 명확하고 간결하게 제공합니다.</span></li>
+<li><b>Description area</b><span class="anat-d"> — 빈 화면의 상황에 대한 설명 혹은 사용자가 할 수 있는 액션에 대해 서술합니다.</span></li>
+<li><b>Button area (Optional)</b><span class="anat-d"> — 빈 화면에서 수행할 수 있는 액션 버튼입니다. 최대 2개까지 제공합니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_empty_01_2x.png" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<div class="ev">
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage</h4>
+<div class="ev">
+<p class="ev-sub"><b>Empty contents</b></p>
+<figure class="fig"><img src="img/img_empty_02_2x.png" alt="Don't" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Error</b></p>
+<figure class="fig"><img src="img/img_empty_03_2x.png" alt="Don't" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Placement</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_empty_04_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Layout</h4>
+<p class="kit-desc">컴포넌트 내부 간격은 변경하지 않습니다.</p>
+<div class="ev">
+<figure class="fig"><img src="img/img_empty_05_2x.png" alt="LINE WORKS" loading="lazy"></figure>
+</div>
+</section></div>
+<div class="page-block"><h3 class="pg-title" id="pg-21_search_bar">Search bar</h3>
+<p class="pg-desc">사용자가 빠르게 정보를 검색할 수 있는 입력 필드 형태의 컴포넌트입니다.</p>
+<div class="pg-files"><a href="https://www.figma.com/file/HZHU7Wev5SfFL4OvfaCYDY/?node-id=244%3A7522" target="_blank" class="btn-fg">◆ Search bar component · Guideline to component in Figma</a> <span class="upd">Last updated: 2021.10.27</span></div>
+<section class="kit_p">
+<h4 class="kit-h">Anatomy</h4>
+<div class="ev">
+<ol class="anat">
+<li><b>Icon area</b><span class="anat-d"> — 사용자가 검색을 쉽게 인지할 수 있는 검색 기능에 대한 대표성을 띈 아이콘입니다.</span></li>
+<li><b>Text area</b><span class="anat-d"> — 검색할 내용을 입력하는 영역입니다. 검색어 입력 전 기본으로 노출되는 문구이며, 검색을 유도하는 플레이스 홀더를 노출합니다.</span></li>
+<li><b>Reset button area</b><span class="anat-d"> — 텍스트 영역에 입력어가 발생하면 버튼이 노출되며, 선택 시 텍스트영역이 초기화 됩니다. (입력어가 하나도 없이 처음 포커스만 가 있는 상태)</span></li>
+<li><b>Cancel button area (Optional)</b><span class="anat-d"> — 포커스된 상태일 때 버튼이 표시되며, 취소 버튼 선택 시 검색 과업을 취소합니다.</span></li>
+<li><b>Search option button area (Optional)</b><span class="anat-d"> — 검색 정렬 변경, 상세 검색, 조직도 보기 등 텍스트 입력 외 검색 옵션 기능을 실행할 수 있는 버튼이 표시되는 영역입니다.</span></li>
+<li><b>Label (Optional)</b><span class="anat-d"> — 상세 검색의 내부 검색에 주로 사용하며, 사용자가 입력해야 하는 내용이 무엇인지 전달합니다.</span></li>
+</ol>
+<figure class="fig"><img src="img/img_searchbar_01.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Types</h4>
+<p class="kit-desc">세가지 타입의 서치바를 컴포넌트로 제공합니다.</p>
+<div class="ev">
+<div class="tbl-wrap"><table class="st"><thead><tr>
+<th>Top search bar</th><th>Contextual search icon</th><th>Detailed search</th>
+</tr></thead><tbody>
+<tr><th>Top search bar</th><td></td><td>탑 네비게이션과 함께 사용합니다.</td></tr>
+<tr><th>Contextual search icon</th><td></td><td>처음에는 서치바가 숨겨진 상태이며, 아이콘 버튼을 선택했을 때 검색을 실행합니다.</td></tr>
+<tr><th>Detailed search</th><td></td><td>서치바를 고정된 위치가 아닌 화면에서 필요한 영역에 노출하는 경우 사용합니다. 상세 검색에서 검색 영역이 필요한 경우 사용합니다.</td></tr>
+</tbody></table></div>
+<figure class="fig"><img src="img/img_searchbar_tab_01.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_searchbar_tab_02_2x.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_searchbar_tab_03.svg" alt="appicon" loading="lazy"></figure>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Usage</h4>
+<div class="ev">
+<p class="ev-sub"><b>Top search bar (General use)</b></p>
+<figure class="fig"><img src="img/img_searchbar_02.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_searchbar_03.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_searchbar_04.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_searchbar_05.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_searchbar_02.svg" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_searchbar_03.svg" alt="appicon" loading="lazy">
+</div>
+</div>
+<div class="pb">
+<div class="ps">
+<img src="img/img_searchbar_04.svg" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_searchbar_05.svg" alt="appicon" loading="lazy">
+</div>
+</div>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Top search bar (Selection mode)</b></p>
+<figure class="fig"><img src="img/img_searchbar_06_2x.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_searchbar_07.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_searchbar_08_2x.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_searchbar_09_2x.png" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_searchbar_06_2x.png" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_searchbar_07.svg" alt="appicon" loading="lazy">
+</div>
+</div>
+<div class="pb">
+<div class="ps">
+<img src="img/img_searchbar_08_2x.png" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_searchbar_09_2x.png" alt="appicon" loading="lazy">
+</div>
+</div>
+<p class="ev-desc">검색이 메인 기능이 아니며, 사용자가 반복적으로 수행해야 하는 동작이 아닐 경우 사용합니다. 주로 선택 모드일때 사용됩니다.</p>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Contextual search icon (Action bar)</b></p>
+<figure class="fig"><img src="img/img_searchbar_10_2x.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_searchbar_11.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_searchbar_12_2x.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_searchbar_13_2x.png" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_searchbar_10_2x.png" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_searchbar_11.svg" alt="appicon" loading="lazy">
+</div>
+</div>
+<div class="pb">
+<div class="ps">
+<img src="img/img_searchbar_12_2x.png" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_searchbar_13_2x.png" alt="appicon" loading="lazy">
+</div>
+</div>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Detailed search</b></p>
+<figure class="fig"><img src="img/img_searchbar_14.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_searchbar_15.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_searchbar_16_2x.png" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_searchbar_17.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_searchbar_14.svg" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_searchbar_15.svg" alt="appicon" loading="lazy">
+</div>
+</div>
+<div class="pb">
+<div class="ps">
+<img src="img/img_searchbar_16_2x.png" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_searchbar_17.svg" alt="appicon" loading="lazy">
+</div>
+</div>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">More search pattern</h4>
+<p class="kit-desc">사용자가 검색할 때 원하는 결과를 빠르고 편리하게 찾을 수 있게 도와주는 보조적인 옵션 기능을 제공합니다.</p>
+<div class="ev">
+<p class="ev-sub"><b>Search history</b></p>
+<figure class="fig"><img src="img/img_searchbar_18.svg" alt="appicon" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Instant search results</b></p>
+<figure class="fig"><img src="img/img_searchbar_19.svg" alt="appicon" loading="lazy"></figure>
+</div>
+<div class="ev">
+<p class="ev-sub"><b>Search option</b></p>
+<figure class="fig"><img src="img/img_searchbar_20.svg" alt="appicon" loading="lazy"></figure>
+<p class="ev-desc">텍스트 검색 외 검색 옵션 기능을 사용할 경우, 서치바의 필드 우측으로 아이콘 버튼을 제공합니다.</p>
+</div>
+</section>
+<section class="kit">
+<h4 class="kit-h">Position</h4>
+<div class="ev">
+<figure class="fig"><img src="img/img_searchbar_21.svg" alt="appicon" loading="lazy"></figure>
+<figure class="fig"><img src="img/img_searchbar_22.svg" alt="appicon" loading="lazy"></figure>
+<div class="pb">
+<div class="ps">
+<img src="img/img_searchbar_21.svg" alt="appicon" loading="lazy">
+</div>
+<div class="ps">
+<img src="img/img_searchbar_22.svg" alt="appicon" loading="lazy">
+</div>
+</div>
+</div>
+</section></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+<button class="stt" id="stt">↑</button>
+
+<script>
+const NAV = {
+  ov: `<span class="gt">Overview</span>`,
+  ph: `<span class="gt">Brand Philosophy</span>
+<a data-to="pg-04_brand_message">Brand Message</a>`,
+  bf: `<span class="gt">Brand Mark</span>
+<a data-to="pg-06_logotype">Logotype</a>
+<a data-to="pg-13_app_icon">App Icon</a>
+<a data-to="pg-23_combination">Combination</a>
+<a data-to="pg-08_partnerships">Partnerships</a>
+<span class="gt">Color · Typeface · etc</span>
+<a data-to="pg-24_color_brand">Color</a>
+<a data-to="pg-09_typeface">Typeface</a>
+<a data-to="pg-22_photography">Photography</a>
+<a data-to="pg-12_graphic_asset">Graphic Asset</a>
+<a data-to="pg-11_screen_mockup">Screen Mockup</a>
+<a data-to="pg-10_service_icon">Service Icon</a>
+<a data-to="pg-07_document_template">Document Template</a>`,
+  ac: `<span class="gt">Foundation</span>
+<a data-to="pg-25_color_app">Color</a>
+<a data-to="pg-05_icon_library">Icon Library</a>
+<span class="gt">Button</span>
+<a data-to="pg-27_fullpage_button">Fullpage Button</a>
+<a data-to="pg-28_text_button">Text Button</a>
+<a data-to="pg-29_floating_action_button">Floating Action Button</a>
+<a data-to="pg-31_icon_button">Icon Button</a>
+<a data-to="pg-30_capsule_button">Capsule Button</a>
+<span class="gt">Controls</span>
+<a data-to="pg-14_checkbox">Checkbox</a>
+<a data-to="pg-15_checkmark">Checkmark</a>
+<a data-to="pg-16_pagination">Pagination</a>
+<a data-to="pg-17_switch">Switch</a>
+<span class="gt">Input</span>
+<a data-to="pg-33_text_area">Text Area</a>
+<a data-to="pg-32_text_field">Text Field</a>
+<span class="gt">List</span>
+<a data-to="pg-34_common_list">Common List</a>
+<a data-to="pg-35_mail_list">Mail List</a>
+<a data-to="pg-36_calendar_list">Calendar List</a>
+<span class="gt">Message</span>
+<a data-to="pg-37_message_bubble">Message Bubble</a>
+<a data-to="pg-38_bot_contents_template">Bot Contents Template</a>
+<a data-to="pg-39_flex_message_bubble">Flex Message Bubble</a>
+<a data-to="pg-40_message_input_field">Message Input Field</a>
+<span class="gt">Tab</span>
+<a data-to="pg-19_capsule_tab">Capsule Tab</a>
+<a data-to="pg-18_text_tab">Text Tab</a>
+<span class="gt">Toolbar</span>
+<a data-to="pg-41_icon_text_toolbar">Icon &amp; Text Toolbar</a>
+<a data-to="pg-42_navigation_toolbar">Navigation Toolbar</a>
+<a data-to="pg-43_image_viewer_toolbar">Image Viewer Toolbar</a>
+<span class="gt">Others</span>
+<a data-to="pg-26_list_header">List Header</a>
+<a data-to="pg-20_menu_drawer">Menu</a>
+<a data-to="pg-44_profile">Profile</a>
+<span class="gt">Combined Component</span>
+<a data-to="pg-02_top_navigation">Top Navigation</a>
+<a data-to="pg-03_empty">Empty</a>
+<a data-to="pg-21_search_bar">Search Bar</a>`
+};
+
+let cur = 'ov';
+function go(id) {
+  cur = id;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === id));
+  document.querySelectorAll('.tc').forEach(c => c.classList.toggle('on', c.id === 't-'+id));
+  buildNav(id);
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => go(b.dataset.t)));
+
+function buildNav(id) {
+  const side = document.getElementById('side');
+  side.innerHTML = NAV[id] || '';
+  side.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const el = document.getElementById(a.dataset.to);
+      if (el) window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 90, behavior:'smooth'});
+    });
+  });
+  track();
+}
+
+function track() {
+  const links = document.querySelectorAll('#side a');
+  if (!links.length) return;
+  let act = null;
+  const sy = window.scrollY + 110;
+  links.forEach(a => {
+    const el = document.getElementById(a.dataset.to);
+    if (el && el.offsetTop <= sy) act = a.dataset.to;
+  });
+  links.forEach(a => a.classList.toggle('on', a.dataset.to === act));
+}
+
+window.addEventListener('scroll', () => {
+  track();
+  document.getElementById('stt').classList.toggle('v', window.scrollY > 300);
+}, {passive:true});
+document.getElementById('stt').addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+buildNav('ov');
+</script>
+</body>
+</html>

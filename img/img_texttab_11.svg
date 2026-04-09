@@ -1,0 +1,41 @@
+<svg width="542" height="400" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" fill-rule="evenodd">
+        <path d="M0 0h542v392a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V0z" fill="#EEE"/>
+        <path fill="#FFF" d="M84 160h375v40H84z"/>
+        <path fill="none" d="M84 160h94v40H84z"/>
+        <text font-family="AppleSDGothicNeo-SemiBold, Apple SD Gothic Neo" font-size="15" font-weight="500" letter-spacing="-.2" fill="#157EFB" transform="translate(84 160)">
+                                <tspan x="48.225" y="26">전체</tspan>
+                            </text>
+        <path fill="#157EFB" d="M122 198h46v2h-46z"/>
+        <path fill="none" d="M178 160h94v40h-94z"/>
+        <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="15" letter-spacing="-.2" fill="#222" transform="translate(84 160)">
+                                <tspan x="122.838" y="26">구성원</tspan>
+                            </text>
+        <path fill="none" d="M272 160h94v40h-94z"/>
+        <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="15" letter-spacing="-.2" fill="#222" transform="translate(84 160)">
+                                <tspan x="210.33" y="26">팀</tspan>
+                                <tspan x="223.105" y="26" font-family="SFUIText-Regular, SF UI Text">/</tspan>
+                                <tspan x="228.12" y="26">그룹</tspan>
+                            </text>
+        <path fill="none" d="M366 160h93v40h-93z"/>
+        <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="15" letter-spacing="-.2" fill="#222" transform="translate(84 160)">
+                                <tspan x="302.225" y="26">기타</tspan>
+                            </text>
+        <g>
+            <path fill="#FFF" d="M84 200h375v40H84z"/>
+            <path fill="#DDD" d="M84 239.5h375v.5H84z"/>
+            <path fill="none" d="M84 200h94v40H84z"/>
+            <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="15" letter-spacing="-.2" fill="#222" transform="translate(84 200)">
+                                <tspan x="48.225" y="26">회사</tspan>
+                            </text>
+            <path fill="none" d="M178 200h94v40h-94z"/>
+            <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="15" letter-spacing="-.2" fill="#222" transform="translate(84 200)">
+                                <tspan x="122.838" y="26">닉네임</tspan>
+                            </text>
+        </g>
+        <text font-family="SFProDisplay-Bold, SF Pro Display" font-size="24" font-weight="bold" fill="#FD472B">
+                        <tspan x="25" y="43">Don&apos;t</tspan>
+                    </text>
+        <path fill="#FD472B" d="M0 0h542v4H0z"/>
+    </g>
+</svg>

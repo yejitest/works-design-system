@@ -1,0 +1,70 @@
+<svg width="1106" height="400" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <filter x="-.3%" y="-.8%" width="100.6%" height="101.6%" filterUnits="objectBoundingBox" id="b">
+            <feOffset dy="1" in="SourceAlpha" result="shadowOffsetInner1"/>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"/>
+            <feColorMatrix values="0 0 0 0 0.866666667 0 0 0 0 0.866666667 0 0 0 0 0.866666667 0 0 0 1 0" in="shadowInnerInner1"/>
+        </filter>
+        <filter x="-.3%" y="-.8%" width="100.6%" height="101.6%" filterUnits="objectBoundingBox" id="d">
+            <feOffset dy="1" in="SourceAlpha" result="shadowOffsetInner1"/>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"/>
+            <feColorMatrix values="0 0 0 0 0.866666667 0 0 0 0 0.866666667 0 0 0 0 0.866666667 0 0 0 1 0" in="shadowInnerInner1"/>
+        </filter>
+        <filter x="-.3%" y="-.8%" width="100.6%" height="101.6%" filterUnits="objectBoundingBox" id="f">
+            <feOffset dy="1" in="SourceAlpha" result="shadowOffsetInner1"/>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"/>
+            <feColorMatrix values="0 0 0 0 0.866666667 0 0 0 0 0.866666667 0 0 0 0 0.866666667 0 0 0 1 0" in="shadowInnerInner1"/>
+        </filter>
+        <path id="a" d="M0 0h158.333v61H0z"/>
+        <path id="c" d="M158.333 0h158.333v61H158.333z"/>
+        <path id="e" d="M316.667 0H475v61H316.667z"/>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <rect fill="#FFF" width="1106" height="400" rx="8"/>
+        <g transform="translate(315 169)">
+            <use fill="#FAFAFA" xlink:href="#a"/>
+            <use fill="#000" filter="url(#b)" xlink:href="#a"/>
+        </g>
+        <g transform="translate(315 169)">
+            <use fill="#FAFAFA" xlink:href="#c"/>
+            <use fill="#000" filter="url(#d)" xlink:href="#c"/>
+        </g>
+        <g transform="translate(315 169)">
+            <use fill="#FAFAFA" xlink:href="#e"/>
+            <use fill="#000" filter="url(#f)" xlink:href="#e"/>
+        </g>
+        <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="19.016" letter-spacing="-.127" fill="#222" transform="translate(315 169)">
+                                <tspan x="63.478" y="36.091">답장</tspan>
+                            </text>
+        <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="19.016" letter-spacing="-.127" fill="#222" transform="translate(315 169)">
+                                <tspan x="203.053" y="36.091">전체 답장</tspan>
+                            </text>
+        <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="19.016" letter-spacing="-.127" fill="#222" transform="translate(315 169)">
+                                <tspan x="380.145" y="36.091">전달</tspan>
+                            </text>
+        <g transform="translate(216 182)">
+            <circle fill="#222" cx="17.5" cy="17.5" r="17.5"/>
+            <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="16" fill="#FFF">
+                                <tspan x="13.453" y="22">1</tspan>
+                            </text>
+            <path fill="#222" d="M34 17h63v1H34z"/>
+            <circle fill="#222" cx="98.5" cy="17.5" r="2.5"/>
+        </g>
+        <g transform="translate(535 85)">
+            <circle fill="#222" cx="17.5" cy="17.5" r="17.5"/>
+            <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="16" fill="#FFF">
+                                <tspan x="12.473" y="22">2</tspan>
+                            </text>
+            <path fill="#222" d="M17 28h1v66h-1z"/>
+            <circle fill="#222" cx="17.5" cy="95.5" r="2.5"/>
+        </g>
+        <g transform="translate(787 152)">
+            <circle fill="#222" cx="83.5" cy="17.5" r="17.5"/>
+            <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="16" fill="#FFF">
+                                <tspan x="79.266" y="22">3</tspan>
+                            </text>
+            <path fill="#222" d="M4 17h63v1H4z"/>
+            <circle fill="#222" cx="2.5" cy="17.5" r="2.5"/>
+        </g>
+    </g>
+</svg>

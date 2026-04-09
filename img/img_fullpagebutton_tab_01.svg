@@ -1,0 +1,8 @@
+<svg width="290" height="51" viewBox="0 0 290 51" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" fill-rule="evenodd">
+        <path d="M8 0h274a8 8 0 0 1 8 8v35a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z" fill="#157EFB"/>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="19" fill="#FFF">
+                            <tspan x="128.649" y="32">Text</tspan>
+                        </text>
+    </g>
+</svg>

@@ -1,0 +1,51 @@
+<svg width="1106" height="400" viewBox="0 0 1106 400" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <filter x="-14.1%" y="-12.6%" width="128.3%" height="128.3%" filterUnits="objectBoundingBox" id="a">
+            <feOffset dy="1" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feGaussianBlur stdDeviation="3" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+            <feComposite in="shadowBlurOuter1" in2="SourceAlpha" operator="out" result="shadowBlurOuter1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0" in="shadowBlurOuter1"/>
+        </filter>
+        <filter x="-6.7%" y="-5.3%" width="113.4%" height="113.4%" filterUnits="objectBoundingBox" id="c">
+            <feOffset dy="1" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feGaussianBlur stdDeviation="1.5" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0" in="shadowBlurOuter1"/>
+        </filter>
+        <circle id="b" cx="33.6" cy="33.6" r="33.6"/>
+        <circle id="d" cx="111.14" cy="37.44" r="37.44"/>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <rect fill="#FFF" width="1106" height="400" rx="8"/>
+        <g transform="translate(515.6 222.1)">
+            <use fill="#000" filter="url(#a)" xlink:href="#b"/>
+            <use fill-opacity=".95" fill="#555" xlink:href="#b"/>
+        </g>
+        <path d="M536.6 240.998c0-.232.187-.418.42-.418h24.36c.233 0 .42.186.42.418v.419h2.52v-.419a2.94 2.94 0 0 0-2.94-2.938h-24.36a2.94 2.94 0 0 0-2.94 2.938v.419h2.52v-.419zm26.88 29.402c0 .232-.189.42-.42.42h-27.72a.42.42 0 0 1-.42-.42v-24.36a.42.42 0 0 1 .42-.42h27.72c.231 0 .42.188.42.42v24.36zm-.42-27.3h-27.72a2.943 2.943 0 0 0-2.94 2.94v24.36a2.943 2.943 0 0 0 2.94 2.94h27.72c1.62 0 2.94-1.319 2.94-2.94v-24.36c0-1.621-1.32-2.94-2.94-2.94z" fill="#FFF" fill-rule="nonzero"/>
+        <path fill="#FFF" fill-rule="nonzero" d="M546.333 265.3v-8.861h.153l6.389 8.861h2.012v-13.02h-2.238v8.851h-.153l-6.389-8.852h-2.02V265.3z"/>
+        <g>
+            <g transform="translate(438 109.2)">
+                <use fill="#000" filter="url(#c)" xlink:href="#d"/>
+                <use fill="#03C75A" xlink:href="#d"/>
+            </g>
+            <g transform="translate(438 138)">
+                <path stroke="#222" stroke-linecap="square" d="M17.5 2.5V117M17.5 2.5H81M17.5 117H87"/>
+                <circle fill="#222" cx="85.5" cy="117" r="2.5"/>
+                <circle fill="#222" cx="17.5" cy="59.5" r="17.5"/>
+                <path fill="#FFF" fill-rule="nonzero" d="M18.602 65V53.727h-1.375l-3 2.156v1.414l2.984-2.078h.031V65z"/>
+                <circle fill="#222" cx="83.5" cy="2.5" r="2.5"/>
+            </g>
+            <path d="M562.46 145.56h-12.24v-12.24a1.08 1.08 0 0 0-2.16 0v12.24h-12.24a1.08 1.08 0 0 0 0 2.16h12.24v12.24a1.08 1.08 0 0 0 2.16 0v-12.24h12.24a1.08 1.08 0 0 0 0-2.16" fill="#FFF"/>
+            <path stroke="#222" d="M531.64 129.14h35v35h-35z"/>
+        </g>
+        <g transform="translate(557.928 131.035)">
+            <path stroke="#222" stroke-linecap="square" d="M5 130.535h77"/>
+            <circle fill="#222" cx="2.5" cy="130.535" r="2.5"/>
+            <path stroke="#222" stroke-linecap="square" d="M13 15.535h69"/>
+            <circle fill="#222" cx="9.5" cy="15.535" r="2.5"/>
+            <circle fill="#222" cx="95" cy="16" r="16"/>
+            <path d="M98.352 21v-1.25h-5.508v-.031l2.68-2.75c2.07-2.117 2.64-3.047 2.64-4.282v-.015c0-1.766-1.492-3.133-3.531-3.133-2.102 0-3.79 1.445-3.79 3.399v.046h1.36v-.039c0-1.21 1.047-2.18 2.453-2.18 1.227 0 2.094.829 2.102 1.977v.016c0 .937-.352 1.547-1.875 3.133l-3.969 4.14V21h7.438z" fill="#FFF" fill-rule="nonzero"/>
+            <circle fill="#222" cx="95" cy="130" r="16"/>
+            <path d="M94.71 135.188c2.259 0 3.915-1.391 3.915-3.274v-.016c0-1.601-1.117-2.625-2.758-2.765v-.031c1.406-.297 2.39-1.25 2.39-2.641v-.016c0-1.71-1.413-2.906-3.562-2.906-2.11 0-3.562 1.227-3.742 3.063l-.008.078h1.352l.008-.078c.117-1.141 1.062-1.844 2.39-1.844 1.375 0 2.149.68 2.149 1.86v.015c0 1.125-.938 1.953-2.281 1.953H93.21v1.187h1.414c1.578 0 2.57.774 2.57 2.157v.015c0 1.196-1.007 2.024-2.484 2.024-1.5 0-2.516-.766-2.633-1.875l-.008-.078H90.72l.008.093c.148 1.782 1.656 3.078 3.984 3.078z" fill="#FFF" fill-rule="nonzero"/>
+        </g>
+    </g>
+</svg>

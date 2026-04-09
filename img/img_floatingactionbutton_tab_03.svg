@@ -1,0 +1,21 @@
+<svg width="70" height="70" viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <filter x="-13.3%" y="-11.7%" width="126.7%" height="126.7%" filterUnits="objectBoundingBox" id="a">
+            <feOffset dy="1" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feGaussianBlur stdDeviation="2.5" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+            <feComposite in="shadowBlurOuter1" in2="SourceAlpha" operator="out" result="shadowBlurOuter1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0" in="shadowBlurOuter1"/>
+        </filter>
+        <circle id="b" cx="30" cy="30" r="30"/>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <g transform="translate(5 4)">
+            <use fill="#000" filter="url(#a)" xlink:href="#b"/>
+            <use fill-opacity=".95" fill="#555" xlink:href="#b"/>
+        </g>
+        <path d="M23.75 20.873c0-.207.167-.373.374-.373h21.752c.207 0 .373.166.373.373v.374h2.25v-.373a2.625 2.625 0 0 0-2.623-2.624H24.124a2.625 2.625 0 0 0-2.623 2.623v.374h2.25v-.373zm24 26.252c0 .207-.169.375-.374.375h-24.75a.375.375 0 0 1-.375-.375v-21.75c0-.207.168-.375.375-.375h24.75c.205 0 .375.168.375.375v21.75zm-.374-24.375h-24.75A2.628 2.628 0 0 0 20 25.375v21.75a2.628 2.628 0 0 0 2.625 2.625h24.75A2.629 2.629 0 0 0 50 47.125v-21.75a2.629 2.629 0 0 0-2.625-2.625z" fill="#FFF" fill-rule="nonzero"/>
+        <text font-family="SFUIText-Semibold, SF UI Text" font-size="16.445" font-weight="500" fill="#FFF" transform="translate(5 4)">
+                                <tspan x="24" y="38">N</tspan>
+                            </text>
+    </g>
+</svg>

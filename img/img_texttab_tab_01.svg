@@ -1,0 +1,14 @@
+<svg width="409" height="44" viewBox="0 0 409 44" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" fill-rule="evenodd">
+        <path fill-opacity=".1" fill="#000" d="M221 0h188v44H221z"/>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="15" letter-spacing="-.212" fill="#222" transform="translate(221)">
+                                <tspan x="81.224" y="26">Item</tspan>
+                            </text>
+        <g>
+            <path fill="#FFF" d="M0 2h188v40H0z"/>
+            <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="15" letter-spacing="-.2" fill="#222" transform="translate(0 2)">
+                                <tspan x="80.7" y="26">Item</tspan>
+                            </text>
+        </g>
+    </g>
+</svg>

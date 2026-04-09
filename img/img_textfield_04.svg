@@ -1,0 +1,18 @@
+<svg width="1106" height="400" viewBox="0 0 1106 400" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" fill-rule="evenodd">
+        <rect fill="#EEE" width="1106" height="400" rx="8"/>
+        <path fill="#FFF" d="M315 147h475v105.133H315z"/>
+        <g transform="translate(499.933 196.4)">
+            <circle fill="#CCC" cx="37.367" cy="5.7" r="5.7"/>
+            <circle fill="#CCC" cx="69.033" cy="5.7" r="5.7"/>
+            <circle fill="#157EFB" cx="5.7" cy="5.7" r="5.7"/>
+            <circle fill="#CCC" cx="100.7" cy="5.7" r="5.7"/>
+        </g>
+        <g transform="translate(260 184)">
+            <circle fill="#222" cx="17.5" cy="17.5" r="17.5"/>
+            <path fill="#FFF" fill-rule="nonzero" d="M18.602 23V11.727h-1.375l-3 2.156v1.414l2.984-2.078h.031V23z"/>
+            <path fill="#222" d="M34 17h177v1H34z"/>
+            <circle fill="#222" cx="211.5" cy="17.5" r="2.5"/>
+        </g>
+    </g>
+</svg>

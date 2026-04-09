@@ -1,0 +1,94 @@
+<svg width="375" height="266" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" fill-rule="evenodd">
+        <path fill="#FFF" d="M0 222h375v44H0z"/>
+        <path fill-opacity=".1" fill="#000" d="M0 222h375v44H0z"/>
+        <path fill="none" d="M0 222h75v44H0z"/>
+        <text font-family="SFProDisplay-Semibold, SF Pro Display" font-size="15" font-weight="500" letter-spacing="-.212" fill="#222" transform="translate(0 222)">
+                                    <tspan x="23.249" y="26">Item</tspan>
+                                </text>
+        <g opacity=".5">
+            <path fill="none" d="M75 222h75v44H75z"/>
+            <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="15" letter-spacing="-.212" fill="#222" transform="translate(75 222)">
+                                    <tspan x="24.724" y="26">Item</tspan>
+                                </text>
+        </g>
+        <g opacity=".5">
+            <path fill="none" d="M150 222h75v44h-75z"/>
+            <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="15" letter-spacing="-.212" fill="#222" transform="translate(150 222)">
+                                    <tspan x="24.224" y="26">Item</tspan>
+                                </text>
+        </g>
+        <g opacity=".5">
+            <path fill="none" d="M225 222h75v44h-75z"/>
+            <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="15" letter-spacing="-.212" fill="#222" transform="translate(225 222)">
+                                    <tspan x="24.224" y="26">Item</tspan>
+                                </text>
+        </g>
+        <g opacity=".5">
+            <path fill="none" d="M300 222h75v44h-75z"/>
+            <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="15" letter-spacing="-.212" fill="#222" transform="translate(300 222)">
+                                    <tspan x="24.224" y="26">Item</tspan>
+                                </text>
+        </g>
+        <g>
+            <path fill="#FFF" d="M0 148h375v44H0z"/>
+            <path fill-opacity=".1" fill="#000" d="M0 148h375v44H0z"/>
+            <path fill="none" d="M0 148h94v44H0z"/>
+            <text font-family="SFProDisplay-Semibold, SF Pro Display" font-size="15" font-weight="500" letter-spacing="-.212" fill="#222" transform="translate(0 148)">
+                                    <tspan x="33.249" y="26">Item</tspan>
+                                </text>
+            <g opacity=".5">
+                <path fill="none" d="M94 148h93v44H94z"/>
+                <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="15" letter-spacing="-.212" fill="#222" transform="translate(94 148)">
+                                    <tspan x="33.724" y="26">Item</tspan>
+                                </text>
+            </g>
+            <g opacity=".5">
+                <path fill="none" d="M187 148h94v44h-94z"/>
+                <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="15" letter-spacing="-.212" fill="#222" transform="translate(187 148)">
+                                    <tspan x="34.224" y="26">Item</tspan>
+                                </text>
+            </g>
+            <g opacity=".5">
+                <path fill="none" d="M281 148h94v44h-94z"/>
+                <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="15" letter-spacing="-.212" fill="#222" transform="translate(281 148)">
+                                    <tspan x="34.224" y="26">Item</tspan>
+                                </text>
+            </g>
+        </g>
+        <g>
+            <path fill="#FFF" d="M0 74h375v44H0z"/>
+            <path fill-opacity=".1" fill="#000" d="M0 74h375v44H0z"/>
+            <path fill="none" d="M0 74h125v44H0z"/>
+            <text font-family="SFProDisplay-Semibold, SF Pro Display" font-size="15" font-weight="500" letter-spacing="-.212" fill="#222" transform="translate(0 74)">
+                                    <tspan x="48.249" y="26">Item</tspan>
+                                </text>
+            <g opacity=".5">
+                <path fill="none" d="M125 74h125v44H125z"/>
+                <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="15" letter-spacing="-.212" fill="#222" transform="translate(125 74)">
+                                    <tspan x="49.724" y="26">Item</tspan>
+                                </text>
+            </g>
+            <g opacity=".5">
+                <path fill="none" d="M250 74h125v44H250z"/>
+                <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="15" letter-spacing="-.212" fill="#222" transform="translate(250 74)">
+                                    <tspan x="49.224" y="26">Item</tspan>
+                                </text>
+            </g>
+        </g>
+        <g>
+            <path fill="#FFF" d="M0 0h375v44H0z"/>
+            <path fill-opacity=".1" fill="#000" d="M0 0h375v44H0z"/>
+            <path fill="none" d="M0 0h188v44H0z"/>
+            <text font-family="SFProDisplay-Semibold, SF Pro Display" font-size="15" font-weight="500" letter-spacing="-.212" fill="#222">
+                                    <tspan x="80.249" y="26">Item</tspan>
+                                </text>
+            <g opacity=".5">
+                <path fill="none" d="M188 0h187v44H188z"/>
+                <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="15" letter-spacing="-.212" fill="#222" transform="translate(188)">
+                                    <tspan x="80.724" y="26">Item</tspan>
+                                </text>
+            </g>
+        </g>
+    </g>
+</svg>

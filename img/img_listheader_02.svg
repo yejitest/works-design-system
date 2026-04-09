@@ -1,0 +1,84 @@
+<svg width="542" height="500" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <filter x="-4.4%" y="-9.6%" width="109.3%" height="126.9%" filterUnits="objectBoundingBox" id="d">
+            <feOffset dx="1" dy="5" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feGaussianBlur stdDeviation="5" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0" in="shadowBlurOuter1"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="f">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 1.000000 0 0 0 0 1.000000 0 0 0 0 1.000000 0 0 0 1.000000 0"/>
+        </filter>
+        <filter x="-.1%" y="-.8%" width="100.1%" height="103.1%" filterUnits="objectBoundingBox" id="g">
+            <feOffset dy=".5" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feColorMatrix values="0 0 0 0 0.933333333 0 0 0 0 0.933333333 0 0 0 0 0.933333333 0 0 0 1 0" in="shadowOffsetOuter1"/>
+        </filter>
+        <path d="M0 0h542v492a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V0z" id="a"/>
+        <path id="h" d="M0 0h375v32H0z"/>
+        <rect id="c" x="0" y="0" width="375" height="130" rx="8"/>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <mask id="b" fill="#fff">
+            <use xlink:href="#a"/>
+        </mask>
+        <use fill="#EEE" xlink:href="#a"/>
+        <text mask="url(#b)" font-family="SFProDisplay-Bold, SF Pro Display" font-size="24" font-weight="bold" fill="#FD472B">
+                    <tspan x="25" y="43">Don&apos;t</tspan>
+                </text>
+        <path fill="#FD472B" mask="url(#b)" d="M0 0h542v4H0z"/>
+        <g transform="translate(83.5 185)">
+            <mask id="e" fill="#fff">
+                <use xlink:href="#c"/>
+            </mask>
+            <use fill="#000" filter="url(#d)" xlink:href="#c"/>
+            <use fill="#FFF" xlink:href="#c"/>
+            <g mask="url(#e)">
+                <g filter="url(#f)" transform="translate(.5 36)">
+                    <path fill="#FFF" d="M0 0h375v87H0z"/>
+                </g>
+                <text font-family="SFProDisplay-Semibold, SF Pro Display" font-size="17" font-weight="500" letter-spacing="-.227" fill="#222" transform="translate(.5 36)">
+                                    <tspan x="16" y="30">LINE WORKS </tspan>
+                                    <tspan x="115.581" y="30" font-family="AppleSDGothicNeo-SemiBold, Apple SD Gothic Neo">디자인</tspan>
+                                    <tspan x="159.016" y="30"> 3.0 </tspan>
+                                    <tspan x="189.609" y="30" font-family="AppleSDGothicNeo-SemiBold, Apple SD Gothic Neo">가이드 공유</tspan>
+                                </text>
+                <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="14" fill="#767676" transform="translate(.5 36)">
+                                    <tspan x="16" y="52">우리</tspan>
+                                    <tspan x="40.22" y="52" font-family="SFProDisplay-Regular, SF Pro Display"> Works</tspan>
+                                    <tspan x="81.078" y="52">디자인실에서</tspan>
+                                    <tspan x="153.738" y="52" font-family="SFProDisplay-Regular, SF Pro Display"> </tspan>
+                                    <tspan x="156.609" y="52">함께</tspan>
+                                    <tspan x="180.829" y="52" font-family="SFProDisplay-Regular, SF Pro Display"> </tspan>
+                                    <tspan x="183.701" y="52">사용하는</tspan>
+                                    <tspan x="232.141" y="52" font-family="SFProDisplay-Regular, SF Pro Display"> </tspan>
+                                    <tspan x="235.012" y="52">계정정보</tspan>
+                                    <tspan x="283.452" y="52" font-family="SFProDisplay-Regular, SF Pro Display"> </tspan>
+                                    <tspan x="286.323" y="52">공유합니다</tspan>
+                                    <tspan x="346.873" y="52" font-family="SFProDisplay-Regular, SF Pro Display">.</tspan>
+                                    <tspan x="16" y="71">메일로</tspan>
+                                    <tspan x="52.33" y="71" font-family="SFProDisplay-Regular, SF Pro Display"> </tspan>
+                                    <tspan x="55.201" y="71">공유하다보니</tspan>
+                                    <tspan x="127.861" y="71" font-family="SFProDisplay-Regular, SF Pro Display"> </tspan>
+                                    <tspan x="130.732" y="71">전달받지</tspan>
+                                    <tspan x="179.172" y="71" font-family="SFProDisplay-Regular, SF Pro Display"> </tspan>
+                                    <tspan x="182.043" y="71">못하는</tspan>
+                                    <tspan x="218.373" y="71" font-family="SFProDisplay-Regular, SF Pro Display"> </tspan>
+                                    <tspan x="221.244" y="71">분들도</tspan>
+                                    <tspan x="257.574" y="71" font-family="SFProDisplay-Regular, SF Pro Display"> </tspan>
+                                    <tspan x="260.445" y="71">있고</tspan>
+                                    <tspan x="284.665" y="71" font-family="SFProDisplay-Regular, SF Pro Display">…</tspan>
+                                </text>
+                <g>
+                    <path fill="#FFF" d="M.5 4h375v32H.5z"/>
+                    <g transform="translate(16.5 4)">
+                        <use fill="#000" filter="url(#g)" xlink:href="#h"/>
+                        <use fill="#FFF" xlink:href="#h"/>
+                    </g>
+                    <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="12" fill="#434343" transform="translate(.5 4)">
+                                    <tspan x="16" y="20">회사 내 주요 이슈 사항을 보여주는 곳입니다.</tspan>
+                                </text>
+                    <path d="m349.854 12.646 6 6a.502.502 0 0 1 0 .708l-6 6a.502.502 0 0 1-.708-.708L354.793 19l-5.647-5.646a.502.502 0 0 1 .708-.708z" fill="#989898" fill-rule="nonzero"/>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

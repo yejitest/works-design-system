@@ -1,0 +1,413 @@
+<svg width="548" height="988" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <filter color-interpolation-filters="auto" id="a">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="b">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="c">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="d">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="e">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="f">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="g">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="h">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="i">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="j">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="k">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="l">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="m">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="n">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="o">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="p">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="q">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="r">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="s">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="t">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="u">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="v">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="w">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="x">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="y">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="z">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="A">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="B">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="C">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="D">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="E">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="F">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="G">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+        <filter color-interpolation-filters="auto" id="H">
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 0 0.133333 0 0 0 1.000000 0"/>
+        </filter>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <path fill="#EEE" d="M440 0h108v108H440zM0 220h108v108H0zM440 330h108v108H440zM220 440h108v108H220zM220 550h108v108H220zM0 770h108v108H0z"/>
+        <path fill="#222" d="M0 880h108v108H0z"/>
+        <path fill="#EEE" d="M0 0h108v108H0zM440 110h108v108H440zM440 550h108v108H440zM440 660h108v108H440zM220 660h108v108H220zM110 110h108v108H110zM220 0h108v108H220zM0 330h108v108H0zM0 110h108v108H0zM220 330h108v108H220zM0 440h108v108H0zM0 660h108v108H0zM330 110h108v108H330zM110 220h108v108H110zM330 440h108v108H330zM330 550h108v108H330zM110 770h108v108H110z"/>
+        <path fill="#222" d="M110 880h108v108H110z"/>
+        <path fill="#EEE" d="M110 0h108v108H110zM330 660h108v108H330zM220 110h108v108H220zM330 0h108v108H330zM110 330h108v108H110zM0 550h108v108H0zM330 330h108v108H330zM110 440h108v108H110zM110 550h108v108H110zM110 660h108v108H110zM220 220h108v108H220zM440 220h108v108H440zM330 220h108v108H330zM440 440h108v108H440zM220 770h108v108H220z"/>
+        <path fill="#222" d="M220 880h108v108H220z"/>
+        <path fill="#EEE" d="M440 770h108v108H440z"/>
+        <path fill="#222" d="M440 880h108v108H440z"/>
+        <path fill="#EEE" d="M330 770h108v108H330z"/>
+        <path fill="#222" d="M330 880h108v108H330z"/>
+        <path opacity=".5" d="M178 948h20v20h-20z"/>
+        <path d="M193.833 955.936c.345 0 .625.28.625.625v1.231c0 3.35-2.564 6.11-5.833 6.426v2.324a.625.625 0 0 1-1.25 0v-2.324c-3.27-.315-5.833-3.076-5.833-6.426v-1.23a.625.625 0 0 1 1.25 0v1.23A5.215 5.215 0 0 0 188 963a5.215 5.215 0 0 0 5.208-5.208v-1.23c0-.346.28-.626.625-.626zM188 948.833a3.963 3.963 0 0 1 3.958 3.959v5A3.963 3.963 0 0 1 188 961.75a3.963 3.963 0 0 1-3.958-3.958v-5a3.963 3.963 0 0 1 3.958-3.959z" fill="#FFF" opacity=".6"/>
+        <path stroke="#FD472B" stroke-width="1.875" stroke-linecap="round" d="m179.5 949.5 17 17"/>
+        <path d="m412.114 950.11-4.639 4.253h-3.855c-.892 0-1.62.64-1.62 1.436v4.413l.007.14c.08.73.774 1.297 1.613 1.297h3.855l4.574 4.201c.818.593 1.951.12 1.951-.751v-14.186c0-.87-1.132-1.344-1.886-.804z" fill="#FFF" fill-rule="nonzero" opacity=".6"/>
+        <path stroke="#FD472B" stroke-width="1.875" stroke-linecap="round" d="m399.5 949.5 17 17"/>
+        <path d="M524.5 950.5a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2h13zm0 1.25h-13a.75.75 0 0 0-.743.648l-.007.102v6.188l2.84-3.12a1 1 0 0 1 1.412-.067l.036.035 7.839 8.714h1.623a.75.75 0 0 0 .743-.648l.007-.102v-11a.75.75 0 0 0-.648-.743l-.102-.007zm-2.75 2.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z" fill="#FFF" fill-rule="nonzero"/>
+        <path d="M83.833 955.936c.345 0 .625.28.625.625v1.231c0 3.35-2.564 6.11-5.833 6.426v2.324a.625.625 0 0 1-1.25 0v-2.324c-3.27-.315-5.833-3.076-5.833-6.426v-1.23a.625.625 0 0 1 1.25 0v1.23A5.215 5.215 0 0 0 78 963a5.215 5.215 0 0 0 5.208-5.208v-1.23c0-.346.28-.626.625-.626zM78 948.833a3.963 3.963 0 0 1 3.958 3.959v5A3.963 3.963 0 0 1 78 961.75a3.963 3.963 0 0 1-3.958-3.958v-5A3.963 3.963 0 0 1 78 948.833z" fill="#FFF"/>
+        <path d="M303.5 963.832c1.468-.994 2.708-3.096 2.708-5.833s-1.24-4.84-2.708-5.834M302 955.083c.49.398 1.249 1.618 1.249 2.917 0 1.3-.76 2.52-1.249 2.918" stroke="#FFF" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="m298.435 950.103-4.155 4.254h-3.454c-.799 0-1.451.64-1.451 1.436v4.414l.007.138c.07.73.692 1.298 1.444 1.298h3.454l4.098 4.201c.732.593 1.747.12 1.747-.75v-14.187c0-.87-1.014-1.344-1.69-.804z" fill="#FFF" fill-rule="nonzero"/>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="230" y="791">circleSync_line</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#FFF">
+                    <tspan x="230" y="901">soundOn_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="340" y="791">badgeProfile</tspan>
+                    <tspan x="340" y="810">StateBusy_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#FFF">
+                    <tspan x="340" y="901">soundOff_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="450" y="791">badgeProfile</tspan>
+                    <tspan x="450" y="810">StateAway_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#FFF">
+                    <tspan x="450" y="901">image_fill</tspan>
+                </text>
+        <path d="M299 857c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8m0-17a9 9 0 0 0-9 9 9 9 0 0 0 9 9 9 9 0 0 0 9-9 9 9 0 0 0-9-9m4.56 8.816a.499.499 0 0 0-.559.434 4.004 4.004 0 0 1-3.966 3.5 3.973 3.973 0 0 1-3.223-1.648l.367.078a.5.5 0 0 0 .209-.979l-1.467-.313a.509.509 0 0 0-.594.384l-.313 1.467a.5.5 0 1 0 .978.209l.046-.214a4.963 4.963 0 0 0 3.997 2.016 5.004 5.004 0 0 0 4.958-4.375.501.501 0 0 0-.433-.559m-9.12-.132a.499.499 0 0 0 .559-.434 4.004 4.004 0 0 1 3.966-3.5c1.303 0 2.482.629 3.223 1.648l-.367-.078a.512.512 0 0 0-.593.385.5.5 0 0 0 .384.594l1.467.313a.501.501 0 0 0 .594-.384l.313-1.467a.5.5 0 0 0-.384-.594.51.51 0 0 0-.594.385l-.046.214a4.963 4.963 0 0 0-3.997-2.016 5.004 5.004 0 0 0-4.958 4.375.501.501 0 0 0 .433.559" fill="#157EFB" fill-rule="nonzero"/>
+        <g transform="translate(510 840)" fill-rule="nonzero">
+            <circle stroke-opacity=".1" stroke="#000" stroke-width=".5" fill="#FFC043" cx="9" cy="9" r="8.75"/>
+            <path d="M12.995 10.16 10 8.431V4.973a1 1 0 1 0-2 0v4.036c0 .042.019.078.023.119.01.07.019.137.042.204.02.06.05.113.082.168.033.056.063.108.106.157a.95.95 0 0 0 .154.136c.033.025.056.06.093.082l3.494 2.017a.998.998 0 0 0 1.366-.366.999.999 0 0 0-.367-1.366" fill="#FFF"/>
+        </g>
+        <g transform="translate(400 840)">
+            <circle stroke-opacity=".1" stroke="#000" stroke-width=".5" fill="#F9702B" fill-rule="nonzero" cx="9" cy="9" r="8.75"/>
+            <path d="M12.5 10h-7a1 1 0 1 1 0-2h7a1 1 0 1 1 0 2" fill="#FFF"/>
+        </g>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="450" y="461">logoLine_fill</tspan>
+                </text>
+        <g filter="url(#a)">
+            <path d="M525.491 518.479c0 .086-.07.155-.156.155h-1.525v.59h1.525c.086 0 .156.069.156.155v.562c0 .086-.07.155-.156.155h-1.525v.59h1.525c.086 0 .156.069.156.155v.562c0 .086-.07.156-.156.156h-2.241a.154.154 0 0 1-.108-.044l-.003-.002-.002-.002a.155.155 0 0 1-.044-.108v-3.486c0-.042.017-.079.044-.107l.002-.003.002-.001a.158.158 0 0 1 .109-.044h2.241c.086 0 .156.07.156.155v.562zm-3.099 2.924c0 .086-.07.156-.156.156h-.56a.125.125 0 0 1-.04-.006h-.003l-.01-.004a.008.008 0 0 1-.005-.002l-.008-.003-.008-.003a.008.008 0 0 1-.004-.002l-.009-.006-.002-.001a.16.16 0 0 1-.039-.039l-1.6-2.16v2.07a.156.156 0 0 1-.156.156h-.561a.156.156 0 0 1-.156-.156v-3.486c0-.085.07-.155.156-.155H519.805l.009.001a.013.013 0 0 0 .006.001.03.03 0 0 0 .01.002l.005.002a75123333.695 75123333.695 0 0 0 .014.005l.009.004.005.002.009.005.004.003.009.005.003.003.008.007.003.002.01.01.001.001.012.016 1.597 2.158v-2.072c0-.085.07-.155.157-.155h.56c.086 0 .156.07.156.155v3.486zm-3.862 0c0 .086-.07.156-.156.156h-.562a.155.155 0 0 1-.155-.156v-3.486c0-.085.069-.155.155-.155h.562c.086 0 .156.07.156.155v3.486zm-1.353 0c0 .086-.07.156-.156.156h-2.242a.153.153 0 0 1-.107-.044l-.002-.002-.002-.003a.147.147 0 0 1-.044-.107v-3.486c0-.085.069-.155.156-.155h.561c.086 0 .156.07.156.155v2.769h1.524c.086 0 .156.069.156.155v.562zM528 519.492c0-3.58-3.589-6.492-8.001-6.492-4.41 0-7.999 2.912-7.999 6.492 0 3.209 2.845 5.896 6.69 6.405.26.056.615.172.704.394.081.203.053.519.027.723l-.115.686c-.035.202-.161.791.693.43.854-.359 4.607-2.713 6.286-4.644 1.159-1.272 1.715-2.562 1.715-3.994z" fill="#FFF"/>
+        </g>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="230" y="241">down_arrow_line</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="450" y="241">both</tspan>
+                    <tspan x="450" y="260">_arrowReplace</tspan>
+                    <tspan x="450" y="279">_line</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="340" y="241">up_arrow_line</tspan>
+                </text>
+        <g filter="url(#b)">
+            <path d="m413.78 296.47-3.25-3.25a.75.75 0 0 0-1.06 0l-3.25 3.25a.75.75 0 1 0 1.06 1.06l1.97-1.97v10.69a.75.75 0 0 0 1.5 0v-10.69l1.97 1.97a.75.75 0 0 0 1.06-1.06" fill="#157EFB" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#c)">
+            <path d="M517.706 302.293a.999.999 0 1 1-1.414 1.414l-3-3-.053-.058a1.005 1.005 0 0 1-.023-.029l.076.088a1.005 1.005 0 0 1-.205-.3l-.011-.026-.01-.023a.993.993 0 0 1-.021-.062l.03.085a.994.994 0 0 1-.009-.742l.01-.022.01-.025a.996.996 0 0 1 .034-.069l-.044.094a1.028 1.028 0 0 1 .216-.325l3-3a1 1 0 0 1 1.414 1.414L516.413 299h7.173l-1.293-1.293a.999.999 0 1 1 1.414-1.414l2.999 3a1.005 1.005 0 0 1 .217.325l-.052-.108a.996.996 0 0 1 .047.096l.005.012a.99.99 0 0 1 0 .764l.033-.091a.993.993 0 0 1-.029.08l-.004.01a1.047 1.047 0 0 1-.216.327l.077-.089a1.005 1.005 0 0 1-.041.049l-.036.04-3 2.999A.993.993 0 0 1 523 304a.999.999 0 0 1-.707-1.707l1.293-1.293h-7.173l1.293 1.293z" fill="#157EFB" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#d)">
+            <path d="M303.78 302.47a.75.75 0 0 0-1.06 0l-1.97 1.97v-10.69a.75.75 0 0 0-1.5 0v10.69l-1.97-1.97a.75.75 0 1 0-1.06 1.06l3.25 3.25a.75.75 0 0 0 1.06 0l3.25-3.25a.75.75 0 0 0 0-1.06" fill="#157EFB" fill-rule="nonzero"/>
+        </g>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="450" y="21">arrowReply_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="118" y="241">qrcord_line</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="450" y="351">alarmOff_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="340" y="461">calendar</tspan>
+                    <tspan x="340" y="480">Schedule</tspan>
+                    <tspan x="340" y="499">_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="120" y="461">right</tspan>
+                    <tspan x="120" y="480">_arrowTranslate</tspan>
+                    <tspan x="120" y="499">_line</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="10" y="681">arrowChange_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="120" y="351">member_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="230" y="461">reply_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="120" y="681">down_arrow_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="120" y="131">memberShare</tspan>
+                    <tspan x="120" y="150">_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="340" y="351">dotsStandby_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="230" y="351">camera_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="232" y="681">right_2arrow</tspan>
+                    <tspan x="232" y="700">Previous_line</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="230" y="131">members_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="10" y="571">vip_line</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="10" y="241">starBookmark_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="342" y="681">right_2arrow</tspan>
+                    <tspan x="342" y="700">Next_line</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="230" y="21">under_line</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="10" y="21">left_arrow_line</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="120" y="21">right_arrow_line</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="340" y="131">message_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="10" y="461">call_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="452" y="681">right_arrow</tspan>
+                    <tspan x="452" y="700">Previous_line</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="340" y="21">starMust_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="450" y="571">badgeLogoLine</tspan>
+                    <tspan x="450" y="590">_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="450" y="131">calendar_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="120" y="571">circleAlert_line</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="10" y="131">Delete_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="10" y="351">smartControl</tspan>
+                    <tspan x="10" y="370">_line</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="230" y="571">circleInfo_line</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="340" y="571">circleAlert_fill</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="10" y="791">circleAlert_line</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#FFF">
+                    <tspan x="10" y="901">voiceOn_filli</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#222">
+                    <tspan x="120" y="791">circleInfo_line</tspan>
+                </text>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="12" fill="#FFF">
+                    <tspan x="120" y="901">voiceOff_filli</tspan>
+                </text>
+        <g transform="translate(512 622)">
+            <rect fill="#00B900" width="16" height="16" rx="4"/>
+            <path d="M8 2.5c3.308 0 6 2.197 6 4.897 0 1.081-.417 2.054-1.286 3.013l-.146.164C11.25 11.997 8.617 13.653 8 13.914c-.64.271-.546-.173-.52-.325l.086-.517c.02-.154.041-.393-.02-.546-.067-.168-.333-.255-.528-.297C4.135 11.846 2 9.819 2 7.397 2 4.697 4.692 2.5 8 2.5zM6.78 6.092h-.42l-.037.006a.118.118 0 0 0-.08.112v2.63l.006.036c.016.047.06.08.111.08h.42l.038-.005a.117.117 0 0 0 .08-.112V6.21l-.006-.036a.117.117 0 0 0-.111-.08zm2.898 0h-.421l-.037.006a.117.117 0 0 0-.08.112v1.562L7.942 6.145l-.004-.006-.005-.006a.217.217 0 0 0-.01-.01l-.01-.008-.005-.004-.012-.007-.012-.005-.004-.001-.007-.002a.097.097 0 0 0-.007-.002h-.008l-.434-.002-.037.006a.118.118 0 0 0-.08.112v2.63l.006.036c.015.047.06.08.11.08h.422l.037-.005a.117.117 0 0 0 .08-.112V7.278l1.2 1.629.013.016.016.013.008.005.002.001a.107.107 0 0 0 .013.006l.003.002.008.002a.122.122 0 0 0 .032.004h.42l.038-.005a.117.117 0 0 0 .08-.112V6.21l-.006-.036a.117.117 0 0 0-.111-.08zm-5.172 0h-.42l-.038.006a.117.117 0 0 0-.08.112v2.63l.004.03c.006.02.016.037.03.052l.002.002a.118.118 0 0 0 .05.029l.031.004h1.681l.037-.006a.118.118 0 0 0 .08-.112v-.423l-.006-.037a.117.117 0 0 0-.11-.08H4.622v-2.09l-.006-.036a.117.117 0 0 0-.111-.08zm7.496 0H10.32l-.03.004a.119.119 0 0 0-.051.03.122.122 0 0 0-.031.053l-.004.03v2.63l.004.03a.12.12 0 0 0 .03.052l.002.003.023.017.027.012.03.004h1.682l.037-.006a.118.118 0 0 0 .08-.112v-.423l-.006-.037a.117.117 0 0 0-.111-.08h-1.144v-.445h1.144l.037-.006a.117.117 0 0 0 .08-.112v-.423l-.006-.037a.117.117 0 0 0-.111-.08h-1.144V6.75h1.144l.037-.006a.117.117 0 0 0 .08-.112V6.21l-.006-.037a.117.117 0 0 0-.111-.08z" fill="#FFF"/>
+        </g>
+        <g filter="url(#e)">
+            <path d="M300.58 190.732a15.273 15.273 0 0 1-.342-.36c-.504-.567-.748-1.387-.898-3.027-.089-.963.101-1.853.531-2.586a2.55 2.55 0 0 0-1.87-.759c-1.575-.023-2.85 1.258-2.665 3.253.135 1.471.34 2.106.648 2.452.098.108.36.381.596.62v.846c0 .275-.193.612-.43.748-.724.452-2.803 1.958-3.035 2.418-.115.23-.115.56-.115 1.008v.155a.5.5 0 0 0 .5.5h3.592a1.492 1.492 0 0 1-.092-.5v-.16c0-.544 0-1.01.222-1.453.42-.835 2.908-2.494 3.358-2.789v-.366zm7.305 3.605c-.23-.46-2.31-1.966-3.034-2.418-.238-.136-.43-.473-.43-.748v-.846c.235-.239.497-.512.595-.62.308-.346.513-.98.65-2.452.183-1.995-1.092-3.276-2.666-3.253-1.574-.023-2.849 1.258-2.664 3.253.135 1.471.34 2.106.648 2.452.098.108.36.381.596.62v.846c0 .275-.193.612-.43.748-.724.452-2.803 1.958-3.035 2.418-.115.23-.115.56-.115 1.008v.155a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5v-.155c0-.449 0-.779-.115-1.008z" fill="#157EFB" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#f)">
+            <path d="M81 636H71c-3.309 0-6-2.691-6-6 0-3.308 2.691-6 6-6h10c3.309 0 6 2.692 6 6 0 3.309-2.691 6-6 6zm0-13H71a7 7 0 1 0 0 14h10a7 7 0 0 0 0-14zm.199 6.91c-.179.142-.424.213-.734.213h-.59v-1.848h.59c.31 0 .555.07.734.209.18.139.27.371.27.699 0 .343-.09.586-.27.727zm-.693-2.91h-2.004c-.087 0-.13.044-.13.131v5.738c0 .088.043.131.13.131h1.243c.087 0 .13-.043.13-.131v-1.471h.631c.828 0 1.454-.187 1.879-.56.426-.373.638-.92.638-1.639 0-.724-.212-1.272-.638-1.643-.425-.37-1.051-.556-1.879-.556zm-3.428 0h-1.265c-.088 0-.131.044-.131.131v5.738c0 .088.043.131.131.131h1.265c.088 0 .133-.043.133-.131v-5.738c0-.087-.045-.131-.133-.131zm-3.652 0c-.082 0-.134.036-.156.106l-1.266 3.744-1.293-3.744c-.021-.07-.072-.106-.154-.106h-1.464a.122.122 0 0 0-.098.041c-.022.027-.024.063-.008.106l2.33 5.755c.033.065.081.098.147.098h1.03c.07 0 .122-.033.155-.098l2.322-5.755c.021-.043.021-.079 0-.106-.022-.027-.055-.041-.098-.041h-1.447z" fill="#FD472B" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#g)">
+            <path d="M195.868 194.96c-.266-.532-2.915-2.273-3.745-2.796-.272-.158-.494-.55-.494-.865v-.981c.27-.275.572-.591.682-.716.355-.401.59-1.135.745-2.837.211-2.308-1.25-3.791-3.056-3.765-1.806-.026-3.268 1.457-3.057 3.765.155 1.702.391 2.436.745 2.837.112.125.412.44.683.716v.98c0 .317-.223.708-.494.866-.83.523-3.48 2.264-3.745 2.797-.132.266-.132.763-.132 1.282v.29c0 .258.208.467.464.467h11.072a.466.466 0 0 0 .464-.467v-.29c0-.52.001-1.016-.132-1.282" fill="#157EFB" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#h)">
+            <g transform="translate(298 78)" fill="#157EFB">
+                <rect x="2" y="7" width="6" height="1" rx=".5"/>
+                <rect x="2" y="2" width="1" height="6" rx=".5"/>
+            </g>
+        </g>
+        <g filter="url(#i)">
+            <path fill="#157EFD" fill-rule="nonzero" d="m413.235 81.692 2.03-.77.473 1.348-2.065.683 1.294 1.715-1.154.857-1.296-1.803-1.224 1.803-1.173-.858 1.295-1.715-2.03-.682.473-1.347 1.977.77v-2.188h1.4z"/>
+        </g>
+        <g transform="translate(76 186)">
+            <circle fill="#989898" cx="6" cy="6" r="6"/>
+            <path d="M3.847 3.146 6 5.299l2.153-2.152a.495.495 0 1 1 .702.701L6.7 6l2.153 2.153a.495.495 0 1 1-.701.702L6 6.702 3.848 8.856a.496.496 0 1 1-.702-.702L5.298 6 3.145 3.848a.496.496 0 1 1 .702-.702z" fill="#FFF"/>
+        </g>
+        <g filter="url(#j)">
+            <path d="M515.731 408.845v4.04l-.653 1.136a.727.727 0 0 0 .653 1.053h2.84c0 .788.64 1.426 1.43 1.426.788 0 1.427-.638 1.427-1.426h1.647l-7.22-7.219c-.075.32-.124.648-.124.99m10.622 6.801-1.364-1.364a.677.677 0 0 0-.067-.26l-.653-1.138v-4.039A4.352 4.352 0 0 0 520 404.5a4.327 4.327 0 0 0-3.236 1.557l-2.41-2.41a.5.5 0 0 0-.708.706l12 12a.5.5 0 1 0 .707-.707" fill="#989898" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#k)">
+            <path d="M194.885 414.337c-.232-.46-2.311-1.966-3.034-2.418a.956.956 0 0 1-.431-.748v-.846c.236-.239.498-.512.596-.62.308-.347.513-.98.648-2.452.184-1.995-1.09-3.276-2.664-3.253-1.35-.02-2.471.923-2.65 2.447-.002.011-.005.021-.006.033a3.676 3.676 0 0 0-.009.773c.021.234.046.44.07.633l.011.08c.06.44.131.782.214 1.047l.009.028c.028.087.058.167.088.24l.019.042c.029.065.061.123.092.176l.023.041c.039.061.08.116.123.165.097.108.36.381.596.62v.846a.957.957 0 0 1-.432.748c-.723.452-2.802 1.957-3.034 2.418-.115.23-.114.56-.114 1.008v.154a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5v-.154c0-.449 0-.779-.115-1.008z" fill="#989898" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#l)">
+            <path d="M82.61 522.062a.9.9 0 0 0-1.272 0l-.893.892a11.05 11.05 0 0 1-1.88-1.519 11.089 11.089 0 0 1-1.52-1.88l.893-.892a.901.901 0 0 0 0-1.273l-2.126-2.126a.9.9 0 0 0-1.273 0l-1.277 1.276a.901.901 0 0 0-.262.624c.007.07.014.141.024.212.257 1.963 1.427 4.196 3.416 6.184 1.988 1.99 4.22 3.16 6.185 3.416.07.01.14.017.21.024a.894.894 0 0 0 .625-.263l1.276-1.276a.9.9 0 0 0 0-1.273l-2.126-2.126z" fill="#989898" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#m)">
+            <path d="m305.789 519.317-4.05-4.102c-.453-.46-1.228-.134-1.228.516v1.823c-3.606.347-6.437 3.347-6.511 7.065h.003c0 .003-.003.004-.003.006 0 .207.166.375.371.375.128 0 .225-.078.291-.18 1.047-1.61 3.243-2.755 5.849-2.931v2.045c0 .65.775.975 1.228.516l4.05-4.102a.736.736 0 0 0 0-1.031" fill="#989898" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#n)">
+            <path d="M414.5 514h-9a1.5 1.5 0 0 0-1.5 1.5v.5h12v-.5a1.5 1.5 0 0 0-1.5-1.5zm-8 8h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1 0-1zm0-3h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1 0-1zm3 3h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1 0-1zm0-3h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1 0-1zm3 3h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1 0-1zm0-3h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1 0-1zm-8.5 5.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V517h-12v7.5z" fill="#989898" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#o)">
+            <g fill="#989898" fill-rule="nonzero">
+                <path d="M413 410.75a.75.75 0 1 1 .001-1.5.75.75 0 0 1 0 1.5m-3 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5m-3 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5m8.504-7.75h-11.01c-.825 0-1.495.669-1.495 1.495v11.01c0 .826.67 1.495 1.495 1.495h11.01c.826 0 1.495-.67 1.495-1.495v-11.01c0-.826-.67-1.495-1.495-1.495"/>
+                <path d="M413 410.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5m-3 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5m-3 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5m8.505-7.75h-11.01c-.825 0-1.495.67-1.495 1.495v11.01c0 .825.67 1.495 1.495 1.495h11.01c.825 0 1.495-.67 1.495-1.495v-11.01c0-.825-.67-1.495-1.495-1.495"/>
+            </g>
+        </g>
+        <g filter="url(#p)">
+            <path d="M78.994 851.496a1 1 0 0 0-.994 1.016.991.991 0 0 0 .994 1.005A1 1 0 0 0 80 852.512c0-.565-.45-1.016-1.006-1.016m-.01-.796c.432 0 .78-.246.801-.738l.184-4.494c.031-.616-.42-.985-.975-.985-.573 0-.994.37-.963.985l.184 4.494c.021.472.328.738.77.738M79 857c-4.41 0-8-3.589-8-8 0-4.41 3.59-8 8-8 4.411 0 8 3.59 8 8 0 4.411-3.589 8-8 8m0-17a9 9 0 0 0-9 9 9 9 0 0 0 9 9 9 9 0 0 0 9-9 9 9 0 0 0-9-9" fill="#FD472B" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#q)">
+            <path d="M189.007 844.5c-.284 0-.515.091-.692.273a.926.926 0 0 0-.267.672c0 .258.089.487.267.687a.883.883 0 0 0 .692.299.88.88 0 0 0 .665-.299c.188-.2.28-.429.28-.687a.898.898 0 0 0-.28-.672.918.918 0 0 0-.665-.273m-.013 2.823a.86.86 0 0 0-.633.259.88.88 0 0 0-.26.647v4.379a.86.86 0 0 0 .26.632c.173.174.384.26.633.26a.874.874 0 0 0 .646-.26.86.86 0 0 0 .259-.632v-4.379a.88.88 0 0 0-.26-.647.877.877 0 0 0-.645-.259M189 857c-4.411 0-8-3.589-8-8s3.589-8 8-8c4.41 0 8 3.589 8 8s-3.59 8-8 8m0-17a9 9 0 0 0-9 9 9 9 0 0 0 9 9 9 9 0 0 0 9-9 9 9 0 0 0-9-9" fill="#989898" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#r)">
+            <path d="M300.005 626.5c-.22 0-.4.07-.539.212a.718.718 0 0 0-.207.524c0 .2.068.378.207.533a.69.69 0 0 0 .54.233c.2 0 .372-.078.517-.233a.761.761 0 0 0 .216-.533.706.706 0 0 0-.216-.524.718.718 0 0 0-.518-.212m-.01 2.196a.668.668 0 0 0-.492.2.683.683 0 0 0-.202.504v3.407c0 .193.067.357.202.49a.666.666 0 0 0 .491.203c.2 0 .368-.067.503-.202a.665.665 0 0 0 .201-.491V629.4a.686.686 0 0 0-.704-.704M300 636c-3.308 0-6-2.691-6-6 0-3.308 2.692-6 6-6 3.31 0 6 2.692 6 6 0 3.309-2.69 6-6 6m0-13a7 7 0 1 0 .002 14.001 7 7 0 0 0-.002-14.001" fill="#157EFB" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#s)">
+            <path d="m191.854 79.146 3.516 3.516a.502.502 0 0 1 0 .708l-3.485 3.484a.502.502 0 0 1-.708-.708l3.132-3.13-3.163-3.162a.503.503 0 0 1 0-.708.506.506 0 0 1 .708 0" fill="#157EFB"/>
+        </g>
+        <g filter="url(#t)">
+            <path d="m84.663 86.854-3.516-3.516a.502.502 0 0 1 0-.708l3.485-3.484a.502.502 0 0 1 .708.708l-3.132 3.13 3.163 3.162a.503.503 0 0 1 0 .708.506.506 0 0 1-.708 0" fill="#157EFB"/>
+        </g>
+        <g filter="url(#u)">
+            <path d="M82.857 403c1.184 0 2.143.94 2.143 2.1v9.8c0 1.16-.96 2.1-2.143 2.1h-5.714c-1.184 0-2.143-.94-2.143-2.1v-9.8c0-1.16.96-2.1 2.143-2.1h5.714zm-.057 1.5h-5.6c-.387 0-.7.308-.7.688v9.625c0 .38.313.687.7.687h5.6c.387 0 .7-.308.7-.688v-9.625a.694.694 0 0 0-.7-.687zM80 409a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zm0 1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm0-4a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" fill="#157EFB" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#v)">
+            <path d="M190 636c-3.309 0-6-2.691-6-6s2.691-6 6-6 6 2.691 6 6-2.691 6-6 6m0-13a7 7 0 1 0 0 14 7 7 0 0 0 0-14m-.014 8.084c.384 0 .694-.219.713-.657l.164-3.144c.028-.548-.374-.877-.868-.877-.511 0-.886.329-.858.877l.164 3.144c.019.42.293.657.685.657m.009.71a.89.89 0 0 0-.886.904c0 .503.393.896.886.896a.891.891 0 0 0 .896-.896.898.898 0 0 0-.896-.904" fill="#FD472B" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#w)">
+            <path d="M196.923 520.382a1.001 1.001 0 0 0-.218-1.09l-2.998-3a1 1 0 0 0-1.414 1.415l1.293 1.293H184a1 1 0 1 0 0 2h9.586l-1.293 1.293a.999.999 0 1 0 1.414 1.414l2.998-3a.978.978 0 0 0 .218-.325" fill="#989898" fill-rule="nonzero"/>
+        </g>
+        <g fill-rule="nonzero">
+            <path d="M417 630a7 7 0 1 1-14 0 7 7 0 0 1 14 0" fill="#786DD8"/>
+            <path d="M409.137 627.283c-.027-.548.348-.877.858-.877.495 0 .896.33.869.877l-.165 3.144c-.018.438-.33.657-.712.657-.393 0-.667-.238-.686-.657l-.164-3.144zm.858 4.511c.495 0 .896.401.896.904a.89.89 0 0 1-.896.896.883.883 0 0 1-.885-.896.89.89 0 0 1 .885-.904z" fill="#FFF"/>
+        </g>
+        <g filter="url(#x)">
+            <path d="M190.999 307h-2v-2h2v-2h2v-2h2v6h-2v-2h-2v2zm-4.997-6c.551 0 .998.447.998.998v4.004a.998.998 0 0 1-.998.998h-4.004a.998.998 0 0 1-.998-.998v-4.004c0-.551.447-.998.998-.998zM185 303h-2v2h2v-2zm5.999-2v2h-2v-2h2zm3.003-8c.551 0 .998.447.998.998v4.004a.998.998 0 0 1-.998.998h-4.004a.998.998 0 0 1-.998-.998v-4.004c0-.551.447-.998.998-.998zm-8 0c.551 0 .998.447.998.998v4.004a.998.998 0 0 1-.998.998h-4.004a.998.998 0 0 1-.998-.998v-4.004c0-.551.447-.998.998-.998zm6.998 2h-2v2h2v-2zm-8 0h-2v2h2v-2z" fill="#157EFB" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#y)">
+            <path d="M300 413.25a2.25 2.25 0 1 1 .002-4.502 2.25 2.25 0 0 1-.002 4.502m5.5-7.25h-2.091l-.671-1.845a.994.994 0 0 0-.935-.655h-3.606a.995.995 0 0 0-.935.655l-.67 1.845H294.5a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-7.5a1.5 1.5 0 0 0-1.5-1.5" fill="#767676" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#z)">
+            <path d="m86.68 297.879-4.41-.28a.091.091 0 0 1-.082-.06l-1.626-4.155a.603.603 0 0 0-1.124 0l-1.626 4.155a.091.091 0 0 1-.082.06l-4.409.28a.609.609 0 0 0-.352 1.075l3.411 2.855c.028.023.04.06.031.095l-1.099 4.33a.608.608 0 0 0 .917.663l3.72-2.39a.09.09 0 0 1 .102 0l3.728 2.395a.604.604 0 0 0 .911-.657l-1.1-4.341a.093.093 0 0 1 .03-.095l3.411-2.855a.609.609 0 0 0-.352-1.075z" fill="#157EFB" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#A)">
+            <path d="M413 189.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5m-3 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5m-3 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5m8.505-6.75h-11.01c-.825 0-1.495.67-1.495 1.495v12.522c0 .626.358.85.512.919a.8.8 0 0 0 .317.064c.192 0 .44-.066.704-.311l2.92-2.689h8.052c.826 0 1.495-.67 1.495-1.495v-9.01c0-.825-.67-1.495-1.495-1.495" fill="#157EFB" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#B)">
+            <path d="M516.58 193.35a.458.458 0 0 1 .274-.222.45.45 0 0 1 .346.07c.168.11.324.188.467.23a1.7 1.7 0 0 0 .478.065c.19 0 .352-.018.479-.054a.813.813 0 0 0 .304-.147.52.52 0 0 0 .163-.216.715.715 0 0 0 .053-.274v-.06c0-.236-.077-.406-.233-.518-.158-.114-.423-.172-.787-.172h-.39c-.13 0-.227-.046-.288-.136a.532.532 0 0 1-.088-.308c0-.12.03-.222.088-.308.062-.09.158-.135.289-.135h.308c.316 0 .55-.06.694-.177.144-.115.216-.296.216-.535v-.022a.5.5 0 0 0-.183-.412c-.123-.102-.33-.155-.611-.155-.168 0-.314.029-.432.084a1.515 1.515 0 0 0-.367.25.415.415 0 0 1-.623-.05.433.433 0 0 1-.107-.313.527.527 0 0 1 .123-.3c.16-.177.359-.316.594-.418.233-.101.509-.153.82-.153.3 0 .564.037.788.112.224.073.41.174.56.3.147.124.257.273.328.439.07.166.105.34.105.52v.037c0 .135-.02.27-.06.403a1.31 1.31 0 0 1-.46.665 1.223 1.223 0 0 1-.242.14c.092.021.182.05.27.086.136.055.258.133.363.232.106.097.192.22.254.364.064.143.096.315.096.51v.073a1.42 1.42 0 0 1-.505 1.095c-.163.143-.37.257-.612.341a2.586 2.586 0 0 1-.841.126c-.29 0-.56-.03-.8-.093a2.37 2.37 0 0 1-.692-.3.439.439 0 0 1-.212-.31.504.504 0 0 1 .074-.353zm4.315-3.174a.411.411 0 0 1 .219-.292l1.237-.688c.128-.07.24-.12.335-.15a.955.955 0 0 1 .284-.046c.148 0 .275.035.375.101.103.072.156.188.156.343v4.484c0 .156-.053.27-.156.34a.616.616 0 0 1-.353.103.606.606 0 0 1-.352-.103c-.104-.07-.157-.184-.157-.34v-3.72l-.882.506a.434.434 0 0 1-.38.044.518.518 0 0 1-.27-.242.51.51 0 0 1-.056-.34zM513 195.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V187h-14v8.5zm12.5-12.5h-11a1.5 1.5 0 0 0-1.5 1.5v1.5h14v-1.5a1.5 1.5 0 0 0-1.5-1.5z" fill="#157EFB" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#C)">
+            <g fill="#222" fill-rule="nonzero">
+                <path d="M79.616 734.18a.5.5 0 0 1 .768 0l2.5 3a.5.5 0 0 1-.384.82h-5a.5.5 0 0 1-.384-.82l2.5-3zM79.616 745.82a.5.5 0 0 0 .768 0l2.5-3a.5.5 0 0 0-.384-.82h-5a.5.5 0 0 0-.384.82l2.5 3z"/>
+            </g>
+        </g>
+        <g filter="url(#D)">
+            <path d="m523.646 733.646-6 6a.502.502 0 0 0 0 .708l6 6a.502.502 0 0 0 .708-.708L518.707 740l5.647-5.646a.502.502 0 0 0-.708-.708z" fill="#989898" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#E)">
+            <g fill="#989898" fill-rule="nonzero">
+                <path d="m302.146 734.146-6 6a.502.502 0 0 0 0 .708l6 6a.502.502 0 0 0 .708-.708l-5.647-5.646 5.647-5.646a.502.502 0 0 0-.708-.708z"/>
+                <path d="m307.146 734.146-6 6a.502.502 0 0 0 0 .708l6 6a.502.502 0 0 0 .708-.708l-5.647-5.646 5.647-5.646a.502.502 0 0 0-.708-.708z"/>
+            </g>
+        </g>
+        <g filter="url(#F)">
+            <g fill="#989898" fill-rule="nonzero">
+                <path d="m411.854 734.146 6 6a.502.502 0 0 1 0 .708l-6 6a.502.502 0 0 1-.708-.708l5.647-5.646-5.647-5.646a.502.502 0 0 1 .708-.708z"/>
+                <path d="m406.854 734.146 6 6a.502.502 0 0 1 0 .708l-6 6a.502.502 0 0 1-.708-.708l5.647-5.646-5.647-5.646a.502.502 0 0 1 .708-.708z"/>
+            </g>
+        </g>
+        <g filter="url(#G)">
+            <path fill="#222" d="m194 738-4 4-4-4h8z" fill-rule="nonzero"/>
+        </g>
+        <g filter="url(#H)">
+            <path d="m527.342 82.237-3.037-3.076c-.34-.345-.922-.1-.922.387v1.367a5.414 5.414 0 0 0-4.883 5.3h.002c0 .001-.002.001-.002.003a.28.28 0 0 0 .279.282c.096 0 .167-.059.217-.134.785-1.208 2.433-2.068 4.387-2.199V85.7c0 .487.582.731.922.387l3.037-3.077a.551.551 0 0 0 0-.773" fill="#989898" fill-rule="nonzero"/>
+        </g>
+    </g>
+</svg>

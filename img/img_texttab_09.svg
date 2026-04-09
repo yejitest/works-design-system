@@ -1,0 +1,38 @@
+<svg width="542" height="400" viewBox="0 0 542 400" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <filter x="-.1%" y="-.6%" width="100.1%" height="101.2%" filterUnits="objectBoundingBox" id="b">
+            <feOffset dy="-.5" in="SourceAlpha" result="shadowOffsetInner1"/>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"/>
+            <feColorMatrix values="0 0 0 0 0.866666667 0 0 0 0 0.866666667 0 0 0 0 0.866666667 0 0 0 1 0" in="shadowInnerInner1"/>
+        </filter>
+        <path id="a" d="M0 0h375v40H0z"/>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <rect fill="#EEE" width="542" height="400" rx="8"/>
+        <g transform="translate(83 180)">
+            <use fill-opacity="0" fill="#FFF" xlink:href="#a"/>
+            <use fill="#000" filter="url(#b)" xlink:href="#a"/>
+        </g>
+        <path fill="#FFF" d="M83 180h187v40H83z"/>
+        <text font-family="AppleSDGothicNeo-SemiBold, Apple SD Gothic Neo" font-size="15" font-weight="500" fill="#157EFB" transform="translate(83 180)">
+                                <tspan x="66.078" y="26">그룹 멤버</tspan>
+                            </text>
+        <path fill="#157EFB" d="M139 218h76v2h-76z"/>
+        <path fill="#FFF" d="M270 180h188v40H270z"/>
+        <text font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="15" fill="#222" transform="translate(269.5 180)">
+                                <tspan x="60.59" y="25">그룹 마스터</tspan>
+                            </text>
+        <g stroke="#FF17AA" stroke-linecap="square">
+            <path d="M142.5 199v3M87.5 199v3M142.5 200.5h-55"/>
+        </g>
+        <g stroke="#FF17AA" stroke-linecap="square">
+            <path d="M265.5 199v3M210.5 199v3M265.5 200.5h-55"/>
+        </g>
+        <g stroke="#FF17AA" stroke-linecap="square">
+            <path d="M323.5 199v3M275.5 199v3M323.5 200.5h-48"/>
+        </g>
+        <g stroke="#FF17AA" stroke-linecap="square">
+            <path d="M453.5 199v3M405.5 199v3M453.5 200.5h-48"/>
+        </g>
+    </g>
+</svg>

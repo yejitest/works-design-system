@@ -1,0 +1,33 @@
+<svg width="542" height="500" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <filter x="-7.9%" y="-11.3%" width="115.7%" height="122.7%" filterUnits="objectBoundingBox" id="b">
+            <feOffset dx="1" dy="5" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feGaussianBlur stdDeviation="5" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0" in="shadowBlurOuter1" result="shadowMatrixOuter1"/>
+            <feMerge>
+                <feMergeNode in="shadowMatrixOuter1"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+        <rect id="c" x="0" y="0" width="375" height="260" rx="8"/>
+        <path d="M0 0h542v492a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V0z" id="a"/>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <use fill="#EEE" xlink:href="#a"/>
+        <g filter="url(#b)" transform="translate(83.5 120)">
+            <mask id="d" fill="#fff">
+                <use xlink:href="#c"/>
+            </mask>
+            <use fill="#FFF" xlink:href="#c"/>
+            <rect fill="#167EFB" mask="url(#d)" x="16" y="185" width="343" height="59" rx="8"/>
+            <text mask="url(#d)" font-family="AppleSDGothicNeo-Regular, Apple SD Gothic Neo" font-size="15" fill="#FFF">
+                        <tspan x="105.043" y="207.868">텍스트는 최대 1줄까지 작성</tspan>
+                        <tspan x="71.338" y="228.868">최대 영역을 초과할 경우 말줄임 사용…</tspan>
+                    </text>
+        </g>
+        <text font-family="SFProDisplay-Bold, SF Pro Display" font-size="24" font-weight="bold" fill="#FD472B">
+                    <tspan x="25" y="43">Don&apos;t</tspan>
+                </text>
+        <path fill="#FD472B" d="M0 0h542v4H0z"/>
+    </g>
+</svg>

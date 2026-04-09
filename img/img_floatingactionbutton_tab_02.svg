@@ -1,0 +1,17 @@
+<svg width="82" height="82" viewBox="0 0 82 82" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <filter x="-11.1%" y="-9.7%" width="122.2%" height="122.2%" filterUnits="objectBoundingBox" id="a">
+            <feOffset dy="1" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feGaussianBlur stdDeviation="2.5" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0" in="shadowBlurOuter1"/>
+        </filter>
+        <circle id="b" cx="36" cy="36" r="36"/>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <g transform="translate(5 4)">
+            <use fill="#000" filter="url(#a)" xlink:href="#b"/>
+            <use fill="#03C75A" xlink:href="#b"/>
+        </g>
+        <path d="M53.219 38.469H41.53V26.78a1.032 1.032 0 0 0-2.062 0V38.47H27.78a1.032 1.032 0 0 0 0 2.062H39.47V52.22a1.032 1.032 0 0 0 2.062 0V40.53H53.22a1.032 1.032 0 0 0 0-2.062" fill="#FFF"/>
+    </g>
+</svg>

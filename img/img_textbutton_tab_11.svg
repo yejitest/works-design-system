@@ -1,0 +1,12 @@
+<svg width="256" height="46" viewBox="0 0 256 46" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" fill-rule="evenodd">
+        <path d="M248 .523c2.065 0 3.934.837 5.287 2.19A7.454 7.454 0 0 1 255.477 8v30a7.454 7.454 0 0 1-2.19 5.287 7.454 7.454 0 0 1-5.287 2.19H127.523V.523z" stroke="#DDD" stroke-width="1.045"/>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="20.909" fill="#222">
+                            <tspan x="178.003" y="30">Off</tspan>
+                        </text>
+        <path d="M128.185.815v44.37H8a7.162 7.162 0 0 1-5.08-2.105A7.162 7.162 0 0 1 .815 38V8c0-1.984.805-3.78 2.105-5.08A7.162 7.162 0 0 1 8 .815h120.185z" stroke="#157EFB" stroke-width="1.631" fill="#157EFB"/>
+        <text font-family="SFProDisplay-Regular, SF Pro Display" font-size="20.909" fill="#FFF">
+                            <tspan x="50.845" y="30">On</tspan>
+                        </text>
+    </g>
+</svg>
